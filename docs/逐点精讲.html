@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>逐点精讲 · 信息系统项目管理师</title>
-<style>
+<link rel="preload" as="script" href="common.js?v=2"><link rel="preload" as="script" href="chapters.js?v=2"><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#183641;font:16px/1.78 system-ui}header{background:#133943;color:white}nav,main{max-width:1260px;margin:auto;padding:16px 3%;display:flex;gap:20px}nav{align-items:center;flex-wrap:wrap}nav b{margin-right:auto}nav a{color:#e1f4ec}a{color:#07635d;text-underline-offset:4px}aside{width:310px;flex-shrink:0;align-self:start;position:sticky;top:10px}section{min-width:0;flex:1}article{background:white;padding:clamp(16px,3vw,38px);border:1px solid #e4e9e6;border-radius:17px}input,select,button{font:inherit;color:inherit;background:white;border-radius:9px;border:1px solid #cbdad7;padding:7px 11px;max-width:100%}button,select,summary{cursor:pointer}button:hover,.sel{background:#def1ec;color:#085e55}button:disabled{opacity:.45}aside input,aside select{width:100%;margin-bottom:7px}#menu{max-height:62vh;overflow:auto}#menu button{width:100%;margin:2px 0;text-align:left;border-color:transparent;font-size:14px}.small,small,summary{color:#086a62;font-weight:600}h1{font-size:clamp(21px,2.5vw,28px);margin:8px 0;line-height:1.5}h2{font-size:18px;margin:18px 0 7px}p{margin:7px 0 12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.primary{background:#07695f;color:white}.primary:hover{background:#164850;color:white}.panel{background:#edf5f2;border-radius:13px;padding:18px;margin:18px 0}.warn{border-left:4px solid #dfaa47;background:#fff6e2;padding:14px 17px;margin:16px 0}.warn b{color:#874b0c}.map{display:flex;align-items:center;gap:8px;margin:14px 0}.node{flex:1;border:1px solid #c8dfd9;min-width:0;overflow-wrap:anywhere;text-align:center;align-self:stretch;padding:12px 6px}.node span{display:block;font-size:13px;margin-bottom:4px;opacity:.84}.key{color:white;background:#11665f}.arrow{color:#528680;font-size:22px}.source{max-height:48vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;padding:8px 14px;background:#f6f6f1}details{margin:14px 0}footer{color:#567;font-size:14px;padding:14px}progress{width:100%;accent-color:#088474;height:10px}.quiz{display:block;margin:6px 0;border:1px solid #cee1dd;border-radius:9px;padding:9px;text-decoration:none}.quiz:hover{background:#e6f5f0}#mobile{display:none}#counter{font-size:14px;margin:8px 0}#listtitle{font-size:14px}#lesson{overflow-wrap:anywhere}
 @media(max-width:800px){main{display:block;padding:10px}aside{width:100%;position:static}#menu{display:none}#mobile{display:block}aside select,aside input{font-size:14px;margin-bottom:5px}aside .filters{display:grid;grid-template-columns:1fr 1fr;gap:5px}nav{gap:12px;font-size:14px}nav b{width:100%}.map{flex-direction:column;gap:1px}.node{width:100%;padding:7px}.node span{display:inline;margin-right:12px}.arrow{transform:rotate(90deg);line-height:1.1}.panel{padding:12px}.row{gap:6px}button{font-size:14px}#counter{margin:0}}
 #sorter{display:flex;background:#e1eae7;padding:4px;border-radius:12px;margin-bottom:7px}#sorter button{flex:1;font-size:15px;border:0;background:transparent;padding:6px 2px}#sorter button[aria-pressed=true]{background:#11665f;color:white}#route{font-size:14px;margin:0 0 12px;border-bottom:1px solid #dbe5e0;padding-bottom:10px}#menu{max-height:calc(100dvh - 305px)}#start{font-size:13px;padding:2px 8px;margin-left:auto}#listtitle{display:flex;align-items:center;margin:4px 0}
@@ -7,10 +7,10 @@
 .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6px}.filters select{font-size:14px;padding:7px 5px}a.retry{display:inline-flex;align-items:center;text-decoration:underline;padding:5px 8px}a.retry:hover{background:#ffcfb4}.card{position:relative}.card>button{text-align:left;width:100%}.card.hasError>button{padding-bottom:36px!important}.card>a{position:absolute;left:10px;bottom:9px}#menu{max-height:calc(100dvh - 345px)}#menu .hasError .badges{display:inline-flex;margin-left:5px}#menu .hasError>button{padding-bottom:38px!important}
 .concepts{margin:16px 0}.concepts h2{margin-bottom:4px}.entry{margin:9px 0 13px;border-left:3px solid #248477;padding:10px 15px;background:#f4f8f7;border-radius:0 10px 10px 0}.termhead{display:flex;gap:6px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.termhead b{color:#075c56;font-size:17px}.termhead a{font-size:13px}.original{margin:5px 0}.entry p,.abbreviations p{margin:6px 0;font-size:15px}.concepts strong{color:#08675e}.abbreviations{padding:10px 14px;border:1px solid #d7e8e5;border-radius:10px}
 .badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}.chip{display:inline-block;border-radius:6px;padding:1px 7px;font:600 12px/1.8 system-ui}.idle{background:#edf0f3;color:#506071}.started{background:#dceaff;color:#1e508b}.passed{background:#d6f4df;color:#12623e}.retry{background:#ffe4d7;color:#913616}</style>
-<body><script src="common.js?v=2"></script><script defer src="catalog.js?v=3"></script><script defer src="records.js?v=3"></script><script defer src="sync.js?v=3"></script><header><nav><b>信息系统项目管理师　/　逐点精讲</b><a href="入门讲解.html">25 节导读</a><a href="考点溯源自测.html">原文自测</a><a href="历年真题练习.html">历年真题</a></nav></header>
+<body><script src="common.js?v=2"></script><script src="chapters.js?v=2"></script><script defer src="catalog.js?v=3"></script><script defer src="records.js?v=3"></script><script defer src="sync.js?v=3"></script><header><nav><b>信息系统项目管理师　/　逐点精讲</b><a href="入门讲解.html">25 节导读</a><a href="考点溯源自测.html">原文自测</a><a href="历年真题练习.html">历年真题</a></nav></header>
 <main><aside><div id="sorter" role="group" aria-label="学习顺序"><button id="beginner">零基础路线</button><button id="book">教材顺序</button></div><div id="counter"></div><progress id="bar" max="387"></progress><div class=filters><select id="chap" aria-label="章节"><option value="">全部章节</option></select><select id="mode" aria-label="内容筛选"><option>全部知识点</option><option>有直接真题</option><option>收藏</option><option>跨批次考查</option></select><select id="study" aria-label="学习状态"><option value="">全部学习状态</option><option>未开始</option><option>学习中</option><option>未学完</option><option>已学完</option></select><select id="exam" aria-label="真题状态"><option value="">全部真题状态</option><option>未答题</option><option>部分已答</option><option>有错题</option><option>全部答对</option><option>暂无真题</option></select></div><input id="kw" placeholder="搜编号、概念、真题重点"><div id="listtitle"></div><select id="mobile" aria-label="知识点"></select><div id="menu"></div></aside>
 <section><article id="lesson"></article><footer>讲解按本地第四版教材二校文本整理。场景、图解与易错提示为教学设计，不是历史事件或真题统计。原文按 PDF 文件页序定位，图表、公式及识别不清处请对照扫描页。第 25、26 项仅有大纲转录要求。<span id="saveinfo">记录保存在本浏览器。点击页码可选择本机教材，换设备请在首页导入备份。</span></footer></section></main>
-<link rel="stylesheet" href="practice.css?v=3"><script src="chapters.js"></script><script>const PracticeBank={}</script><script src="practice.js?v=3"></script><script>const readState=(key,def={})=>{try{return JSON.parse(studyStorage.getItem(key))||def}catch{return def}}
+<link rel="stylesheet" href="practice.css?v=3"><script>const PracticeBank={}</script><script src="practice.js?v=3"></script><script>const readState=(key,def={})=>{try{return JSON.parse(studyStorage.getItem(key))||def}catch{return def}}
 function visit(key,id){let m=readState(key);if(!m[id]){m[id]=true;try{studyStorage.setItem(key,JSON.stringify(m))}catch{}}return m}
 function studyState(done,opened){return done?'已学完':opened?'学习中':'未开始'}
 function chip(s){let type=/复习|错题/.test(s)?'retry':/已学完|全对/.test(s)?'passed':/学习中|已答/.test(s)?'started':'idle';return '<span class="chip '+type+'">'+s+'</span>'}
@@ -73,11 +73,14 @@ function matches(k,point){
  return !exam||({'未答题':total>0&&!answered,'部分已答':answered>0&&answered<total,'有错题':wrong>0,'全部答对':total>0&&answered===total&&!wrong,'暂无真题':!total})[exam]
 }
 const direct=k=>Q.filter(x=>x[3]==k)
+const renderMenu=Chapters.listRenderer()
+const searchText=new Map(D.map(r=>[r[0],[...r.slice(0,8),...(conceptIndex[r[0]]||[]).map(e=>e[0]),...direct(r[0]).map(x=>x[5])].join(' ').toLowerCase()]))
 function filter(k=''){
+cancelTyping()
 let {points}=snapshot(store.done,opened);remember()
 let query=$('kw').value.trim().toLowerCase()
-A=(store.order=='book'?D:sequence).filter(r=>(!$('chap').value||ch(r[0])==$('chap').value)&&matches(r[0],points[r[0]])&&(!query||[...r.slice(0,8),...(conceptIndex[r[0]]||[]).map(e=>e[0]),...direct(r[0]).map(x=>x[5])].join(' ').toLowerCase().includes(query)))
-$('mobile').innerHTML='';A.forEach(([id,,t],j)=>$('mobile').add(new Option(id+' '+t,j)))
+A=(store.order=='book'?D:sequence).filter(r=>(!$('chap').value||ch(r[0])==$('chap').value)&&matches(r[0],points[r[0]])&&(!query||searchText.get(r[0]).includes(query)))
+
 show(Math.max(0,A.findIndex(r=>r[0]==k)),false)}
 function side(){
 let {points,chapters}=snapshot(store.done,opened)
@@ -88,11 +91,15 @@ if(summary&&cur)summary.innerHTML=chip(points[cur].state)+resultBadge(cur,points
 let count=D.filter(r=>store.done[r[0]]).length
 $('counter').textContent='已学 '+count+' / 387　·　收藏 '+Object.values(store.star).filter(Boolean).length+' 项';$('bar').value=count
 $('listtitle').textContent='筛选结果　'+A.length+' 项';$('listtitle').insertAdjacentHTML('beforeend','<button id=start onclick="restart()">从头开始</button>')
-$('menu').innerHTML=A.map(([k,,n],j)=>{
+const mobile=$('mobile'),mobRows=[]
+const cards=A.map(([k,,n],j)=>{
 let {state,result}=points[k],caption=(store.star[k]?'★ ':'')+k+' '+n
 let str=state+' · '+caption+' · '+result
-if($('mobile').options[j].textContent!==str)$('mobile').options[j].textContent=str
-return '<div class="card '+(points[k].wrong?'hasError':'')+'"><button class="'+(ix===j?'sel':'')+'" onclick="show('+j+')">'+esc(caption)+'<div class="badges">'+chip(state)+(points[k].wrong?'':chip(result))+'</div></button>'+(points[k].wrong?resultBadge(k,points[k]):'')+'</div>'}).join('')
+mobRows.push(str)
+return '<div class="card '+(points[k].wrong?'hasError':'')+'"><button class="'+(ix===j?'sel':'')+'" onclick="show('+j+')">'+esc(caption)+'<div class="badges">'+chip(state)+(points[k].wrong?'':chip(result))+'</div></button>'+(points[k].wrong?resultBadge(k,points[k]):'')+'</div>'})
+renderMenu($('menu'),cards)
+if(mobile.length!==mobRows.length)mobile.replaceChildren(...mobRows.map((s,j)=>new Option(s,j)))
+else mobRows.forEach((s,j)=>{if(mobile.options[j].textContent!==s)mobile.options[j].textContent=s})
 $('mobile').value=ix;let el=$('menu').querySelector('.sel');if(el)$('menu').scrollTop=el.offsetTop-$('menu').offsetTop-150
 return {points,chapters}
 }
@@ -116,6 +123,7 @@ function pointPractice(k,test,related){
 let generation=0
 async function show(j,scroll=true){
 const ticket=++generation
+Chapters.warm([])
 ix=j;let preview=$('study').value==='未开始'
 if(A.length&&!preview&& (scroll||!keys.some(id=>id==='mode'?$('mode').selectedIndex:$(id).value)))opened=visit('pmOpened387',A[ix][0])
 let meta=side();if(!A.length){$('lesson').textContent='没有符合条件的知识点，请调整筛选。';return}
@@ -142,6 +150,11 @@ let source=p?'<div class=row>'+pdf(p)+'<a href="考点溯源自测.html#'+k+'">�
 $('lesson').innerHTML='<div class=row><small>第 '+group+' 项　'+esc(unit)+'　/　'+k+'</small><button id=star></button></div><h1>'+esc(title)+'</h1>'+pointPractice(k,test,related)+definitions(k,desc,terms)+'<div class=panel><b>案例图解　·　'+(process?'图书馆预约系统':'情境演示')+'</b><div class=map>'+diagram+'</div>'+esc(sample)+'<div><small>点击任意节点遮住内容，再点一次核对。</small></div></div><div class=warn><b>容易出错　</b>'+esc(trap)+(note?'<br><b>记忆提示　</b>'+esc(note):'')+'</div><div id=extra></div><h2>'+(p?'教材依据':'大纲与教材对照')+'</h2>'+source+'<div class=row><button onclick="show(ix-1)" '+(ix?'':'disabled')+'>上一点</button><button class=primary id=done></button><button onclick="show(ix+1)" '+(ix+1<A.length?'':'disabled')+'>下一点 →</button></div>'
 Chapters.source($('lesson').querySelector('.source'),k,pdf,esc)
 Practice.mount('2-'+k)
+if(!$('kw').value.trim()){
+ const next=A[ix+1]?.[0],warm=['source-'+group]
+ if(next&&ch(next)!==group)warm.push('lesson-'+ch(next))
+ Chapters.warm(warm)
+}
 let g=stageOf.get(k),place=store.order=='book'?D:sequence
 let label=g===undefined?'考纲补充 · 教材外要求':'<a href="入门讲解.html#'+guides[g][0]+'">导读第 '+(g+1)+' 课 · '+esc(guides[g][1])+'</a>'
 $('lesson').insertAdjacentHTML('afterbegin','<div id="route">'+(store.order=='book'?'教材顺序':'零基础路线')+'　'+(place.indexOf(A[ix])+1)+' / '+D.length+'　·　'+label+'<div class="badges" id="live">'+chip(meta.points[k].state)+resultBadge(k,meta.points[k])+'<small>本章 '+meta.chapters[group].label+'</small></div></div>')
@@ -154,7 +167,8 @@ if(scroll)window.scrollTo(0,0)
 }
 function hideStep(j){let el=$('node'+j).querySelector('b');el.textContent=el.textContent=='想好后点此揭晓'?A[ix][4][j]:'想好后点此揭晓'}
 $('mobile').onchange=()=>show(+$('mobile').value)
-for(let id of keys)$(id).oninput=()=>filter(A[ix]?.[0])
+const cancelTyping=Chapters.searchInput($('kw'),()=>filter(A[ix]?.[0]))
+for(let id of keys)if(id!=='kw')$(id).oninput=()=>filter(A[ix]?.[0])
 if(saved)for(let id of keys)if(id!='chap')$(id).value=saved[id]
 store.last=location.hash.slice(1)||store.last;arrange(store.order=='book'?'book':'beginner')
 function sync(){store=readState('pmRead387',store);opened=readState('pmOpened387',opened);if($('exam').value||$('study').value)filter(A[ix]?.[0]);else side()}
