@@ -85,5 +85,5 @@ const Records=(()=>{
   $('undo').onclick=()=>{try{if(JSON.stringify(read())!==undo.after){msg('导入后已有新进度，已停止撤销以免覆盖。');return}
    write(undo.before);$('undo').hidden=true;close();refresh();msg('已恢复导入前的记录。')}catch{msg('无法恢复，请检查存储权限。')}}
  }
- return {read,stats,mount,blank}
+ return {read,stats,mount,blank,write,valid}
 })()

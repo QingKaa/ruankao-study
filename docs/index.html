@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>学习首页 · 信息系统项目管理师</title><link rel="stylesheet" href="site.css"></head><body>
-<header><nav><b>信息系统项目管理师 <span>第四版</span></b><a href="#study">学习路线</a><a href="#review">我的复习</a><a href="#backup">记录备份</a></nav></header>
+<title>学习首页 · 信息系统项目管理师</title><link rel="stylesheet" href="site.css?v=2"></head><body>
+<header><nav><b>信息系统项目管理师 <span>第四版</span></b><a href="#study">学习路线</a><a href="#review">我的复习</a><a href="#cloud">云端同步</a><a href="#backup">记录备份</a></nav></header>
 <main>
 <section id="hero"><div><small>个人学习手册　/　第四版</small><h1 id="welcome">从认识项目开始</h1><p id="resumeText">从图书馆预约系统的案例出发，了解项目怎样从想法变成成果。</p><a id="resume" class="button" href="入门讲解.html">开始第一课　→</a></div>
 <div class="ring" id="ring"><div><strong id="rate">0%</strong>精讲进度</div></div></section>
@@ -9,8 +9,23 @@
 <section id="study"><h2>学习路线</h2><div id="paths"></div><a href="考纲图解记忆版.html">快速复习 · 翻记忆卡 →</a></section>
 <section id="review"><h2>我的复习</h2><div class="box"><div id="reviews"></div><div id="items"></div></div></section>
 </div>
+<section id="cloud"><h2>云端自动同步</h2><div class="box">
+<b id="account">个人学习空间</b><p id="cloudStatus" role="status"></p>
+<form id="connectForm" hidden>
+<p>在手机和电脑分别连接 GitHub 账号 QingKaa。学习记录只写入该账号的私有仓库 <a href="https://github.com/QingKaa/ruankao-study-sync" target="_blank" rel="noopener">ruankao-study-sync ↗</a>。</p>
+<ol><li>在 GitHub <a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Ruankao-study&amp;contents=write">创建细粒度令牌 ↗</a>，每台设备分别命名。</li>
+<li>Repository access 选 <b>Only select repositories</b>，只勾选 <b>ruankao-study-sync</b>。在 Permissions 中把 <b>Contents</b> 设为 <b>Read and write</b>。其他权限保持默认。</li>
+<li>生成后粘贴到下方。请勿使用授予所有仓库权限的令牌，也不要把令牌发到聊天里。</li></ol>
+<label for="secret">GitHub 细粒度令牌</label>
+<input id="secret" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…" style="display:block;padding:12px;width:100%;max-width:480px;border:1px solid #aacac3;border-radius:9px;margin:8px 0">
+<label><input type="checkbox" id="remember"> 在此可信设备记住授权，关闭浏览器后继续同步</label>
+<p><small>勾选后令牌保存在此浏览器的本地存储，同源网页可以访问。未勾选时仅在当前标签页会话内保存。令牌仅发送给 GitHub API，不进入学习备份。</small></p>
+<button class="primary" id="connect">验证账号并开启同步</button></form>
+<div id="actions" hidden><button class="primary" id="manual">立即同步</button> <button id="disconnect">断开此设备</button></div>
+<details><summary>进度怎样合并？</summary>首次连接按条目合并，已有同一条记录时以云端为准。以后按知识点和题号分别保存，同一项以设备记录的最近更改为准，请开启系统自动校时。联网时修改后自动提交，打开或切回页面会拉取记录，前台约每分钟检查一次。离线时先保存在本机。错题依据最近答案计算。导入或撤销也会同步，覆盖前请先导出。私有仓库的提交历史会保留旧版本。断开不会删除记录；如需撤销令牌，请前往 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub 令牌设置</a>。</details>
+</div></section>
 <section id="backup"><h2>学习记录备份</h2><div class="box">
-<p id="location">记录保存在当前浏览器。换设备或从离线版迁移时，先在原设备导出，再到这里导入。</p>
+<p id="location">可独立备份或迁移本地记录，备份不含令牌。启用云同步时，导入和撤销也会同步到其他设备。</p>
 <div class="buttons"><button id="export" class="primary">导出学习记录</button><label class="button file">导入 JSON 文件<input type="file" id="upload" accept=".json,application/json"></label><button hidden id="undo">撤销本次导入</button></div>
 <p role="status" id="message"></p>
 <div id="preview" hidden><label for="policy">导入方式　</label><select id="policy"><option value="local">合并 · 本地优先</option><option value="incoming">合并 · 备份优先</option><option value="replace">覆盖本地全部记录</option></select>
@@ -20,5 +35,5 @@
 </div></section>
 <footer>学习资料依据第四版教材及公开回忆题整理。案例为教学示例。PDF 页码对应含封面的 752 页文件。</footer>
 </main>
-<script src="common.js" data-home></script><script src="catalog.js"></script><script src="records.js"></script><script src="home.js"></script>
+<script src="common.js?v=2" data-home></script><script src="catalog.js"></script><script src="records.js?v=2"></script><script src="home.js?v=2"></script><script src="sync.js?v=2"></script>
 </body></html>

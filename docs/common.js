@@ -1,12 +1,18 @@
 const studyStorage=(()=>{
  const prefix=location.protocol==='file:'?'':'pm4:'+new URL('.',location.href).pathname+':'
- return {getItem:k=>localStorage.getItem(prefix+k),setItem:(k,v)=>localStorage.setItem(prefix+k,v),removeItem:k=>localStorage.removeItem(prefix+k)}
+ function mutate(k,v){
+  const key=prefix+k
+  if(localStorage.getItem(key)===v)return
+  if(v===null)localStorage.removeItem(key);else localStorage.setItem(key,v)
+  if(k.startsWith('pm'))window.dispatchEvent(new Event('pm-change'))
+ }
+ return {getItem:k=>localStorage.getItem(prefix+k),setItem:(k,v)=>mutate(k,String(v)),removeItem:k=>mutate(k,null)}
 })()
 ;(()=>{
  if(document.currentScript?.hasAttribute('data-home'))return
  const bar=document.createElement('div')
  bar.style.cssText='background:#e3eee9;display:flex;align-items:center;gap:12px;padding:9px 4%;font:14px/1.6 system-ui;flex-wrap:wrap;color:#17473e'
- bar.innerHTML='<a style="color:#115c51;font-weight:700;margin-right:auto" href="./index.html">← 学习首页</a><a style="color:#115c51" href="./index.html#backup">学习记录导入 / 导出</a>'
+ bar.innerHTML='<a style="color:#115c51;font-weight:700;margin-right:auto" href="./index.html">← 学习首页</a><a style="color:#115c51" href="./index.html#cloud" id="cloudStatus">云端同步</a><a style="color:#115c51" href="./index.html#backup">学习记录导入 / 导出</a>'
  document.body.prepend(bar)
  let pdfURL=''
  document.addEventListener('click',e=>{

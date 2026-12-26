@@ -36,5 +36,5 @@ function render(){
  for(let [label,url] of lists[tab]){let a=document.createElement('a');a.textContent=label+' →';a.href=url;el('items').append(a)}
 }
 if(location.protocol==='file:')el('location').textContent='当前为本机文件模式。请在原来学习时使用的浏览器中核对进度，再导出 JSON 备份。若浏览器隔离了本地文件存储，其他页面的进度可能不可见。'
-Records.mount(render);render();addEventListener('pageshow',render);addEventListener('storage',render)
+Records.mount(render);render();addEventListener('pageshow',render);addEventListener('storage',render);addEventListener('pm-refresh',render)
 })()
