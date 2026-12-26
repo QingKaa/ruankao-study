@@ -1,0 +1,376 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文写作 · 信息系统项目管理师</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#173843;font:16px/1.85 system-ui,sans-serif}
+main{max-width:1080px;padding:24px 3%;margin:auto;overflow-wrap:anywhere}
+h1,h2,h3,p,ol{margin:0 0 .7em}h1,h2,h3{line-height:1.45}h1{font-size:26px;margin:0}h2{font-size:22px}h3{font-size:18px;margin-top:1.3em}a{color:#06695e;text-underline-offset:4px}
+main button,select,textarea{color:inherit;background:#fff;font:inherit;border:1px solid #bfd5cf;border-radius:10px;padding:7px 14px;cursor:pointer;max-width:100%}
+main button:hover{border-color:#117468;background:#eef7f4}
+main button[aria-pressed=true],main button.primary{color:#fff;background:#10685e;border-color:#10685e;font-weight:600}
+main button:focus-visible,summary:focus-visible,textarea:focus{outline:3px solid #e0a539;outline-offset:2px}
+.bar,.switch,.refs,.filters,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.bar{justify-content:space-between;margin-bottom:17px}
+.muted,.refs,small{font-size:14px;color:#48656b}
+.tabs{border-radius:14px;background:#e2ebe7;padding:5px;margin-bottom:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.tabs button{background:transparent;padding:8px 0;border:0}
+main>section{margin:0 auto;background:white;border:1px solid #dbe6e2;padding:clamp(16px,3vw,34px);border-radius:18px}
+main>section:not(#bank){max-width:820px}
+.box{background:#eef6f3;padding:16px 18px;border-radius:12px;margin:12px 0}.box p:last-child{margin:0}
+.warn{border-left:4px solid #e8ab46;background:#fff6e3;padding:12px 16px;margin:12px 0}
+.filters{display:grid;grid-template-columns:1fr 3fr;margin-bottom:18px}select{width:100%;min-width:0;text-overflow:ellipsis}
+.refs{margin:10px 0}.refs a{padding:4px 9px;border-radius:8px;background:#edf5f3;text-decoration:none}.refs a:hover{text-decoration:underline}
+.refs.external a{padding:0;background:none;text-decoration:underline;margin-right:10px}
+details{border-top:1px solid #dde7e4;padding:10px 0}summary{color:#10685e;font-weight:600;cursor:pointer}details[open]>summary{margin-bottom:10px}
+.switch{margin-bottom:18px}.switch button{padding:6px 11px;font-size:15px}
+ol{padding-left:1.5em}li{margin-bottom:10px}li::marker{color:#116961;font-weight:700}.steps b{display:block}
+article p{line-height:2}article details{background:#edf5f3;border:0;border-radius:10px;padding:12px 16px}
+#freq{display:flex;flex-wrap:wrap;gap:7px}#freq button{font-size:14px;padding:4px 10px}
+textarea{display:block;width:100%;padding:14px;cursor:text;resize:vertical;min-height:250px;margin:10px 0}
+label.check{display:block;margin:6px 0;cursor:pointer}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:#10685e}
+#book{padding-top:10px;border-top:1px solid #dbe5e2}
+#topic{margin-bottom:4px}#topic small{display:block;font-weight:500;margin-bottom:6px;color:#10685e}
+#bank h3{margin:14px 0 4px}#bank details{margin:10px 0}
+[hidden]{display:none!important}
+@media(max-width:620px){main{padding:14px 10px 32px}.bar{gap:2px;margin-bottom:12px}h1{font-size:22px}h2{font-size:20px}.tabs button{font-size:14px}.filters{grid-template-columns:100%}.box{padding:12px}.muted{font-size:13px}main>section{padding:15px}.switch{gap:6px}.switch button{font-size:14px}}
+@media(max-width:360px){.tabs button{font-size:13px}.tabs{gap:1px}.filters select{font-size:14px}}
+</style></head><body>
+<!-- shared-study-header -->
+<style>/* Shared header. All rules are scoped to avoid changing lesson controls. */
+header.studyHead{display:block;position:relative;z-index:15;margin:0;padding:0;border:0;background:#133943;color:#fff;font:15px/1.4 system-ui,sans-serif;text-align:left}
+.studyHead *{box-sizing:border-box}
+.studyHead .headRow{width:100%;max-width:1260px;margin:auto;padding:0 3%;height:64px;display:flex;gap:16px;align-items:center;position:relative}
+.studyHead a,.studyHead button{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:0 10px;border:0;border-radius:8px;background:none;color:#e2f1ef;text-decoration:none;white-space:nowrap;font:500 15px/1.4 system-ui,sans-serif;min-height:38px;cursor:pointer}
+.studyHead .brand{font-weight:700;font-size:17px;letter-spacing:.02em;padding:0;margin-right:auto;color:#fff}
+.studyHead .brand svg{color:#9edbcf}
+.studyHead .here,.studyHead .mobileLabel{display:none}
+.studyHead .navMenu,.studyHead .modules{display:flex;align-items:center;gap:4px}
+.studyHead a:hover,.studyHead button:hover,.studyHead button[aria-expanded=true]{background:#285059;color:#fff;text-decoration:none}
+.studyHead a[aria-current=page]:not(.brand){background:#d9f3eb;color:#0b5b51;font-weight:700}
+.studyHead a:focus-visible,.studyHead button:focus-visible{outline:3px solid #ffc978;outline-offset:1px}
+.studyHead button{border:1px solid #527078}
+.studyHead .quick,.studyHead .navMenu.open{border-radius:14px}
+.studyHead .quick{display:none}
+.studyHead .open .quick{display:grid;position:absolute;right:3%;top:calc(100% - 4px);width:220px;padding:7px;background:#fff;border:1px solid #d7e6e2;box-shadow:0 10px 30px #15394424}
+.studyHead .quick a{justify-content:flex-start;color:#125b55}
+.studyHead .quick a:hover{background:#e9f5f2}
+.studyHead .quick a:focus-visible{outline-color:#168474}
+.studyHead .quick a[aria-current=page]{background:#d9f3eb}
+@media(max-width:930px){
+ .studyHead .headRow{height:54px;gap:10px;padding:0 14px}
+ .studyHead .brand{font-size:15px;margin:0;letter-spacing:0}
+ .studyHead .here{display:block;font-size:14px;font-weight:600;padding-left:10px;border-left:1px solid #67898a}
+ .studyHead button{margin-left:auto;font-size:14px;padding:0 9px}
+ .studyHead .wideLabel,.studyHead .navMenu{display:none}
+ .studyHead .mobileLabel{display:inline}
+ .studyHead .navMenu.open{position:absolute;display:block;top:calc(100% - 2px);left:10px;right:10px;max-height:calc(100dvh - 68px);overflow:auto;padding:10px;background:white;box-shadow:0 12px 24px #102b3440;border:1px solid #d7e6e2}
+ .studyHead .modules,.studyHead .open .quick{display:grid;grid-template-columns:1fr 1fr;position:static;gap:4px;width:auto;box-shadow:none;border:none;padding:0}
+ .studyHead .open .quick{border-top:1px solid #dbe5e2;padding-top:8px;margin-top:8px;border-radius:0}
+ .studyHead .navMenu a{justify-content:flex-start;color:#145c56;font-size:14px;white-space:normal;padding:6px 9px}
+ .studyHead .navMenu a:hover{background:#e9f5f2}
+ .studyHead .navMenu a:focus-visible{outline-color:#168474}
+}
+@media(max-width:370px){
+ .studyHead .headRow{gap:6px;padding:0 9px}
+ .studyHead .brand,.studyHead .here{font-size:13px;gap:4px}
+ .studyHead .here{padding-left:6px}
+ .studyHead button{padding:0 7px;font-size:13px;gap:4px}
+ .studyHead .brand svg{width:15px}
+}
+@media(min-width:931px){.studyHead button{order:1}}
+
+/* Common form controls. Leave radio buttons, file inputs and checkboxes native. */
+:root{
+ --field-line:#bdd2cd;--field-focus:#08776c;
+ --field-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%2314675f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ --field-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23467370' stroke-width='1.7'%3E%3Ccircle cx='8.5' cy='8.5' r='5.9'/%3E%3Cpath d='m13 13 4.4 4.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E")
+}
+body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]){
+ box-sizing:border-box;min-width:0;max-width:100%;height:44px;
+ padding:0 12px;border:1px solid var(--field-line);border-radius:11px;
+ background-color:#fff;color:#173d44;font:400 15px/1.4 system-ui,sans-serif;
+ box-shadow:0 2px 3px #13394306;transition:border-color .15s,box-shadow .15s
+}
+body select,.filters select{
+ appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;
+ background:var(--field-arrow) right 10px center/17px no-repeat,#fff;
+ padding:0 33px 0 12px
+}
+body .filters select{font-size:14px;padding:0 27px 0 10px;background-position:right 7px center}
+body input:not([type]),body input[type=search]{
+ padding-left:38px;background:var(--field-search) 12px center/18px no-repeat,#fff
+}
+body input::placeholder{color:#627978;opacity:1}
+body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]):hover{border-color:#609c93}
+body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]):focus{
+ outline:2px solid transparent;border-color:var(--field-focus);box-shadow:0 0 0 3px #0c796e24
+}
+body select:disabled{background-color:#edf2f1;color:#6a7e7d;cursor:default}
+body progress{
+ display:block;box-sizing:border-box;appearance:none;-webkit-appearance:none;border:none;
+ height:8px;width:100%;margin:9px 0 13px;border-radius:99px;overflow:hidden;
+ background:#dce9e6;accent-color:#08776c;--fill:linear-gradient(90deg,#0c675f,#1c9c84)
+}
+body progress::-webkit-progress-bar{background:#dce9e6;border-radius:99px}
+body progress::-webkit-progress-value{background:var(--fill);border-radius:99px}
+body progress::-moz-progress-bar{background:var(--fill);border-radius:99px}
+#stats progress,.path progress{margin:6px 0 0;height:7px}
+#ring{box-shadow:0 0 0 5px #ffffff0d,inset 0 0 0 1px #ffffff20}
+.studyContent>nav{display:grid;align-items:center;gap:10px;grid-template-columns:minmax(110px,170px) minmax(0,1fr) auto auto}
+.studyContent>nav:has(#year){grid-template-columns:1.2fr 1.3fr 1fr 2fr auto}
+.studyContent>nav :is(select,input,button){width:100%;margin:0;max-width:100%;height:44px;box-sizing:border-box}
+.studyContent>nav button{padding:0 14px;font-size:15px}
+#num{font-size:14px;color:#28655e;white-space:nowrap}
+@media(max-width:900px){
+ .studyContent>nav:has(#year){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #query{grid-column:span 2}
+}
+@media(max-width:800px){
+ body input:not([type]),body input[type=password]{font-size:16px}
+ .studyContent>nav{gap:8px}
+}
+@media(max-width:600px){
+ .studyContent>nav:has(#sel){padding:12px;grid-template-columns:1fr auto auto}
+ .studyContent>nav #kw{grid-row:1;grid-column:1/-1}
+ .studyContent>nav:has(#year){grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+ #query{grid-row:2;grid-column:1/-1}
+ #rnd{grid-column:2;grid-row:3}
+ .studyContent>nav select{font-size:14px}
+}
+@media(max-width:365px){
+ body .filters select{padding-left:8px;padding-right:23px;background-position:right 5px center}
+}
+@media(prefers-reduced-motion:reduce){body :is(select,input){transition:none}}
+@media(forced-colors:active){
+ body select,.filters select,body progress{appearance:auto;background-image:none}
+ body input:not([type]){padding-left:10px;background-image:none}
+}
+</style>
+<header id="studyHead" class="studyHead">
+<div class="headRow">
+<a class="brand" href="index.html" aria-label="信息系统项目管理师 · 返回学习首页" title="学习首页"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>信息系统项目管理师</a>
+<div class="here">论文写作</div>
+<button type="button" aria-expanded="false" aria-controls="studyMenu"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg><span class="wideLabel">更多</span><span class="mobileLabel">导航</span></button>
+<div id="studyMenu" class="navMenu" role="navigation" aria-label="学习导航"><div class="modules"><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html">逐点精讲</a><a href="考点溯源自测.html">考点溯源自测</a><a href="历年真题练习.html">历年真题</a><a href="考纲图解记忆版.html">翻卡自测</a><a href="论文写作.html" aria-current="page">论文写作</a></div><div class="quick"><a href="index.html">学习首页</a><a href="index.html#study">学习路线</a><a href="index.html#review">我的复习</a><a href="index.html#cloud" id="cloudStatus" aria-label="云端同步">云端同步</a><a href="index.html#backup">记录备份</a></div></div>
+</div></header>
+<script>;(()=>{
+ const bar=document.getElementById('studyHead')
+ const toggle=bar.querySelector('button'),menu=bar.querySelector('.navMenu')
+ const set=open=>{
+  menu.classList.toggle('open',open)
+  toggle.setAttribute('aria-expanded',String(open))
+ }
+ toggle.onclick=()=>set(!menu.classList.contains('open'))
+ document.addEventListener('click',e=>{if(!toggle.contains(e.target))set(false)})
+ bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))set(false)})
+ bar.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.classList.contains('open')){set(false);toggle.focus()}
+ })
+ matchMedia('(max-width:930px)').addEventListener('change',()=>set(false))
+})()
+</script>
+<!-- /shared-study-header -->
+<main>
+<div class="bar"><h1>论文写作</h1><span class="muted">2020—2026 年 · <span id="total"></span> 道公开整理题 · 2 篇精读</span></div>
+<nav class="tabs" aria-label="论文学习"><button data-view="bank">历年题解</button><button data-view="method">写作方法</button><button data-view="models">范文精读</button><button data-view="draft">动笔练习</button></nav>
+<section id="bank">
+<div class="filters"><select aria-label="筛选年份" id="year"><option value="">全部年份</option></select><select aria-label="选择论题" id="picker"></select></div>
+<h2 id="topic"></h2>
+<div class="box"><b>题目要你完成什么</b><p id="ask"></p></div>
+<details id="outline"><summary>展开教材知识点</summary><ol id="points"></ol><div id="chapter"></div></details>
+<h3>怎么组织正文</h3><p id="logic"></p>
+<h3>可以拿什么作证</h3><p id="evidence"></p>
+<div class="warn"><b>易错点　</b><span id="mistake"></span></div>
+<div id="extra"></div>
+<div class="switch"><button class="primary" data-view="draft">练写这道题 →</button><button data-view="method">拆题方法</button><button id="read">范文精读</button></div>
+<div id="book"><b>回到第四版教材</b><div id="links"></div></div>
+<small>题意为第三方公开整理或考生回忆的摘要，非官方试卷。写法、举证和易错点为教学分析，非评分细则。未确认的题号及批次不补写。</small>
+<div id="proof"></div>
+<details open><summary>哪些主题反复考？</summary>
+<p class="muted">每道论题按一个主要方向归类，可选题分别计数。点击主题查看对应年份。次数只反映本站收录样本。</p>
+<div id="freq"></div><div id="matches" class="refs"></div>
+<p>同一主题也会换问法。2022 上半年侧重权力与利益，2023 下半年第 1 批侧重参与度。2022 下半年要写质量核对单，2026 上半年第 1 批还要求设计准确性指标。</p>
+<div data-links="list hist 26a"></div></details>
+</section>
+<section id="method" hidden>
+<h2>把题目拆成能写的段落</h2>
+<p>先选一道题，再打开“动笔练习”。以下为写作建议。字数、摘要、表格和格式按当场题面执行。</p>
+<ol class="steps">
+<li><b>圈出动作和数量</b>把“说明、比较、绘制、计算”逐个抄到提纲。看到“三个指标及计算方法”，就在稿纸上留三行，每行都要有算法。只解释概念无法满足计算要求。</li>
+<li><b>选择有证据的项目</b>用业务问题、项目边界、参与时间、实际职责和交付成果定位项目。本人整理过哪些记录、参与了哪些决策？把团队完成的工作与本人贡献分开。涉及保密信息时做脱敏处理。</li>
+<li><b>每一问都用一个具体动作回答</b>先说当时的限制，再写依据、选择、执行和留下的记录。写“优化资源”时，点明哪两项活动争用同一资源，如何判断哪项可以推后，以及调整是否改变交付日期。</li>
+<li><b>图表要和正文互相印证</b>先给出图表要回答的问题，再说明结论。矩阵标清行列，曲线标清时点与单位。文中出现的需求编号、责任人、日期应与表格一致。</li>
+<li><b>用事实收尾</b>有验收记录就写验收对象与结果，有缺陷复测就交代未解决项。没有测量值时说明证据限制。末段指出哪项决定有效、有什么代价、下次怎样改。</li>
+</ol>
+<h3>同一份材料，怎样换角度写？</h3>
+<p>国家统计局公报披露，第七次全国人口普查使用电子设备采集、联网报送并开展事后质量抽查。选一个角度，比较同一事实的作用。</p>
+<details><summary>写质量管理</summary>说明抽查回答什么问题、指标衡量哪类错误。漏登率可以反映人口登记覆盖情况，无法证明每个字段都准确。</details>
+<details><summary>写交付绩效域</summary>区分采集渠道、产出的统计数据和数据支持决策的价值。再写如何验证交付物能满足需要。</details>
+<details><summary>写风险管理</summary>从漏报或重复登记的可能性出发，分析核查机制能发现哪些异常。若没有责任人及执行记录，应明确是复盘建议。</details>
+<div data-links="census"></div>
+<h3>三组最容易写混的概念</h3>
+<p><b>规划质量管理、管理质量、控制质量</b>分别关心合格要求和证据、团队的工作过程、交付结果。核对开发流程看审计，判断成果合格看检验。</p>
+<p><b>成本基准与项目预算</b>成本基准是经批准、按时间分配的预算，不含管理储备。加上管理储备才得到项目预算。解释偏差时，把已完成工作的预算价值与实际花费放在同一时点比较。</p>
+<p><b>风险与已发生的问题</b>风险描述尚不确定的事件或条件。事件发生后要处理现实影响，并重新判断后续风险。风险登记册和问题日志可以通过编号互相追溯。</p>
+<div data-refs="12.2.1 11.5.3 15.1.1 15.4.3 8.5"></div>
+</section>
+<section id="models" hidden>
+<h2>范文精读</h2>
+<p>两篇第三人称教学范文依据公开事实撰写，用来练习论证。篇幅经过压缩，未冒充考场答卷或个人经历。点击段落下方的批注查看写法。</p>
+<div class="switch"><button data-model="0">数据质量</button><button data-model="1">风险管理</button></div>
+<article id="m0">
+<h2>论人口普查电子化采集中的数据质量管理</h2>
+<div class="muted">对照 2026 上半年第 1 批 · 第七次全国人口普查</div>
+<h3>一条记录上报成功，能够证明什么？</h3>
+<p>第七次全国人口普查采用电子设备采集信息，普查员可以实时上报，普查对象也可以通过互联网自主填报。对这样一个有多种采集途径的数据工程，系统收到一份表，只能证明一次提交已经完成。要用这些数据描述人口情况，还得回答三个问题。应该登记的人是否都已覆盖？同一个人有没有重复出现？表内信息与实际情况是否相符？</p>
+<p>这三个问题需要不同的核查依据。即使表内每个必填项都有值，也可能缺少整户记录。反过来，即使找到了全部住户，仍然可能存在字段填写错误。评价数据质量要先界定评价对象，再选择可以验证它的方法。</p>
+<details><summary>批注 · 为什么从一份表写起？</summary>先交代真实业务，再把“质量好”拆成可以验证的问题。换成自己的项目时，补充你负责的数据对象和实际权限。</details>
+<h3>从统一规则到过程改进</h3>
+<p>国家统计局公布的公报记载，正式开展工作前组织了六项专项试点和一项综合试点，并制定普查方案与七项实施细则。从规划质量管理的角度看，统一流程的价值在于让不同采集人员能够依据同一规则判断一条记录是否符合要求。对信息系统项目而言，可以把业务规则和行业要求作为输入，逐项明确检查方法、判定依据和应留存的证据，形成质量管理计划和质量测量指标。</p>
+<p>计划还要落实到执行环节。公报提到数据追溯、问责和比对核查机制。沿着一条异常记录反向查找，管理者需要知道它从哪个渠道进入、经历了哪些处理、在哪一步发现差异。若多处反复出现同类疑问，应回看规则是否清楚、执行口径是否一致。以计划和已有检查记录为依据开展过程审查，把发现与改进建议写进质量报告，下一轮再检查改进是否落实。这是将管理质量用于该场景的分析。</p>
+<details><summary>批注 · 怎样区分公开事实和个人分析？</summary>试点数量与追溯机制见公报。质量报告的组织方式是教材方法的应用建议，不能写成普查机构已经公开的内部文件。</details>
+<h3>让检查结论有明确边界</h3>
+<p>控制质量时，面对的是已经形成的记录。直接评价可将待核数据与可信参照逐项比较，间接评价则从来源和采集方法等信息判断可信程度。公报披露了利用行政记录等资料进行比对的做法。出现差异时要先核对时间点和统计口径，再判断是否需要纠正。只有比较基础相同，差异才有解释价值。</p>
+<p>参照引用 GB/T 36344—2018 的公开材料，可以从规范性、完整性、准确性、一致性、时效性和可访问性六方面考虑。以准确性为例，两个系统保存了相同的值只能支持一致性判断。要证明数值正确，还要说明依据什么确认真实值。</p>
+<p>据此，我建议将准确性细化为以下三项指标。每项都在同一统计时点取样，分母限于适用且已取得可靠参照的样本。无法核验的记录另报数量和原因，分母为零时不出比率。</p>
+<ol><li>出生年月准确率。分子为出生年月与核实值相同的人数，除以可核验该字段的人数，再乘 100%。</li><li>居住地编码准确率。将核实地址按同一版区划规则转换成参照码，用编码匹配的记录数除以可核验地址的记录数，再乘 100%。</li><li>户内人数准确率。逐户比对登记人数和独立核实人数，用两者相符的户数除以可核验的户数，再乘 100%。</li></ol>
+<p>上述三种算法是针对场景设计的教学示例。公报披露的实际结果是事后质量抽查测得人口漏登率为 0.05%。这一结果能够说明登记覆盖情况，不能据此推导出生年月准确率为 99.95%。三项建议指标未见公报披露实测值。</p>
+<details><summary>批注 · 为什么没有填三组结果？</summary>计算方法可以依据业务设计。实测值必须来自记录。教材核对时应区分指标设计、质量测量结果和核实的交付成果。</details>
+<h3>复盘</h3>
+<p>回到最初的问题，电子化上报缩短了数据进入系统的路径，质量管理还要覆盖规则制定、过程审查和成果核验。今后设计同类系统时，我会把参照来源、适用样本、异常去向和复核证据放进同一张指标说明表。这样，一旦结果出现异常，团队就能分清问题来自采集、处理还是评价本身。</p>
+<div data-links="census std 26a"></div><div data-refs="5.2.3 12.2.1 12.3.3 12.4.3 12.5.3"></div>
+</article>
+<article id="m1" hidden>
+<h2>论跨系统接口风险的识别与跟踪</h2>
+<div class="muted">对照 2023 上半年 · 火星气候轨道器任务复盘</div>
+<h3>从接口约定找到风险</h3>
+<p>NASA 的火星气候轨道器承担火星观测及通信中继任务。根据 NASA 任务档案和第 641 号事故教训，地面软件输出的数据使用了英制单位，轨迹计算一方按接口文档约定的公制单位理解数据。单位偏差影响了轨迹计算，探测器过于接近火星，任务失败。</p>
+<p>这起事件值得信息系统项目关注，因为发送端生成了数据，接收端也能使用这些数值，双方却赋予它们不同的物理含义。只验证文件是否可读、字段是否为数字，仍可能漏掉足以影响任务目标的错误。</p>
+<details><summary>批注 · 先确定叙述时间</summary>事故已经发生。下文是从事前视角推演如何管理风险，所列台账和措施都是教学设计，不代表 NASA 的现场记录。</details>
+<h3>把隐含假设写入登记册</h3>
+<p>若对类似项目开展风险识别，我会让生成数据和使用数据的人员分别解释同一个字段。双方需说明来源、单位、转换位置以及下游用途。随后将接口文档、样例文件和计算程序的预期输入摆在一起检查。若接收方相信上游已完成转换，而提供方无法给出转换证据，就找到了一条需要验证的假设。</p>
+<p>据此可以把风险描述为，因跨系统数据转换职责不清，接口可能传递单位不符合约定的数值，造成轨迹估算偏差并影响任务安全。这样的记录把原因、未来事件和后果分开，也指出了下一步要核查的交接位置。</p>
+<h3>怎样决定优先级和应对措施</h3>
+<p>定性分析时，我会先追踪字段的下游用途。用于页面显示的错误和持续进入导航计算的错误，后果截然不同。后者可能影响后续决策，且普通格式检查不易发现，应优先安排验证。若没有历史频次和可靠的模型参数，就应记录估计依据的局限，不能为了让表格完整而填写任意概率。</p>
+<p>针对这项威胁，我建议采用减轻策略。先在接口说明中明确双方的单位、唯一转换位置和验证责任，再用同一组有独立参照结果的样例贯穿发送、转换和接收。验收时同时核查数值和单位。一旦结果超出经过批准的容差，应暂停该批数据进入后续计算，保留原始样例并通知相应负责人。实际容差应由专业人员按任务要求确定。</p>
+<details><summary>批注 · 为什么选择减轻？</summary>这些措施降低出错概率或影响。项目依然使用该接口，仍需跟踪剩余风险。写清选用依据，才能解释为什么选择这种策略。</details>
+<h3>让同一条风险记录逐步完善</h3>
+<p>风险登记册应该保留一条可以追踪的记录。下面以教学编号 R01 为例。</p>
+<ol><li>识别时记录接口单位偏差的原因和后果，提出由接口负责人跟踪，并保存待验证的假设。</li><li>分析时补记影响路径、优先处理的理由，以及尚缺的转换证据。</li><li>规划应对时约定联合验证、独立参照值和异常处置办法，明确谁执行、谁复核。</li><li>实施时关联验证记录。未执行的检查保持待办，不能提前填写通过。</li><li>监督时在接口变更后复查，发现实际错误就另立问题记录，纠正后复测，并更新剩余风险。</li></ol>
+<p>此次复盘最有价值的教训是，接口文档只能证明双方约定了什么，端到端验证才能说明真实数据经历了什么。若只把“加强沟通”写进总结，下一次交接仍然缺少判定依据。把假设、责任和验证证据放在同一条风险记录中，团队才能在软件版本变化时重新检查原来的判断。</p>
+<div data-links="mars lessons hist"></div><div data-refs="15.4.3 15.7.2 15.9.3"></div>
+</article>
+<h3>公开范文对读</h3>
+<p>观察企业系统范文怎样交代多模块协作，转诊平台范文怎样从业务复杂度引出风险。两篇均为第三方发表的旧文，未核验作者履历或成绩，过程名称请对照第四版。请按自己的真实职责写作。</p>
+<div data-links="qa ra"></div>
+</section>
+
+<section id="draft" hidden>
+<div class="bar"><b>按题练习</b><button data-view="bank">回题库换题</button></div>
+<h2 id="draftName"></h2><div class="box" id="prompt"></div>
+<details><summary>查看提纲提示</summary><p id="guide"></p><p>写清本人职责 → 说明具体约束 → 逐条回答题目 → 补上证据 → 复盘结果和局限。</p></details>
+<label for="writing">我的草稿</label>
+<textarea id="writing" rows="12" placeholder="从你实际参与的项目开始。请勿填写敏感信息。"></textarea>
+<div class="bar"><small id="count"></small><small id="saved" role="status"></small></div>
+<div class="switch"><button class="primary" id="export">下载草稿 TXT</button><button data-view="models">对照范文</button></div>
+<small>按题保存在当前浏览器，不上传、不参与学习记录同步或备份。请及时下载，清除浏览器数据可能导致丢失。计数仅作练习参考。</small>
+<h3>交卷前自查</h3><div id="checks"></div>
+</section>
+</main><script>
+(()=>{
+const focus={"范围":["9.2",[["规划范围管理","确定范围怎样界定、验收和控制"],["收集需求","弄清并记录相关方的需要"],["定义范围","说明本期具体做什么"],["创建工作分解结构（WBS）","把全部交付工作分成便于管理的小块"],["确认范围","正式接受已完成的成果"],["控制范围","跟踪范围状态并管理变化"]]],"进度":["10.2.1",[["规划进度管理","确定进度如何编制和控制"],["定义活动","列出完成工作包要做的动作"],["排列活动顺序","找出活动的先后依赖"],["估算活动持续时间","估计每项工作占用多少时间"],["制订进度计划","综合约束排出可执行的日程"],["控制进度","跟踪进度并处理变化"]]],"成本":["11.2.1",[["规划成本管理","规定成本怎样估算和控制"],["估算成本","预测需要支出的金额"],["制定预算","汇总估算并建立成本基准"],["控制成本","监控花费并管理预算变化"]]],"质量":["12.2.1",[["规划质量管理","确定合格要求和证明办法"],["管理质量","把质量计划落实为具体活动"],["控制质量","检查并记录实际成果是否合格"]]],"资源":["13.2.1",[["规划资源管理","约定资源怎样估算、获得和使用"],["估算活动资源","估计每项工作需要什么资源"],["获取资源","落实人员、设备和材料"],["建设团队","提高团队能力和协作水平"],["管理团队","跟踪成员表现并处理问题"],["控制资源","跟踪实物资源是否按计划使用"]]],"风险":["15.2.1",[["规划风险管理","确定风险管理的安排"],["识别风险","找出可能影响结果的因素"],["实施定性风险分析","按概率与影响等因素排列优先级"],["实施定量风险分析","用数值评估风险对总体目标的影响"],["规划风险应对","决定准备采取哪些行动"],["实施风险应对","把已经商定的措施落实"],["监督风险","持续观察风险与措施的效果"]]],"采购":["16.2.1",[["规划采购管理","决定哪些工作外购以及怎样购买"],["实施采购","征集和评价响应并落实合同"],["控制采购","跟踪履约和合同变化"]]],"干系人":["17.2.1",[["识别干系人","找出影响工作或受影响的人"],["规划干系人参与","决定各方以什么方式参与"],["管理干系人参与","与相关方协作，回应诉求并解决问题"],["监督干系人参与","检查参与效果并按需调整"]]],"合同":["16.6.3",[["签订管理","明确双方责任和交付约定"],["履行管理","按约定追踪交付、验收和支付"],["变更管理","评估条款调整并保存双方确认依据"],["档案管理","留存合同版本及履约记录"],["违约索赔管理","按合同梳理事件、证据和影响"]]],"23b":["18.5.1",[["项目过程","检查工作步骤能否带来价值"],["项目制约因素","在范围、工期、预算等限制下取舍"],["工作过程和能力","让团队集中精力完成工作"],["沟通和参与","安排信息流动并获得反馈"],["实物资源","确保设备和材料可用"],["采购","协调外部供给"],["新工作和变更","评估新增事项的影响"],["学习和持续改进","将复盘发现用于后续工作"]]],"25a":["18.6.1",[["价值的交付","成果为谁带来什么可验证的好处"],["可交付物","明确需求、范围和能检查的成果"],["质量","判断成果是否符合要求、适合用途"]]],"25b":["18.8.1",[["风险","尚未发生的事件或条件可能带来威胁或机会"],["模糊性","相关人员可能对同一要求有不同理解"],["复杂性","多个相互影响的因素使结果难以预测"],["不确定性的应对方法","利用信息收集、小范围试验等方法减少未知"]]]},questions=[{"id":"26b","date":"2026 上半年 · 第 2 批","title":"AI 安全与风险管理","tag":"风险","refs":"15.2.1 15.4.3 15.7.2 15.9.2","ask":"从政策适用范围切入，结合 AI 项目解释各风险管理过程，再列三项独有风险和对应处置。","logic":"先说明谁在使用什么模型，数据从哪里来。按规划、识别、定性和定量分析、规划应对、实施、监督组织事实。写清哪些分析实际执行过。","evidence":"三行风险表，每行写触发条件、潜在损害、责任人、措施和复核办法。","mistake":"只列法律名称，或把所有内部系统一概当作面向公众的服务。","urls":"26b law mark"},{"id":"26a","date":"2026 上半年 · 第 1 批","title":"项目质量管理与数据准确性","tag":"质量","refs":"5.2.3 12.2.1 12.3.3 12.4.2 12.5.3","ask":"以数据开发利用项目为背景，说明评价方法与维度、行业场景中三个过程的输入输出，并结合标准给出三项准确性指标及算法。","logic":"直接评价要选可靠参照。间接评价可从来源和采集方式判断可信度。规划时写要求与度量，管理时写审计和改进，控制时写核验记录及结论。","evidence":"三项指标都写清对象、参照值、分子、分母和异常样本处理。下方范文给出推导示例。","mistake":"字段齐全不代表内容正确，两张表相同也可能同时出错。","urls":"26a 26c std"},{"id":"25b","date":"2025 上半年 · 第 2 批","title":"不确定性绩效域","tag":"绩效域","refs":"18.8.1 18.8.2 18.8.3","ask":"解释预期目标，从产品或交付物出发说明与另外七个绩效域的联系，并提出应对办法。","logic":"选一项尚未确定的交付要求，逐一说明它对干系人、团队、开发方法和生命周期、规划、项目工作、交付、度量的影响。","evidence":"列出未知事项、受影响的决定、怎样获得信息，以及得到信息后调整什么。","mistake":"只背风险应对策略，遗漏模糊性、复杂性及绩效域之间的关系。","urls":"25"},{"id":"25a","date":"2025 上半年 · 第 1 批","title":"交付绩效域","tag":"绩效域","refs":"18.6.1 18.6.2 18.6.3","ask":"说明交付关注点，按五个过程组分析协作目标，分别设计交付度量。","logic":"围绕价值、可交付物和质量，按启动、规划、执行、监控、收尾展开。每组说明谁与谁配合、共同解决哪件事。","evidence":"写五行对照，列出过程组、协同绩效域、目标、指标和数据来源。","mistake":"把过程组当成固定的五个生命周期阶段，或只统计交付次数。","urls":"25"},{"id":"24b","date":"2024 上半年 · 第 2 批","title":"成本管理","tag":"成本","refs":"11.2.1 11.1.2 11.5.3 11.6.2","ask":"交代成本基准如何建立，解释累计成本曲线及成本控制。","logic":"把估算按工作包汇总，说明储备归属，再按计划时间分配。将同一时点的计划价值、挣值和实际成本对照分析。","evidence":"画累计成本随时间变化的 S 曲线，标明横纵轴、单位、检查时点和图例。","mistake":"把管理储备计入成本基准，或仅凭花得少就判断节约。","urls":"24b"},{"id":"24a","date":"2024 上半年 · 第 1 批","title":"进度管理","tag":"进度","refs":"10.2.1 10.3.3 10.7.2 10.7.3 10.8.2","ask":"结合进度管理计划及各过程成果说明进度控制，解释如何优化资源。","logic":"先交代报告周期与偏差判断方法，再用活动依赖、工期估算和资源限制说明基准如何得到。最后写偏差出现后的选择。","evidence":"列出冲突资源、受影响活动、浮动时间和调整前后的关键路径。","mistake":"资源平衡可能改变关键路径。资源平滑受浮动时间限制，不能承诺解决所有冲突。","urls":"24a"},{"id":"23d","date":"2023 下半年 · 第 4 批","title":"资源管理","tag":"资源","refs":"13.2.1 13.5.3 13.7.2 13.8.2","ask":"交代资源管理过程，比较人员和实物在获取与管理控制上的差别。","logic":"沿规划、估算、获取、建设团队、管理团队、控制资源展开。以同一活动为线索对比需要的技能和设备。","evidence":"做一张对照表，人员一侧写能力、可用性和反馈，设备一侧写数量、占用和归还。","mistake":"把团队冲突处理写成实物资源控制。","urls":"hist"},{"id":"23c","date":"2023 下半年 · 第 3 批","title":"合同管理","tag":"合同","refs":"16.6.1 16.6.2 16.6.3","ask":"说明合同管理工作，结合所述项目列明主要约定。","logic":"从签订、履行、变更、档案和违约索赔五方面找证据。用一项交付物把技术要求、验收和付款衔接起来。","evidence":"按对象、交付日期、验收依据、付款条件、变更及争议处理组织条款提纲。","mistake":"只写通用条款，付款节点和项目里程碑对不上。","urls":"hist"},{"id":"23b","date":"2023 下半年 · 第 2 批","title":"项目工作绩效域","tag":"绩效域","refs":"18.5.1 18.5.2 18.5.3","ask":"解释项目工作绩效域要点，选择最需要管理的事项，说明做法和体会。第二问按信管网单题整理。","logic":"从过程、制约因素、工作与能力、沟通参与、实物资源、采购、新工作与变更、学习改进八方面选取相互关联的工作。","evidence":"写一条从发现瓶颈到调整工作方式、检查成效的过程记录。","mistake":"把项目工作绩效域写成对团队成员打绩效分。","urls":"work hist"},{"id":"23a","date":"2023 下半年 · 第 1 批","title":"干系人管理","tag":"干系人","refs":"17.2.1 17.4.2 17.6.2","ask":"联系项目说明管理过程与做法，用参与度评估矩阵分析干系人。","logic":"识别对象后分别记录当前和期望的参与程度。针对差距安排参与方式，执行后复查。","evidence":"矩阵按不知晓、抵制、中立、支持、领导等状态标出当前位置和目标位置，再写调整行动。","mistake":"把参与程度与权力、利益大小混用。","urls":"hist"},{"id":"23s","date":"2023 上半年","title":"风险管理","tag":"风险","refs":"15.2.1 15.4.3 15.7.2 15.9.3","ask":"细说识别与应对，展示风险登记册怎样逐步完善。","logic":"保留同一个风险编号，先写原因、可能事件和影响，再补优先级、责任人、应对措施，最后更新触发和跟踪情况。","evidence":"呈现同一条记录在识别、分析、应对和监督时的变化。","mistake":"把已发生的故障一直当作未来风险，或只给一张没有变化过程的表。","urls":"hist"},{"id":"22b","date":"2022 下半年","title":"质量管理","tag":"质量","refs":"12.2.1 12.4.2 12.5.2","ask":"说明各过程的目的、角色、活动及成果，展开质量保证实践并设计 QA 核对单。","logic":"保留旧题中的质量保证用语，对照第四版管理质量的审计与改进工作。再说明交付成果怎样核验。","evidence":"核对单写检查对象、通过条件、记录位置、责任人、结果和复查安排。","mistake":"只写软件测试，漏掉对工作流程的检查和改进。","urls":"hist"},{"id":"22a","date":"2022 上半年","title":"干系人管理","tag":"干系人","refs":"17.2.1 17.3.2 17.4.3 14.3.3","ask":"比较干系人、沟通与需求管理，按权力和利益分析对象并给出策略。","logic":"先区分谁会影响项目、信息如何传达、需求怎样确认和跟踪。再解释关键人的权力和利益判断依据。","evidence":"画四象限，把项目中的角色放入相应位置，逐一说明联系频率和参与方式。","mistake":"只画方格，未把分类转化为具体行动。","urls":"hist"},{"id":"21d","date":"2021 下半年","title":"进度管理","tag":"进度","refs":"10.2.1 10.7.3 10.8.2","ask":"说明进度过程、延误处理及甘特图计划。","logic":"先确定延误是否消耗浮动时间或推迟交付，再比较增派资源和并行工作的成本与返工风险。","evidence":"甘特图应能读到活动名称、时标、起止和关键里程碑。","mistake":"只给最终日期，无法看出活动之间的依赖。","urls":"hist"},{"id":"21c","date":"2021 下半年","title":"招投标管理","tag":"采购","refs":"16.2.1 16.3.3 16.4.2 16.4.3","ask":"梳理招投标、评分表和从编写投标文件到递交时的注意事项。","logic":"分别写买方制定评审依据和投标方响应要求的工作。对照实际招标文件说明如何核验完整性和递交方式。","evidence":"表中写评审项、权重、评分依据、证明材料，并复核权重合计。","mistake":"混淆买方与卖方职责，把个别项目约定当作通用规则。","urls":"hist"},{"id":"21b","date":"2021 上半年","title":"合同管理","tag":"合同","refs":"16.6.2 16.6.3","ask":"说明管理过程、监理参与的索赔处理及合同主要条款。","logic":"沿事件发生、收集依据、通知、提交材料、审核与处理说明各方职责。程序和时间按项目实际约定核实。","evidence":"列出事件时间线、合同依据、影响证明、有关方意见和处理结果。","mistake":"虚构统一的索赔时限或审批权限。","urls":"hist"},{"id":"21a","date":"2021 上半年","title":"范围管理","tag":"范围","refs":"9.2 9.4.3 9.6.2 9.6.3","ask":"从范围管理过程写到核心需求的追踪，给出与项目一致、至少五层的工作分解结构。","logic":"先划定本期边界，再把核心需求映射到交付物、工作包和验收依据。逐层检查有没有漏项或重复。","evidence":"用同一编号关联需求跟踪矩阵和 WBS，并明确标出层级。","mistake":"用时间顺序的待办清单代替范围分解。五层要求只对应这道题。","urls":"hist"},{"id":"20b","date":"2020 下半年","title":"采购管理","tag":"采购","refs":"16.2.1 16.3.3 16.4.2 16.5.3","ask":"解释采购管理过程以及需要招投标时的程序。","logic":"交代为何外购、如何明确采购内容、怎样选定卖方、如何监督履行并收尾。","evidence":"按采购工作说明书、评审依据、协议和验收记录排列材料。","mistake":"只写招标经过，跳过履约监督。","urls":"hist"},{"id":"20a","date":"2020 下半年","title":"成本管理","tag":"成本","refs":"11.2.1 11.4.3 11.5.3 11.6.2","ask":"说明成本管理过程，重点解释预算形成。","logic":"区分单项估算、汇总预算、按时间展开的成本基准和项目总预算。写明批准依据及后续控制方法。","evidence":"从一项活动向上追溯到工作包、控制账户、成本基准和总预算。","mistake":"混淆应急储备与管理储备的归属。","urls":"hist"}],sources={"list":["信管网 · 2020—2024 年题名与批次核对","https://m.cnitpm.com/pm1/173980st27qy4lc7.html"],"hist":["希赛网 · 2020—2024 年题目整理","https://www.educity.cn/rk/5351229.html"],"work":["信管网 · 2023 下半年第 2 批","https://m.cnitpm.com/pm1/152411gej6id4hoy.html"],"24a":["希赛网 · 2024 第 1 批","https://www.educity.cn/rk/5314471.html"],"24b":["希赛网 · 2024 第 2 批","https://www.educity.cn/rk/5314475.html"],"25":["环球网校 · 2025 两批考生回忆","https://www.hqwx.com/rkgjzc-kaoshi/news/17482255385878.html"],"26a":["希赛网 · 2026 第 1 批","https://www.educity.cn/rk/5522949.html"],"26c":["信管网 · 2026 第 1 批","https://www.cnitpm.com/pm1/1866132n4cnjjuf1.html"],"26b":["希赛网 · 2026 第 2 批","https://www.educity.cn/rk/5513652.html"],"law":["国家网信办 · 暂行办法第 2、7、8、11 条","https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"],"std":["苏州市市场监管局 · 数据质量六维度参照材料 PDF","https://scjgj.suzhou.gov.cn/szqts/cszhfwbzh/202412/96d89e28fb8343d488436311f81aa738/files/c5a1b924a5c84beb80f1d20021f81d2a.pdf#page=9"],"census":["国家统计局 · 第七次全国人口普查公报（第一号）","https://www.stats.gov.cn/sj/tjgb/rkpcgb/qgrkpcgb/202302/t20230206_1902001.html"],"mars":["NASA · 火星气候轨道器任务档案","https://science.nasa.gov/mission/mars-climate-orbiter/"],"lessons":["NASA · 事故教训第 641 号","https://llis.nasa.gov/lesson/641"],"qa":["信管网 · 企业管理信息系统质量管理范文","https://www.cnitpm.com/pm1/37611.html"],"ra":["信管网 · 分级转诊平台风险管理范文","https://www.cnitpm.com/pm1/125499.html"],"mark":["国家网信办 · 生成合成内容标识办法第 2、4、5、9、14 条","https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm"]},refs={"10.2.1":"项目进度管理过程 · 过程概述","10.3.3":"规划进度管理 · 输出","10.7.2":"制订进度计划 · 工具与技术","10.7.3":"制订进度计划 · 输出","10.8.2":"控制进度 · 工具与技术","11.1.2":"管理基础 · 相关术语和定义","11.2.1":"项目成本管理过程 · 过程概述","11.4.3":"估算成本 · 输出","11.5.3":"制定预算 · 输出","11.6.2":"控制成本 · 工具与技术","12.2.1":"项目质量管理过程 · 过程概述","12.3.3":"规划质量管理 · 输出","12.4.2":"管理质量 · 工具与技术","12.4.3":"管理质量 · 输出","12.5.2":"控制质量 · 工具与技术","12.5.3":"控制质量 · 输出","13.2.1":"项目资源管理过程 · 过程概述","13.5.3":"获取资源 · 输出","13.7.2":"管理团队 · 工具与技术","13.8.2":"控制资源 · 工具与技术","14.3.3":"规划沟通管理 · 输出","15.1.1":"管理基础 · 项目风险概述","15.2.1":"项目风险管理过程 · 过程概述","15.4.3":"识别风险 · 输出","15.7.2":"规划风险应对 · 工具与技术","15.9.2":"监督风险 · 工具与技术","15.9.3":"监督风险 · 输出","16.2.1":"项目采购管理过程 · 过程概述","16.3.3":"规划采购管理 · 输出","16.4.2":"实施采购 · 工具与技术","16.4.3":"实施采购 · 输出","16.5.3":"控制采购 · 输出","16.6.1":"项目合同管理 · 合同的类型","16.6.2":"项目合同管理 · 合同的内容","16.6.3":"项目合同管理 · 合同管理过程","17.2.1":"项目干系人管理过程 · 过程概述","17.3.2":"识别干系人 · 工具与技术","17.4.2":"规划干系人参与 · 工具与技术","17.4.3":"规划干系人参与 · 输出","17.6.2":"监督干系人参与 · 工具与技术","18.5.1":"项目工作绩效域 · 绩效要点","18.5.2":"项目工作绩效域 · 与其他绩效域的相互作用","18.5.3":"项目工作绩效域 · 执行效果检查","18.6.1":"交付绩效域 · 绩效要点","18.6.2":"交付绩效域 · 与其他绩效域的相互作用","18.6.3":"交付绩效域 · 执行效果检查","18.8.1":"不确定性绩效域 · 绩效要点","18.8.2":"不确定性绩效域 · 与其他绩效域的相互作用","18.8.3":"不确定性绩效域 · 执行效果检查","5.2.3":"数据工程 · 数据运维","8.5":"指导与管理项目工作","9.2":"项目范围管理过程","9.4.3":"收集需求 · 输出","9.6.2":"创建WBS · 工具与技术","9.6.3":"创建WBS · 输出"}
+const el=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)]
+const write=(id,t)=>el(id).textContent=t
+function links(node,ids,external){
+ node.className='refs'+(external?' external':'');node.replaceChildren()
+ for(const key of ids.split(' ')){
+ const a=document.createElement('a')
+ if(external){const [label,url]=sources[key];a.href=url;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener noreferrer'}
+ else {a.textContent=key+' '+refs[key];a.href='逐点精讲.html#'+key}
+ node.append(a)
+ }
+}
+all('[data-links]').forEach(n=>links(n,n.dataset.links,true))
+all('[data-refs]').forEach(n=>links(n,n.dataset.refs,false))
+const picker=el('picker'),year=el('year'),area=el('writing')
+const checks=['项目事实、本人职责和时间线可以核实','逐项回应题面的动作与数量要求','每段写明选择理由和执行证据','图表、指标口径与正文一致','写出结果、局限及可复用的经验']
+checks.forEach(s=>{const l=document.createElement('label'),box=document.createElement('input');l.className='check';box.type='checkbox';l.append(box,' '+s);el('checks').append(l)})
+const boxes=all('#checks input'),memory=new Map()
+let current,view,timer,model=0,dirty=false
+const key=id=>'essay.v1.'+location.pathname+'.'+id
+function count(){write('count',Array.from(area.value.replace(/\s/g,'')).length+' 个非空白字符')}
+function save(){
+ clearTimeout(timer)
+ if(!dirty||!current)return
+ const data={text:area.value,done:boxes.map(b=>b.checked)}
+ memory.set(current.id,data)
+ try{localStorage.setItem(key(current.id),JSON.stringify(data));write('saved','草稿已保存在本机')}
+ catch{write('saved','无法保存到本机，请下载草稿')}
+ dirty=false
+}
+function edit(){dirty=true;count();write('saved','正在保存…');clearTimeout(timer);timer=setTimeout(save,350)}
+area.oninput=edit;boxes.forEach(b=>b.onchange=edit);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})
+function restore(){
+ let data=memory.get(current.id)
+ if(!data)try{data=JSON.parse(localStorage.getItem(key(current.id)))}catch{}
+ area.value=data?.text||'';boxes.forEach((b,i)=>b.checked=!!data?.done?.[i]);count()
+ write('saved',data?'已恢复草稿':'')
+}
+el('export').onclick=()=>{save();const a=document.createElement('a');a.download=current.date+' '+current.title+'.txt';a.href=URL.createObjectURL(new Blob(['\ufeff',current.date,' ',current.title,'\n\n',area.value],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function showModel(n){
+ model=n
+ all('[data-model]').forEach((b,i)=>{b.setAttribute('aria-pressed',i===n);el('m'+i).hidden=i!==n})
+}
+all('[data-model]').forEach(b=>b.onclick=()=>{showModel(+b.dataset.model);history.replaceState(null,"","#"+current.id+"/models/"+model)})
+function choose(q){
+ if(current!==q){
+ save();current=q;restore();showModel(q.tag==='风险'?1:0)
+ }
+ if(!q.date.startsWith(year.value))year.value=''
+ picker.replaceChildren(...questions.filter(x=>x.date.startsWith(year.value)).map(x=>new Option(x.date+' · '+x.title,x.id)))
+ picker.value=q.id
+ const date=document.createElement('small');date.textContent=q.date;el('topic').replaceChildren(date,q.title)
+ for(const id of ['ask','logic','evidence','mistake'])write(id,q[id])
+ write('draftName',q.date+' · '+q.title);write('prompt',q.ask);write('guide',q.logic+' '+q.evidence)
+ links(el('links'),q.refs,false);links(el('proof'),q.urls+(q.date.slice(0,4)<='2024'?' list':''),true)
+ const [chapter,items]=focus[q.id]||focus[q.tag]
+ el('outline').open=false
+ el('outline').querySelector('summary').textContent='先读懂这道题 · '+items.length+' 个教材要点（通俗整理）'
+ el('points').replaceChildren(...items.map(([name,text])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=name;li.append(b,'　'+text);return li}))
+ links(el('chapter'),chapter,false)
+ const tip=el('extra');tip.replaceChildren()
+ const note={
+ '26b':'先核对适用范围。《生成式人工智能服务管理暂行办法》第二条涉及向境内公众提供生成式人工智能服务。练习时可对照第七、八、十一条，分别讨论训练数据来源、标注偏差和用户信息保护。按项目实际环节选择来源核验、抽样复核、减少非必要采集等措施。法规示例不覆盖全部 AI 场景。',
+ '26a':'规划质量管理将项目要求转成计划与质量测量指标。管理质量可依据计划和测量记录审查过程并形成质量报告。控制质量将交付成果与要求对比，记录测量结果并核实成果。打开数据质量范文可对照三项算法。',
+ '25a':'练习设计举例。规划时核实多少项已确认需求具有验收准则，执行时统计哪些交付物已完成核验，收尾时对照移交清单检查未交接项。每项都交代统计范围、时点和责任人。'
+ }[q.id]
+ if(q.id==='26b'){
+ const d=document.createElement('details'),summary=document.createElement('summary')
+ summary.textContent='怎样把 AI 标识要求写成具体检查？'
+ d.append(summary,'先对照 2025 年 9 月 1 日施行的《人工智能生成合成内容标识办法》第二条判断适用范围。若项目涉及生成内容导出，结合第四、五、九条核对显式标识适用条件、文件元数据隐式标识及例外条件。练习时将“导出后标识丢失”写成风险，提出抽样核验导出文件并保留检查记录。')
+ tip.append(d)
+ }
+ if(note){const p=document.createElement('p');p.className='box';p.textContent=note;tip.append(p)}
+}
+function display(v){
+ save();view=v
+ all('main>section').forEach(s=>s.hidden=s.id!==v)
+ all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v))
+}
+function go(q,v){choose(q);display(v);const hash='#'+q.id+'/'+v+'/'+model;if(location.hash!==hash)location.hash=hash;window.scrollTo(0,0)}
+function route(){let [id,v,m]=location.hash.slice(1).split('/');choose(questions.find(q=>q.id===id)||questions[0]);display(['method','bank','models','draft'].includes(v)?v:'bank');if(m==='0'||m==='1')showModel(+m)}
+addEventListener('hashchange',route)
+all('[data-view]').forEach(b=>b.onclick=()=>go(current,b.dataset.view))
+el('read').onclick=()=>{showModel(current.tag==='风险'?1:0);go(current,'models')}
+write('total',questions.length)
+for(const y of new Set(questions.map(q=>q.date.slice(0,4))))year.add(new Option(y+' 年',y))
+year.onchange=()=>go(questions.find(q=>q.date.startsWith(year.value)),'bank')
+picker.onchange=()=>go(questions.find(q=>q.id===picker.value),'bank')
+const groups=new Map()
+questions.forEach(q=>{if(!groups.has(q.tag))groups.set(q.tag,[]);groups.get(q.tag).push(q)})
+for(const [name,items] of [...groups].sort((a,b)=>b[1].length-a[1].length)){
+ const b=document.createElement('button');b.textContent=name+' '+items.length+' 题'
+ b.onclick=()=>{all('#freq button').forEach(x=>x.setAttribute('aria-pressed',x===b));el('matches').replaceChildren(...items.map(q=>{const a=document.createElement('a');a.href='#'+q.id+'/bank';a.textContent=q.date+' '+q.title;a.onclick=e=>{e.preventDefault();year.value='';go(q,'bank')};return a}))}
+ el('freq').append(b)
+}
+route()
+})()
+</script></body></html>
