@@ -1,16 +1,17 @@
 const Records=(()=>{
  const lessons=new Set(Catalog.guides.map(x=>x[0])),topics=new Set(Object.keys(Catalog.points)),tests=new Set(Object.keys(Catalog.tests))
- const blank=()=>({pmRead:{},pmLast:null,pmIntroOpened:{},pmRead387:{done:{},star:{},order:'',last:''},pmOpened387:{},pm4source:{},pmExam04:{}})
+ const blank=()=>({pmRead:{},pmLast:null,pmIntroOpened:{},pmRead387:{done:{},star:{},order:'',last:''},pmOpened387:{},pm4source:{},pmExam04:{},pmPractice:{}})
  const keys=Object.keys(blank()),format='pm4-learning',version=1
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)
  function check(ok){if(!ok)throw Error('记录格式或编号不匹配，请使用本学习系统导出的 JSON 备份。')}
  function shape(x,keys){check(obj(x)&&Object.keys(x).every(k=>keys.includes(k))&&keys.every(k=>Object.hasOwn(x,k)))}
  function valid(x){
+  if(obj(x)&&!Object.hasOwn(x,"pmPractice"))x.pmPractice={}
   shape(x,keys);const r=x.pmRead387;shape(r,['done','star','order','last'])
   check(['','book','beginner'].includes(r.order)&&(r.last===''||topics.has(r.last)))
   check(x.pmLast===null||Number.isInteger(x.pmLast)&&x.pmLast>=0&&x.pmLast<lessons.size)
   const bool=v=>typeof v==='boolean'
-  for(const [map,ids,rule] of [[x.pmRead,lessons,bool],[x.pmIntroOpened,lessons,bool],[r.done,topics,bool],[r.star,topics,bool],[x.pmOpened387,topics,bool],[x.pm4source,topics,v=>['','已掌握','待复习'].includes(v)],[x.pmExam04,tests,v=>Number.isInteger(v)&&v>=0&&v<4]]){
+  for(const [map,ids,rule] of [[x.pmRead,lessons,bool],[x.pmIntroOpened,lessons,bool],[r.done,topics,bool],[r.star,topics,bool],[x.pmOpened387,topics,bool],[x.pm4source,topics,v=>['','已掌握','待复习'].includes(v)],[x.pmPractice,new Set(Object.keys(Catalog.practice)),v=>Number.isInteger(v)&&v>=0&&v<3],[x.pmExam04,tests,v=>Number.isInteger(v)&&v>=0&&v<4]]){
    check(obj(map));for(const [k,v] of Object.entries(map))check(ids.has(k)&&rule(v))
   }
   return x
@@ -25,7 +26,7 @@ const Records=(()=>{
  function parse(s){const b=JSON.parse(s);check(b?.format===format&&b.version===version);return valid(b.records)}
  function stats(x){
   let count=m=>Object.values(m).filter(Boolean).length, answers=Object.entries(x.pmExam04)
-  return {guide:count(x.pmRead),read:count(x.pmRead387.done),stars:count(x.pmRead387.star),mastered:Object.values(x.pm4source).filter(v=>v==='已掌握').length,review:Object.values(x.pm4source).filter(v=>v==='待复习').length,answered:answers.length,wrong:answers.filter(([id,v])=>Catalog.tests[id][1]!==v).length}
+  return {practice:Object.keys(x.pmPractice).length,practiceWrong:Object.entries(x.pmPractice).filter(([id,v])=>Catalog.practice[id]!==v).length,guide:count(x.pmRead),read:count(x.pmRead387.done),stars:count(x.pmRead387.star),mastered:Object.values(x.pm4source).filter(v=>v==='已掌握').length,review:Object.values(x.pm4source).filter(v=>v==='待复习').length,answered:answers.length,wrong:answers.filter(([id,v])=>Catalog.tests[id][1]!==v).length}
  }
  function plan(a,b,mode){
   const r=structuredClone(a);let conflicts=0
@@ -39,7 +40,7 @@ const Records=(()=>{
   }
   for(const k of ['pmRead','pmIntroOpened','pmOpened387'])merge(r[k],b[k],true)
   for(const k of ['done','star'])merge(r.pmRead387[k],b.pmRead387[k],true)
-  for(const k of ['pm4source','pmExam04'])merge(r[k],b[k],false)
+  for(const k of ['pm4source','pmExam04','pmPractice'])merge(r[k],b[k],false)
   for(const k of ['last','order'])if(b.pmRead387[k]&&(!r.pmRead387[k]||mode==='incoming'))r.pmRead387[k]=b.pmRead387[k]
   if(b.pmLast!==null&&(a.pmLast===null||mode==='incoming'))r.pmLast=b.pmLast
   return {records:mode==='replace'?b:r,conflicts}
@@ -62,9 +63,9 @@ const Records=(()=>{
   function preview(){
    const mode=$('policy').value,{records,conflicts}=plan(base,staged,mode)
    const statsList=[base,staged,records].map(stats)
-   const labels={guide:'导读已学',read:'精讲已学',stars:'收藏',mastered:'自测掌握',review:'待复习',answered:'真题已答',wrong:'错题'}
+   const labels={guide:'导读已学',read:'精讲已学',stars:'收藏',mastered:'自测掌握',review:'待复习',answered:'真题已答',wrong:'真题错题',practice:'随堂已答',practiceWrong:'随堂错题'}
    $('numbers').innerHTML=Object.entries(labels).map(([k,v])=>'<tr><th>'+v+'</th>'+statsList.map(t=>'<td>'+t[k]+'</td>').join('')+'</tr>').join('')
-   $('conflict').textContent='有 '+conflicts+' 条同编号记录不同。'+(mode==='replace'?'覆盖将移除备份中没有的本地记录。':'合并时保留两边的已学、浏览和收藏。自测、真题答案、阅读位置和顺序冲突时优先使用'+(mode==='incoming'?'备份':'本地')+'记录。')
+   $('conflict').textContent='有 '+conflicts+' 条同编号记录不同。'+(mode==='replace'?'覆盖将移除备份中没有的本地记录。':'合并时保留两边的已学、浏览和收藏。自测、随堂练习与真题答案、阅读位置和顺序冲突时优先使用'+(mode==='incoming'?'备份':'本地')+'记录。')
    $('preview').hidden=false;$('apply').textContent=mode==='replace'?'确认覆盖全部记录':'确认合并记录'
   }
   $('export').onclick=()=>{try{download();msg('已生成 JSON 备份，请妥善保存下载的文件。')}catch{msg('无法读取学习记录，请检查浏览器的本地存储权限。')}}

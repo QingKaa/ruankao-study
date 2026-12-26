@@ -1,0 +1,11 @@
+#lesson .practiceBox{margin:24px 0;padding:clamp(12px,3vw,24px);background:#f4f9f7;border:1px solid #c7dfda;border-radius:16px;color:#16383c;overflow-wrap:anywhere}
+#lesson .practiceBox h2{display:inline-block;margin:0 18px 0 0}
+.practiceCard,.practiceBox{scroll-margin-top:95px}
+.practiceCard{border-top:1px solid #c7dfda;padding:18px 0 10px}
+.practiceCard b,.practiceCard p{white-space:pre-line}
+#lesson .practiceCard label{display:flex;align-items:baseline;gap:10px;background:white;border:1px solid #d1dfdc;border-radius:9px;padding:10px;margin:9px 0;cursor:pointer;line-height:1.6}
+#lesson .practiceCard input{width:16px;height:16px;flex:none;margin:0;accent-color:#11695f}
+#lesson .practiceCard label:has(input:checked),#lesson .practiceCard label.pqRight{border-color:#168675;background:#def4eb}
+#lesson .practiceCard label.pqWrong{border-color:#bd582f;background:#fff0de}
+#lesson .practiceSubmit{background:#10685e;color:white;padding:8px 16px;margin-top:10px}
+#lesson .practiceSubmit:disabled{opacity:.55}

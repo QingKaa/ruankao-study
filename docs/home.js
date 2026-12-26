@@ -17,7 +17,12 @@ function render(){
   el('welcome').textContent='从认识项目开始';el('resumeText').textContent='从图书馆预约系统的案例出发，了解项目怎样从想法变成成果。';resume.href='入门讲解.html';resume.textContent='开始第一课　→'
  }
  el('paths').innerHTML=paths.map(([label,url,n,total,status],i)=>'<a class="path" href="'+url+'"><span>0'+(i+1)+'</span><div><div class="counts"><b>'+label+'</b><em>'+status+' '+n+' / '+total+'</em></div><progress value="'+n+'" max="'+total+'"></progress></div>→</a>').join('')
- const lists={'错题':[],'收藏':[],'待复习':[]}
+ const lists={'错题':[],'随堂错题':[],'收藏':[],'待复习':[]}
+ for(const [id,v] of Object.entries(x.pmPractice)){
+  if(v===Catalog.practice[id])continue
+  const [kind,k,num]=id.split('-'),intro=kind==='1'
+  lists.随堂错题.push([(intro?'导读 · '+guides.find(g=>g[0]===k)[1]:'精讲 · '+k+' '+points[k])+' · 第'+num+'题',(intro?'入门讲解':'逐点精讲')+'.html?retryPractice='+num+'#'+k])
+ }
  for(const [id,v] of Object.entries(x.pmExam04)){
   const [k,ans]=tests[id];if(ans===v)continue
   const [y,b,n]=id.split('-')
@@ -32,7 +37,7 @@ function render(){
   let bt=document.createElement('button');bt.textContent=label+' '+items.length
   bt.onclick=()=>{tab=label;render()};bt.className=tab===label?'active':'';el('reviews').append(bt)
  }
- if(!lists[tab].length){let p=document.createElement('p');p.textContent=({'错题':'答错的真题会出现在这里，点击即可重新练习。','收藏':'在逐点精讲中点击「收藏」，即可保存知识点。','待复习':'在考点自测中标记「待复习」，方便集中回顾。'})[tab];el('items').append(p)}
+ if(!lists[tab].length){let p=document.createElement('p');p.textContent=({'随堂错题':'随堂练习已答 '+s.practice+' 题，暂无错题。','错题':'答错的真题会出现在这里，点击即可重新练习。','收藏':'在逐点精讲中点击「收藏」，即可保存知识点。','待复习':'在考点自测中标记「待复习」，方便集中回顾。'})[tab];el('items').append(p)}
  for(let [label,url] of lists[tab]){let a=document.createElement('a');a.textContent=label+' →';a.href=url;el('items').append(a)}
 }
 if(location.protocol==='file:')el('location').textContent='当前为本机文件模式。请在原来学习时使用的浏览器中核对进度，再导出 JSON 备份。若浏览器隔离了本地文件存储，其他页面的进度可能不可见。'

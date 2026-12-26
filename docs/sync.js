@@ -5,7 +5,7 @@ const el=id=>document.getElementById(id), home=!!el('cloud'),repo='ruankao-study
 const get=key=>studyStorage.getItem('cloud.'+key),put=(key,v)=>studyStorage.setItem('cloud.'+key,v),del=k=>studyStorage.removeItem('cloud.'+k)
 const sessionKey='pm4.key:'+new URL('.',location.href).pathname
 const token=()=>get('key')||sessionStorage.getItem(sessionKey)
-const maps=['pmRead','pmIntroOpened','pmOpened387','pm4source','pmExam04','done','star']
+const maps=['pmRead','pmIntroOpened','pmOpened387','pm4source','pmExam04','pmPractice','done','star']
 const scalars=['pmLast','order','last']
 let active=false,queued=false,timer,applying=false,control=null,epoch=0,dirty=false
 function status(s,error=false){
