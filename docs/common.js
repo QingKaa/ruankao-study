@@ -10,10 +10,6 @@ const studyStorage=(()=>{
 })()
 ;(()=>{
  if(document.currentScript?.hasAttribute('data-home'))return
- const bar=document.createElement('div')
- bar.style.cssText='background:#e3eee9;display:flex;align-items:center;gap:12px;padding:9px 4%;font:14px/1.6 system-ui;flex-wrap:wrap;color:#17473e'
- bar.innerHTML='<a style="color:#115c51;font-weight:700;margin-right:auto" href="./index.html">← 学习首页</a><a style="color:#115c51" href="./index.html#cloud" id="cloudStatus">云端同步</a><a style="color:#115c51" href="./index.html#backup">学习记录导入 / 导出</a>'
- document.body.prepend(bar)
  let pdfURL=''
  document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#pdf-"]')

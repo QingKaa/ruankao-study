@@ -1,12 +1,146 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>学习首页 · 信息系统项目管理师</title><link rel="stylesheet" href="site.css?v=2"></head><body>
-<header><nav><b>信息系统项目管理师 <span>第四版</span></b><a href="#study">学习路线</a><a href="#review">我的复习</a><a href="#cloud">云端同步</a><a href="#backup">记录备份</a></nav></header>
+<!-- shared-study-header -->
+<style>/* Shared header. All rules are scoped to avoid changing lesson controls. */
+header.studyHead{display:block;position:relative;z-index:15;margin:0;padding:0;border:0;background:#133943;color:#fff;font:15px/1.4 system-ui,sans-serif;text-align:left}
+.studyHead *{box-sizing:border-box}
+.studyHead .headRow{width:100%;max-width:1260px;margin:auto;padding:0 3%;height:64px;display:flex;gap:16px;align-items:center;position:relative}
+.studyHead a,.studyHead button{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:0 10px;border:0;border-radius:8px;background:none;color:#e2f1ef;text-decoration:none;white-space:nowrap;font:500 15px/1.4 system-ui,sans-serif;min-height:38px;cursor:pointer}
+.studyHead .brand{font-weight:700;font-size:17px;letter-spacing:.02em;padding:0;margin-right:auto;color:#fff}
+.studyHead .brand svg{color:#9edbcf}
+.studyHead .here,.studyHead .mobileLabel{display:none}
+.studyHead .navMenu,.studyHead .modules{display:flex;align-items:center;gap:4px}
+.studyHead a:hover,.studyHead button:hover,.studyHead button[aria-expanded=true]{background:#285059;color:#fff;text-decoration:none}
+.studyHead a[aria-current=page]:not(.brand){background:#d9f3eb;color:#0b5b51;font-weight:700}
+.studyHead a:focus-visible,.studyHead button:focus-visible{outline:3px solid #ffc978;outline-offset:1px}
+.studyHead button{border:1px solid #527078}
+.studyHead .quick,.studyHead .navMenu.open{border-radius:14px}
+.studyHead .quick{display:none}
+.studyHead .open .quick{display:grid;position:absolute;right:3%;top:calc(100% - 4px);width:220px;padding:7px;background:#fff;border:1px solid #d7e6e2;box-shadow:0 10px 30px #15394424}
+.studyHead .quick a{justify-content:flex-start;color:#125b55}
+.studyHead .quick a:hover{background:#e9f5f2}
+.studyHead .quick a:focus-visible{outline-color:#168474}
+.studyHead .quick a[aria-current=page]{background:#d9f3eb}
+@media(max-width:930px){
+ .studyHead .headRow{height:54px;gap:10px;padding:0 14px}
+ .studyHead .brand{font-size:15px;margin:0;letter-spacing:0}
+ .studyHead .here{display:block;font-size:14px;font-weight:600;padding-left:10px;border-left:1px solid #67898a}
+ .studyHead button{margin-left:auto;font-size:14px;padding:0 9px}
+ .studyHead .wideLabel,.studyHead .navMenu{display:none}
+ .studyHead .mobileLabel{display:inline}
+ .studyHead .navMenu.open{position:absolute;display:block;top:calc(100% - 2px);left:10px;right:10px;max-height:calc(100dvh - 68px);overflow:auto;padding:10px;background:white;box-shadow:0 12px 24px #102b3440;border:1px solid #d7e6e2}
+ .studyHead .modules,.studyHead .open .quick{display:grid;grid-template-columns:1fr 1fr;position:static;gap:4px;width:auto;box-shadow:none;border:none;padding:0}
+ .studyHead .open .quick{border-top:1px solid #dbe5e2;padding-top:8px;margin-top:8px;border-radius:0}
+ .studyHead .navMenu a{justify-content:flex-start;color:#145c56;font-size:14px;white-space:normal;padding:6px 9px}
+ .studyHead .navMenu a:hover{background:#e9f5f2}
+ .studyHead .navMenu a:focus-visible{outline-color:#168474}
+}
+@media(max-width:370px){
+ .studyHead .headRow{gap:6px;padding:0 9px}
+ .studyHead .brand,.studyHead .here{font-size:13px;gap:4px}
+ .studyHead .here{padding-left:6px}
+ .studyHead button{padding:0 7px;font-size:13px;gap:4px}
+ .studyHead .brand svg{width:15px}
+}
+@media(min-width:931px){.studyHead button{order:1}}
+
+/* Common form controls. Leave radio buttons, file inputs and checkboxes native. */
+:root{
+ --field-line:#bdd2cd;--field-focus:#08776c;
+ --field-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%2314675f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ --field-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23467370' stroke-width='1.7'%3E%3Ccircle cx='8.5' cy='8.5' r='5.9'/%3E%3Cpath d='m13 13 4.4 4.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E")
+}
+body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]){
+ box-sizing:border-box;min-width:0;max-width:100%;height:44px;
+ padding:0 12px;border:1px solid var(--field-line);border-radius:11px;
+ background-color:#fff;color:#173d44;font:400 15px/1.4 system-ui,sans-serif;
+ box-shadow:0 2px 3px #13394306;transition:border-color .15s,box-shadow .15s
+}
+body select,.filters select{
+ appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;
+ background:var(--field-arrow) right 10px center/17px no-repeat,#fff;
+ padding:0 33px 0 12px
+}
+body .filters select{font-size:14px;padding:0 27px 0 10px;background-position:right 7px center}
+body input:not([type]),body input[type=search]{
+ padding-left:38px;background:var(--field-search) 12px center/18px no-repeat,#fff
+}
+body input::placeholder{color:#627978;opacity:1}
+body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]):hover{border-color:#609c93}
+body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]):focus{
+ outline:2px solid transparent;border-color:var(--field-focus);box-shadow:0 0 0 3px #0c796e24
+}
+body select:disabled{background-color:#edf2f1;color:#6a7e7d;cursor:default}
+body progress{
+ display:block;box-sizing:border-box;appearance:none;-webkit-appearance:none;border:none;
+ height:8px;width:100%;margin:9px 0 13px;border-radius:99px;overflow:hidden;
+ background:#dce9e6;accent-color:#08776c;--fill:linear-gradient(90deg,#0c675f,#1c9c84)
+}
+body progress::-webkit-progress-bar{background:#dce9e6;border-radius:99px}
+body progress::-webkit-progress-value{background:var(--fill);border-radius:99px}
+body progress::-moz-progress-bar{background:var(--fill);border-radius:99px}
+#stats progress,.path progress{margin:6px 0 0;height:7px}
+#ring{box-shadow:0 0 0 5px #ffffff0d,inset 0 0 0 1px #ffffff20}
+.studyContent>nav{display:grid;align-items:center;gap:10px;grid-template-columns:minmax(110px,170px) minmax(0,1fr) auto auto}
+.studyContent>nav:has(#year){grid-template-columns:1.2fr 1.3fr 1fr 2fr auto}
+.studyContent>nav :is(select,input,button){width:100%;margin:0;max-width:100%;height:44px;box-sizing:border-box}
+.studyContent>nav button{padding:0 14px;font-size:15px}
+#num{font-size:14px;color:#28655e;white-space:nowrap}
+@media(max-width:900px){
+ .studyContent>nav:has(#year){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #query{grid-column:span 2}
+}
+@media(max-width:800px){
+ body input:not([type]),body input[type=password]{font-size:16px}
+ .studyContent>nav{gap:8px}
+}
+@media(max-width:600px){
+ .studyContent>nav:has(#sel){padding:12px;grid-template-columns:1fr auto auto}
+ .studyContent>nav #kw{grid-row:1;grid-column:1/-1}
+ .studyContent>nav:has(#year){grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+ #query{grid-row:2;grid-column:1/-1}
+ #rnd{grid-column:2;grid-row:3}
+ .studyContent>nav select{font-size:14px}
+}
+@media(max-width:365px){
+ body .filters select{padding-left:8px;padding-right:23px;background-position:right 5px center}
+}
+@media(prefers-reduced-motion:reduce){body :is(select,input){transition:none}}
+@media(forced-colors:active){
+ body select,.filters select,body progress{appearance:auto;background-image:none}
+ body input:not([type]){padding-left:10px;background-image:none}
+}
+</style>
+<header id="studyHead" class="studyHead">
+<div class="headRow">
+<a class="brand" href="index.html" aria-label="信息系统项目管理师 · 返回学习首页" title="学习首页"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>信息系统项目管理师</a>
+<div class="here">学习首页</div>
+<button type="button" aria-expanded="false" aria-controls="studyMenu"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg><span class="wideLabel">更多</span><span class="mobileLabel">导航</span></button>
+<div id="studyMenu" class="navMenu" role="navigation" aria-label="学习导航"><div class="modules"><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html">逐点精讲</a><a href="考点溯源自测.html">考点溯源自测</a><a href="历年真题练习.html">历年真题</a><a href="考纲图解记忆版.html">翻卡自测</a></div><div class="quick"><a href="index.html" aria-current="page">学习首页</a><a href="#study">学习路线</a><a href="#review">我的复习</a><a href="#cloud">云端同步</a><a href="#backup">记录备份</a></div></div>
+</div></header>
+<script>;(()=>{
+ const bar=document.getElementById('studyHead')
+ const toggle=bar.querySelector('button'),menu=bar.querySelector('.navMenu')
+ const set=open=>{
+  menu.classList.toggle('open',open)
+  toggle.setAttribute('aria-expanded',String(open))
+ }
+ toggle.onclick=()=>set(!menu.classList.contains('open'))
+ document.addEventListener('click',e=>{if(!toggle.contains(e.target))set(false)})
+ bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))set(false)})
+ bar.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.classList.contains('open')){set(false);toggle.focus()}
+ })
+ matchMedia('(max-width:930px)').addEventListener('change',()=>set(false))
+})()
+</script>
+<!-- /shared-study-header -->
 <main>
 <section id="hero"><div><small>个人学习手册　/　第四版</small><h1 id="welcome">从认识项目开始</h1><p id="resumeText">从图书馆预约系统的案例出发，了解项目怎样从想法变成成果。</p><a id="resume" class="button" href="入门讲解.html">开始第一课　→</a></div>
 <div class="ring" id="ring"><div><strong id="rate">0%</strong>精讲进度</div></div></section>
 <div role="alert" id="warning"></div>
 <div class="dashboard">
-<section id="study"><h2>学习路线</h2><div id="paths"></div><a href="考纲图解记忆版.html">快速复习 · 翻记忆卡 →</a></section>
+<section id="study"><h2>学习路线</h2><div id="paths"></div><a href="考纲图解记忆版.html">快速复习 · 翻卡自测 →</a></section>
 <section id="review"><h2>我的复习</h2><div class="box"><div id="reviews"></div><div id="items"></div></div></section>
 </div>
 <section id="cloud"><h2>云端自动同步</h2><div class="box">
@@ -17,7 +151,7 @@
 <li>Repository access 选 <b>Only select repositories</b>，只勾选 <b>ruankao-study-sync</b>。在 Permissions 中把 <b>Contents</b> 设为 <b>Read and write</b>。其他权限保持默认。</li>
 <li>生成后粘贴到下方。请勿使用授予所有仓库权限的令牌，也不要把令牌发到聊天里。</li></ol>
 <label for="secret">GitHub 细粒度令牌</label>
-<input id="secret" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…" style="display:block;padding:12px;width:100%;max-width:480px;border:1px solid #aacac3;border-radius:9px;margin:8px 0">
+<input id="secret" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…" style="display:block;width:100%;max-width:480px;margin:8px 0">
 <label><input type="checkbox" id="remember"> 在此可信设备记住授权，关闭浏览器后继续同步</label>
 <p><small>勾选后令牌保存在此浏览器的本地存储，同源网页可以访问。未勾选时仅在当前标签页会话内保存。令牌仅发送给 GitHub API，不进入学习备份。</small></p>
 <button class="primary" id="connect">验证账号并开启同步</button></form>
@@ -28,12 +162,12 @@
 <p id="location">可独立备份或迁移本地记录，备份不含令牌。启用云同步时，导入和撤销也会同步到其他设备。</p>
 <div class="buttons"><button id="export" class="primary">导出学习记录</button><label class="button file">导入 JSON 文件<input type="file" id="upload" accept=".json,application/json"></label><button hidden id="undo">撤销本次导入</button></div>
 <p role="status" id="message"></p>
-<div id="preview" hidden><label for="policy">导入方式　</label><select id="policy"><option value="local">合并 · 本地优先</option><option value="incoming">合并 · 备份优先</option><option value="replace">覆盖本地全部记录</option></select>
+<div id="preview" hidden><label for="policy">导入方式　</label><select id="policy" aria-label="导入方式"><option value="local">合并 · 本地优先</option><option value="incoming">合并 · 备份优先</option><option value="replace">覆盖本地全部记录</option></select>
 <p id="conflict"></p><table><thead><tr><th>项目</th><th>当前</th><th>备份</th><th>导入后</th></tr></thead><tbody id="numbers"></tbody></table>
 <div class="buttons"><button class="primary" id="apply">确认合并记录</button><button id="cancel">取消</button></div></div>
 <details><summary>备份包含哪些内容？</summary>包含导读、精讲及浏览状态、上次阅读位置、学习顺序、收藏、自测标记、随堂练习和真题答题记录。文件不含教材或题库，不会自动上传。合并时保留两边的已学与收藏；覆盖会用备份替换全部记录。导入后在本页可撤销一次，离开或刷新页面后失效。</details>
 </div></section>
 <footer>学习资料依据第四版教材及公开回忆题整理。案例为教学示例。PDF 页码对应含封面的 752 页文件。</footer>
 </main>
-<script src="common.js?v=2" data-home></script><script src="catalog.js?v=3"></script><script src="records.js?v=3"></script><script src="home.js?v=3"></script><script src="sync.js?v=3"></script>
+<script src="common.js?v=4" data-home></script><script src="catalog.js?v=3"></script><script src="records.js?v=3"></script><script src="home.js?v=4"></script><script src="sync.js?v=3"></script>
 </body></html>
