@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习首页 · 信息系统项目管理师</title><link rel="stylesheet" href="site.css"></head><body>
+<header><nav><b>信息系统项目管理师 <span>第四版</span></b><a href="#study">学习路线</a><a href="#review">我的复习</a><a href="#backup">记录备份</a></nav></header>
+<main>
+<section id="hero"><div><small>个人学习手册　/　第四版</small><h1 id="welcome">从认识项目开始</h1><p id="resumeText">从图书馆预约系统的案例出发，了解项目怎样从想法变成成果。</p><a id="resume" class="button" href="入门讲解.html">开始第一课　→</a></div>
+<div class="ring" id="ring"><div><strong id="rate">0%</strong>精讲进度</div></div></section>
+<div role="alert" id="warning"></div>
+<div class="dashboard">
+<section id="study"><h2>学习路线</h2><div id="paths"></div><a href="考纲图解记忆版.html">快速复习 · 翻记忆卡 →</a></section>
+<section id="review"><h2>我的复习</h2><div class="box"><div id="reviews"></div><div id="items"></div></div></section>
+</div>
+<section id="backup"><h2>学习记录备份</h2><div class="box">
+<p id="location">记录保存在当前浏览器。换设备或从离线版迁移时，先在原设备导出，再到这里导入。</p>
+<div class="buttons"><button id="export" class="primary">导出学习记录</button><label class="button file">导入 JSON 文件<input type="file" id="upload" accept=".json,application/json"></label><button hidden id="undo">撤销本次导入</button></div>
+<p role="status" id="message"></p>
+<div id="preview" hidden><label for="policy">导入方式　</label><select id="policy"><option value="local">合并 · 本地优先</option><option value="incoming">合并 · 备份优先</option><option value="replace">覆盖本地全部记录</option></select>
+<p id="conflict"></p><table><thead><tr><th>项目</th><th>当前</th><th>备份</th><th>导入后</th></tr></thead><tbody id="numbers"></tbody></table>
+<div class="buttons"><button class="primary" id="apply">确认合并记录</button><button id="cancel">取消</button></div></div>
+<details><summary>备份包含哪些内容？</summary>包含导读、精讲及浏览状态、上次阅读位置、学习顺序、收藏、自测标记和真题答题记录。文件不含教材或题库，不会自动上传。合并时保留两边的已学与收藏；覆盖会用备份替换全部记录。导入后在本页可撤销一次，离开或刷新页面后失效。</details>
+</div></section>
+<footer>学习资料依据第四版教材及公开回忆题整理。案例为教学示例。PDF 页码对应含封面的 752 页文件。</footer>
+</main>
+<script src="common.js" data-home></script><script src="catalog.js"></script><script src="records.js"></script><script src="home.js"></script>
+</body></html>
