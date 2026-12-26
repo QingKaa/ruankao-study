@@ -1,0 +1,9 @@
+#lesson .conceptArt{display:block;width:100%;margin:16px auto;padding:0;border:0;background:transparent;color:#11665f;text-align:right;cursor:zoom-in;font-size:13px}
+.conceptArt img,.conceptZoom img{display:block;width:100%;height:auto}
+.conceptArt span{display:block;margin-top:4px}
+.conceptZoom{border:none;border-radius:16px;padding:12px;width:min(1050px,92vw);max-width:94vw;box-sizing:border-box}
+.conceptZoom::backdrop{background:#0b2835bb}
+.conceptZoom form{text-align:right;margin-bottom:8px}
+.conceptZoom div{overflow:auto;max-height:72vh}
+.conceptZoom img{min-width:640px}
+@media(max-width:560px){#lesson .conceptArt{width:calc(100% + 18px);margin-left:-9px}.conceptZoom div:before{content:'左右滑动查看全图';display:block;position:sticky;left:0;font-size:13px;color:#11665f;margin-bottom:6px}}
