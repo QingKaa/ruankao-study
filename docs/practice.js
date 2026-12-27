@@ -18,7 +18,8 @@ const Practice=(()=>{
   lesson.querySelector('h1').after(jump)
   const scroll=()=>box.scrollIntoView({block:'start'})
   jump.onclick=scroll
-  make('h2','随堂练习',box)
+  const label=group.startsWith('1-')?'导读练习':'精讲练习'
+  make('h2',label,box)
   const score=make('strong','',box)
   make('p','自编单选题 · 每题提交后查看解析，答错可重练。记录与历年真题分开统计。',box)
   const update=[]
@@ -27,7 +28,7 @@ const Practice=(()=>{
   function count(){
    let done=0,right=0
    rows.forEach((r,i)=>{const v=saved[group+'-'+(i+1)];if(v!=null)done++;if(v===r[2])right++})
-   jump.textContent='随堂练习 '+done+'/3 ↓'
+   jump.textContent=label+' '+done+'/3 ↓'
    score.textContent='已答 '+done+'/3　答对 '+right+' 题'+(right===3?' · 全部答对！':'')
   }
   rows.forEach(([q,opts,answer,why,page],i)=>{
@@ -55,8 +56,8 @@ const Practice=(()=>{
     if(graded){
      make('strong',(val===answer?'答对了':'你选了 '+ 'ABC'[val]+'，再看看解析')+' · 正确答案 '+ 'ABC'[answer],result)
      make('p',why,result)
-     const ref=make('a',(group.match(/^2-(25|26\.)/)?'关联阅读':'教材 PDF')+' 第 '+page+' 页 ↗',result)
-     ref.href=typeof studyStorage==='undefined'?'../信息系统项目管理师 第四版.pdf#page='+page:'#pdf-'+page
+     const ref=make('a',(group.match(/^2-(25|26\.)/)?'关联阅读':'本机 PDF')+' 第 '+page+' 页 ↗',result)
+     ref.href=typeof studyStorage==='undefined'?'../信息系统项目管理师教程 第四版.pdf#page='+page:'#pdf-'+page
      ref.target='_blank';ref.rel='noopener'
     }
     card.append(submit)

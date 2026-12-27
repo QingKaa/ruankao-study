@@ -7,7 +7,7 @@ const Chapters=(()=>{
    const request=new Promise((resolve,reject)=>{
     const tag=document.createElement('script')
     tag.fetchPriority=priority
-    tag.src='chapters/'+name+'.js?v=2'
+    tag.src='chapters/'+name+'.js?v=3'
     tag.onload=tag.onerror=()=>{
      tag.remove()
      pending.delete(name)

@@ -133,6 +133,13 @@ body progress::-moz-progress-bar{background:var(--fill);border-radius:99px}
  })
  matchMedia('(max-width:930px)').addEventListener('change',()=>set(false))
 })()
+
+// Match chapter segments, so 4.2.1 never selects 14.2.1 or 4.2.10.
+function pointNumberFilter(text){
+ const code=text.normalize('NFKC').replace(/。/g,'.')
+ if(code!=='25'&&!/^\d{1,2}(?:\.\d+){1,2}$/.test(code))return null
+ return id=>id===code||id.startsWith(code+'.')
+}
 </script>
 <!-- /shared-study-header -->
 <main>
@@ -140,7 +147,7 @@ body progress::-moz-progress-bar{background:var(--fill);border-radius:99px}
 <div class="ring" id="ring"><div><strong id="rate">0%</strong>精讲进度</div></div></section>
 <div role="alert" id="warning"></div>
 <div class="dashboard">
-<section id="study"><h2>学习路线</h2><div id="paths"></div><a href="考纲图解记忆版.html">快速复习 · 翻卡自测 →</a><div><a href="论文写作.html">专题练习 · 论文写作 →</a></div></section>
+<section id="study"><h2>学习路线</h2><div id="paths"></div><a href="考纲图解记忆版.html">快速复习 · 翻卡自测 →</a><div><a href="论文写作.html">专题练习 · 论文写作 →</a><small id="essayCount" style="display:block">19 道题 · 2 篇精读</small></div></section>
 <section id="review"><h2>我的复习</h2><div class="box"><div id="reviews"></div><div id="items"></div></div></section>
 </div>
 <section id="cloud"><h2>云端自动同步</h2><div class="box">
@@ -170,4 +177,17 @@ body progress::-moz-progress-bar{background:var(--fill);border-radius:99px}
 <footer>学习资料依据第四版教材及公开回忆题整理。案例为教学示例。PDF 页码对应含封面的 752 页文件。</footer>
 </main>
 <script src="common.js?v=4" data-home></script><script src="catalog.js?v=3"></script><script src="records.js?v=3"></script><script src="home.js?v=4"></script><script src="sync.js?v=3"></script>
-</body></html>
+
+
+<script>
+function showDraftCount(){
+ const label=document.getElementById('essayCount')
+ try{
+  const prefix='essay.v1.'+new URL('论文写作.html',location.href).pathname+'.'
+  const n=Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&JSON.parse(localStorage.getItem(k))?.text?.trim()).length
+  label.textContent='19 道题 · 2 篇精读 · 本机草稿 '+n+' 份'
+ }catch{label.textContent='19 道题 · 2 篇精读 · 草稿计数不可用'}
+}
+addEventListener('pageshow',showDraftCount)
+addEventListener('storage',showDraftCount)
+</script></body></html>
