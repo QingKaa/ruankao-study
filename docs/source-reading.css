@@ -1,0 +1,14 @@
+/* Source reader keeps OCR paragraphs intact while showing their hierarchy. */
+.source-reading{color:#253e40;font:400 15px/1.75 system-ui,sans-serif;overflow-wrap:anywhere;min-width:0}
+.source-reading .source-reading-note{font-size:13px;line-height:1.5;color:#506762;background:#f0f7f4;border:1px solid #d9e8e1;border-radius:7px;padding:8px 10px;margin:6px 0 12px}
+.source-reading .source-legend-term,.source-reading mark.source-term{color:#5b430e;background:#ffedab;border-radius:3px;font-weight:650;padding:0 2px}
+.source-reading .source-legend-sentence,.source-reading .source-key-sentence{background:#e1f1e9;color:#194f46;font-weight:600;border-bottom:1px solid #8ec6ad;border-radius:2px}
+.source-reading .source-reading-page{margin:0 0 14px;padding:0;background:none;border:0;box-shadow:none;min-width:0}
+.source-reading .source-page-label{padding:5px 8px;background:#eef5f2;border-left:3px solid #438c79;color:#3d6960;font-size:12px;margin:0 0 8px}
+.source-reading .source-reading-line{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;margin:6px 0 9px;padding:0;background:none;border:0;line-height:1.75}
+.source-reading .source-heading{font-size:16px;line-height:1.5;font-weight:700;color:#155c50;background:#eaf4f0;border-left:3px solid #388e7d;padding:7px 9px;border-radius:0 5px 5px 0;margin:13px 0 7px}
+.source-reading .source-list{padding-left:12px;border-left:2px solid #c8ded6;margin-left:4px}
+.source-reading .source-caption{font-weight:650;color:#315c53;font-size:14px;text-align:center;margin-top:14px}
+.source-reading .source-table-row{padding:5px 8px;margin:0;background:#f5f8f7;border-bottom:1px solid #dbe6e2;white-space:pre-wrap;font:400 13px/1.6 ui-monospace,monospace}
+.source-reading .source-example{padding:8px 10px;border-left:3px solid #d3ac55;background:#fff8e6;border-radius:0 5px 5px 0}
+@media(max-width:520px){.source-reading{font-size:14px}.source-reading .source-reading-line{line-height:1.7}.source-reading .source-heading{font-size:15px}.source-reading .source-list{padding-left:8px;margin-left:2px}}

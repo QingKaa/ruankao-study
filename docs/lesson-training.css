@@ -13,3 +13,14 @@
 .lessonQuote summary{color:#146157;font-size:14px;font-weight:600;cursor:pointer}
 .lessonQuoteControls{margin:8px 0 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .lessonQuoteControls button{border:1px solid #b8d6ca;background:white;color:#0c665b;padding:5px 9px;border-radius:6px;font-size:13px;cursor:pointer}
+
+.lessonQuote{scroll-margin-top:92px}
+.lessonQuoteControls small{flex:1 0 100%}
+.lessonQuoteControls button:disabled{opacity:.48;cursor:default}
+.lessonQuoteStatus{font-size:13px;font-weight:600;color:#0c665b;background:#e7f3ed;border-radius:6px;padding:4px 8px;white-space:nowrap}
+
+.concepts .entry .lessonQuote{margin:3px 0 5px;padding:4px 7px;border-radius:6px}
+.concepts .entry .lessonQuote summary{font-size:13px;line-height:1.5}
+.concepts .entry .lessonQuote[open]>summary{margin-bottom:3px}
+.concepts .lessonQuoteControls{margin:6px 0 8px;gap:4px}
+.concepts .lessonQuoteControls small{line-height:1.5}

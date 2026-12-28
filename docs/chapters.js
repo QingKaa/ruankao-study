@@ -37,13 +37,13 @@ const Chapters=(()=>{
    if(!document.hidden)for(const name of names)load(name,'low').catch(()=>{})
   },320)
  }
- function source(el,id,pdf,esc){
+ function source(el,id,pdf,esc,provided=[]){
   const details=el.closest('details')
   const read=async()=>{
    el.textContent='正在加载教材原文…'
    try{
     const lines=(await load('source-'+id.split('.')[0]))[id]
-    el.innerHTML=lines.map(([p,s],i)=>(p&&(!i||lines[i-1][0]!=p)?pdf(p):'')+'<p>'+esc(s)+'</p>').join('')
+    el.innerHTML=window.SourceReading?SourceReading.format(lines,id,pdf,provided):lines.map(([p,s],i)=>(p&&(!i||lines[i-1][0]!=p)?pdf(p):'')+'<p>'+esc(s)+'</p>').join('')
    }catch{retry(el,read)}
   }
   const reveal=()=>{if(details.open&&!el.hasChildNodes())read()}

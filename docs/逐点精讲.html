@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>逐点精讲 · 信息系统项目管理师</title>
-<link rel="preload" as="script" href="common.js?v=5"><link rel="preload" as="script" href="chapters.js?v=5"><style>
+<link rel="preload" as="script" href="common.js?v=5"><link rel="preload" as="script" href="chapters.js?v=6"><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#183641;font:16px/1.78 system-ui}header{background:#133943;color:white}nav,main{max-width:1260px;margin:auto;padding:16px 3%;display:flex;gap:20px}nav{align-items:center;flex-wrap:wrap}nav b{margin-right:auto}nav a{color:#e1f4ec}a{color:#07635d;text-underline-offset:4px}aside{width:310px;flex-shrink:0;align-self:start;position:sticky;top:10px}section{min-width:0;flex:1}article{background:white;padding:clamp(16px,3vw,38px);border:1px solid #e4e9e6;border-radius:17px}input,select,button{font:inherit;color:inherit;background:white;border-radius:9px;border:1px solid #cbdad7;padding:7px 11px;max-width:100%}button,select,summary{cursor:pointer}button:hover,.sel{background:#def1ec;color:#085e55}button:disabled{opacity:.45}aside input,aside select{width:100%;margin-bottom:7px}#menu{max-height:62vh;overflow:auto}#menu button{width:100%;margin:2px 0;text-align:left;border-color:transparent;font-size:14px}.small,small,summary{color:#086a62;font-weight:600}h1{font-size:clamp(21px,2.5vw,28px);margin:8px 0;line-height:1.5}h2{font-size:18px;margin:18px 0 7px}p{margin:7px 0 12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.primary{background:#07695f;color:white}.primary:hover{background:#164850;color:white}.panel{background:#edf5f2;border-radius:13px;padding:18px;margin:18px 0}.warn{border-left:4px solid #dfaa47;background:#fff6e2;padding:14px 17px;margin:16px 0}.warn b{color:#874b0c}.map{display:flex;align-items:center;gap:8px;margin:14px 0}.node{flex:1;border:1px solid #c8dfd9;min-width:0;overflow-wrap:anywhere;text-align:center;align-self:stretch;padding:12px 6px}.node span{display:block;font-size:13px;margin-bottom:4px;opacity:.84}.key{color:white;background:#11665f}.arrow{color:#528680;font-size:22px}.source{max-height:48vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;padding:8px 14px;background:#f6f6f1}details{margin:14px 0}footer{color:#567;font-size:14px;padding:14px}progress{width:100%;accent-color:#088474;height:10px}.quiz{display:block;margin:6px 0;border:1px solid #cee1dd;border-radius:9px;padding:9px;text-decoration:none}.quiz:hover{background:#e6f5f0}#mobile{display:none}#counter{font-size:14px;margin:8px 0}#listtitle{font-size:14px}#lesson{overflow-wrap:anywhere}
 @media(max-width:800px){main{display:block;padding:10px}aside{width:100%;position:static}#menu{display:none}#mobile{display:block}aside select,aside input{font-size:14px;margin-bottom:5px}aside .filters{display:grid;grid-template-columns:1fr 1fr;gap:5px}nav{gap:12px;font-size:14px}nav b{width:100%}.map{flex-direction:column;gap:1px}.node{width:100%;padding:7px}.node span{display:inline;margin-right:12px}.arrow{transform:rotate(90deg);line-height:1.1}.panel{padding:12px}.row{gap:6px}button{font-size:14px}#counter{margin:0}}
 #sorter{display:flex;background:#e1eae7;padding:4px;border-radius:12px;margin-bottom:7px}#sorter button{flex:1;font-size:15px;border:0;background:transparent;padding:6px 2px}#sorter button[aria-pressed=true]{background:#11665f;color:white}#route{font-size:14px;margin:0 0 12px;border-bottom:1px solid #dbe5e0;padding-bottom:10px}#menu{max-height:calc(100dvh - 305px)}#start{font-size:13px;padding:2px 8px;margin-left:auto}#listtitle{display:flex;align-items:center;margin:4px 0}
@@ -19,8 +19,41 @@
 .concepts dl>div:last-child{background:#fff6e4;border-radius:10px;padding:10px}
 .concepts dl>div:last-child dt{color:#8a500e}
 .concepts .textcase{padding-top:10px}
+.concepts .concept-directory{margin:14px 0 20px;padding:12px;background:#f4f9f7;border:1px solid #d1e5df;border-radius:12px;scroll-margin-top:92px}
+.concepts .concept-dir-title{display:block;color:#164e48;margin:0 0 10px}
+.concepts .concept-dir-title small{font-weight:400;color:#536b68}
+.concepts .concept-dir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:7px}
+.concepts .concept-dir-link{display:flex;align-items:flex-start;gap:8px;text-align:left;min-width:0;min-height:42px;width:100%;padding:8px 10px;margin:0;border:1px solid #bfd9d3;border-radius:8px;background:#fff;color:#18564e;font:500 14px/1.5 system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.concepts .concept-dir-link:hover,.concepts .concept-dir-link:focus-visible{background:#e1f1eb;border-color:#308c7c;outline:2px solid #248477;outline-offset:1px}
+.concepts .concept-dir-number{flex:none;min-width:1.7em;border-radius:6px;background:#116961;color:#fff;text-align:center;font-size:12px;line-height:1.8}
+@media(max-width:520px){.concepts .concept-dir-grid{grid-template-columns:1fr}.concepts .concept-directory{padding:10px}}
+
 @media(max-width:520px){.concepts dl>div{display:block}.concepts .entry .original{padding:8px}.concepts .termhead b{font-size:1rem}}
-</style><body><script src="review.js"></script><script src="lesson-training.js"></script><link rel="stylesheet" href="lesson-training.css"><script src="common.js?v=5"></script><script src="chapters.js?v=5"></script><script defer src="catalog.js?v=3"></script><script defer src="records.js?v=3"></script><script defer src="sync.js?v=3"></script><style>
+/* Compact, readable concept cards: side-by-side fields only when there is space. */
+.concepts .entry{margin:8px 0;padding:12px 14px;border-radius:10px;line-height:1.58}
+.concepts .entry + .entry{margin-top:8px}
+.concepts .termhead{gap:4px 10px;margin-bottom:7px}
+.concepts .termhead b{line-height:1.45;font-size:1.05rem}
+.concepts .termNo{border-radius:6px;margin-right:.45em}
+.concepts .entry .original{margin:4px 0 0;padding:6px 9px;line-height:1.55}
+.concepts .entry .original,.concepts .entry dd,.concepts .entry .textcase{font-size:15px}
+.concepts .entry dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:7px 0 0}
+.concepts .entry dl>div{display:block;min-width:0;padding:6px 9px;background:#f5f9f8;border:1px solid #e4eeeb;border-radius:7px}
+.concepts .entry dl>div:last-child{grid-column:1/-1;padding:6px 9px;background:#fff6e4;border-color:#f4e5c7;border-radius:7px}
+.concepts .entry dt{margin:0 0 3px;font-size:.88rem;line-height:1.3}
+.concepts .entry dd{margin:0;line-height:1.55}
+.concepts .entry .textcase{padding-top:2px;margin:2px 0}
+.concepts .entry .textcase p{margin:4px 0;font-size:15px;line-height:1.55}
+.concepts .entry>button{margin:7px 0 0;padding:4px 9px;font-size:13px;line-height:1.5}
+.concepts .concept-directory{margin:10px 0 12px;padding:10px}
+@media(max-width:650px){
+ .concepts .entry{padding:9px 10px;margin:7px 0}
+ .concepts .entry dl{grid-template-columns:1fr;gap:4px}
+ .concepts .entry dl>div,.concepts .entry dl>div:last-child{padding:5px 7px}
+ .concepts .entry .original{padding:5px 7px}
+ .concepts .entry .termhead{margin-bottom:5px}
+}
+</style><body><link rel="stylesheet" href="back-to-top.css?v=1"><script defer src="back-to-top.js?v=1"></script><link rel="stylesheet" href="source-reading.css?v=1"><script src="source-reading.js?v=1"></script><script src="review.js"></script><script src="lesson-training.js?v=2"></script><link rel="stylesheet" href="lesson-training.css?v=2"><script src="common.js?v=5"></script><script src="chapters.js?v=6"></script><script defer src="catalog.js?v=3"></script><script defer src="records.js?v=3"></script><script defer src="sync.js?v=3"></script><style>
 #browseToggle{display:none}
 @media(max-width:800px){
  .studyTools{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -185,7 +218,7 @@ function pointNumberFilter(text){
 #studyTrail .trailBack{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:5px 12px;border-radius:8px;background:#11665f;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
 #studyTrail .trailPath [aria-current=page]{font-weight:600;color:#193d45}
 @media(max-width:520px){#studyTrail{padding:10px;gap:8px;font-size:13px}#studyTrail .trailBack{min-height:44px}}
-</style><section><div id="studyTrail" role="navigation" aria-label="当前学习层级"></div><article id="lesson"></article><footer>讲解按本地第四版教材二校文本整理。场景、图解与易错提示为教学设计，不是历史事件或真题统计。原文按 PDF 文件页序定位，图表、公式及识别不清处请对照扫描页。第 25、26 项仅有大纲转录要求。<span id="saveinfo">记录保存在本浏览器。点击页码打开私有教材（需登录 GitHub），括号内为章内页码；换设备请在首页导入备份。</span></footer></section></main>
+</style><section><div id="studyTrail" role="navigation" aria-label="当前学习层级"></div><article id="lesson"></article><footer>讲解按本地第四版教材原文校对稿整理。场景、图解与易错提示为教学设计，不是历史事件或真题统计。原文按 PDF 文件页序定位，图表、公式及识别不清处请对照扫描页。第 25、26 项仅有大纲转录要求。<span id="saveinfo">记录保存在本浏览器。点击页码打开私有教材（需登录 GitHub），括号内为章内页码；换设备请在首页导入备份。</span></footer></section></main>
 <link rel="stylesheet" href="practice.css?v=3"><script>const PracticeBank={}</script><script src="practice.js?v=5"></script><!-- guide-map --><style>#lesson .gMap{margin:20px 0;line-height:1.75;color:#193d45;text-align:left;overflow-wrap:anywhere}
 #lesson .gMap h2{font-size:21px;margin:0 0 6px}
 #lesson .gMap p{margin:6px 0 12px}
@@ -321,12 +354,12 @@ function pointNumberFilter(text){
    make('blockquote',ref,quote)
    const a=make('a',ref,'阅读对应小节 '+source+' ↗')
    a.href='考点溯源自测.html#'+source
-   make('small',ref,'摘自本地二校文本。上方解释、情境及数值为教学说明。')
+   make('small',ref,'摘自教材原文（扫描校对稿）。上方解释、情境及数值为教学说明。')
   }
  }
  return {mount}
 })()
-</script><!-- /guide-map --><!-- 教材补充模块开始 --><link rel="stylesheet" href="supplements.css?v=1"><script src="supplement-index.js?v=1"></script><!-- 教材补充模块结束 -->
+</script><!-- /guide-map --><!-- 教材补充模块开始 --><link rel="stylesheet" href="supplements.css?v=1"><script src="supplement-index.js?v=2"></script><!-- 教材补充模块结束 -->
 <script>const readState=(key,def={})=>{try{return JSON.parse(studyStorage.getItem(key))||def}catch{return def}}
 function visit(key,id){let m=readState(key);if(!m[id]){m[id]=true;try{studyStorage.setItem(key,JSON.stringify(m))}catch{}}return m}
 function studyState(done,opened){return done?'已学完':opened?'学习中':'未开始'}
@@ -467,7 +500,12 @@ function locateTerm(el,index){
  if(!node)return
  node.focus({preventScroll:true})
  node.scrollIntoView({block:'start'})
- el.selectedIndex=0
+}
+function returnTermDirectory(el,index){
+ const button=el.closest('.concepts').querySelectorAll('.concept-dir-link')[index]
+ if(!button)return
+ button.focus({preventScroll:true})
+ button.closest('.concept-directory').scrollIntoView({block:'start'})
 }
 function definitions(k,desc,terms){
  const list=conceptIndex[k]||[]
@@ -478,12 +516,12 @@ function definitions(k,desc,terms){
   '<strong>'+esc(kind||'教材说明')+'</strong><div class="original">'+esc(body)+'</div>'+
   (k==='13.2.1'&&name==='管理团队'?'<p class="textcase">校注　原书第 402 页印作“管跟踪”。详细定义写作“跟踪团队成员工作表现”，见 '+pdf(419)+'。</p>':'')+
   '<dl>'+field('适用范围',scope)+field('通俗理解',why)+field('教学案例',example)+'</dl>'+
-  (bookCase?'<div class="textcase"><strong>教材举例　</strong>'+pdf(bookCase[0])+'<p>'+esc(bookCase[1])+'</p></div>':'')+(list.length>=4?'<button type="button" onclick="this.closest(&quot;.concepts&quot;).querySelector(&quot;select&quot;).focus()">回到概念目录 ↑</button>':'')+'</section>')
+  (bookCase?'<div class="textcase"><strong>教材举例　</strong>'+pdf(bookCase[0])+'<p>'+esc(bookCase[1])+'</p></div>':'')+(list.length>=4?'<button type="button" onclick="returnTermDirectory(this,'+i+')">回到概念目录 ↑</button>':'')+'</section>')
  return '<section class="concepts"><h2>概念定义与说明</h2>'+
   (k==='24.1.5'?'<p>本节只介绍著作权法的修订背景，没有给出著作权的独立定义。</p>':'')+
   (Number(ch(k))>24?'<p>大纲补充。本节仅引用相关段落，不作为大纲条目的教材定义。</p>':'')+
   '<p>'+esc(desc)+'</p><small>共 '+cards.length+' 条 · 点击页码可查阅教材。范围和通俗理解为学习整理，教学案例为模拟情境。</small>'+
-  (cards.length>=4?'<label style="display:block;margin:12px 0">跳到本节概念<select style="display:block;width:100%;max-width:100%" onchange="locateTerm(this,this.selectedIndex-1)"><option>选择概念（共 '+cards.length+' 条）</option>'+list.map(([name],i)=>'<option>'+(i+1)+' · '+esc(name)+'</option>').join('')+'</select></label>':'')+
+  (cards.length>=4?'<div class="concept-directory" role="navigation" aria-label="跳到本节概念"><b class="concept-dir-title">跳到本节概念 <small>（共 '+cards.length+' 条）</small></b><div class="concept-dir-grid">'+list.map(([name],i)=>'<button type="button" class="concept-dir-link" onclick="locateTerm(this,'+i+')"><span class="concept-dir-number">'+(i+1)+'</span><span>'+esc(name)+'</span></button>').join('')+'</div></div>':'')+
   cards.join('')+(terms.length?'<div class="abbreviations"><b>本节缩写</b>'+terms.map(([abbr,meaning,pg])=>'<p><strong>'+esc(abbr)+'</strong>　'+esc(meaning)+'　'+pdf(pg)+'</p>').join('')+'</div>':'')+'</section>'
 }
 
@@ -526,9 +564,9 @@ try{await StudySupplement.loadPoint(k,group)}catch{
  return
 }
 if(ticket!==generation)return
-let source=p?'<div class=row>'+pdf(p)+'<a href="考点溯源自测.html#'+k+'">考点溯源自测 →</a></div><details><summary>展开二校文本 · '+k+'　共 '+lines+' 页有摘录</summary><div class=source></div></details>':'<div class=warn>教材无独立对应小节。以下仅为<a href="'+outline+'" target=_blank>大纲公开转录</a>中的要求：'+esc(title)+'。案例和英文句子均为自编。</div><details><summary>相关教材原文 · 用于理解示例，非独立考纲章节</summary><div class=source></div></details>'
+let source=p?'<div class=row>'+pdf(p)+'<a href="考点溯源自测.html#'+k+'">考点溯源自测 →</a></div><details><summary>展开原文内容 · '+k+'　共 '+lines+' 页有摘录</summary><div class=source></div></details>':'<div class=warn>教材无独立对应小节。以下仅为<a href="'+outline+'" target=_blank>大纲公开转录</a>中的要求：'+esc(title)+'。案例和英文句子均为自编。</div><details><summary>相关教材原文 · 用于理解示例，非独立考纲章节</summary><div class=source></div></details>'
 $('lesson').innerHTML='<div class=row><small>第 '+group+' 项　'+esc(unit)+'　/　'+k+'</small><button id=star></button></div><h1>'+esc(title)+'</h1>'+pointPractice(k,test,related)+definitions(k,desc,terms)+'<div class=panel><b>案例图解　·　'+(process?'图书馆预约系统':'情境演示')+'</b><div class=map>'+diagram+'</div>'+esc(sample)+'<div><small>点击任意节点遮住内容，再点一次核对。</small></div></div><div class=warn><b>容易出错　</b>'+esc(trap)+(note?'<br><b>记忆提示　</b>'+esc(note):'')+'</div><div id=extra></div><h2>'+(p?'教材依据':'大纲与教材对照')+'</h2>'+source+'<div class=row><button onclick="show(ix-1)" '+(ix?'':'disabled')+'>上一点</button><button class=primary id=done></button><button onclick="show(ix+1)" '+(ix+1<A.length?'':'disabled')+'>下一点 →</button></div>'
-Chapters.source($('lesson').querySelector('.source'),k,pdf,esc)
+Chapters.source($('lesson').querySelector('.source'),k,pdf,esc,[title,...terms.map(t=>t[0])])
 GuideMap.mount(k,$('lesson').querySelector('.panel'),true)
 StudySupplement.mountPoint(k,$('lesson'),pdf,()=>Chapters.load('source-'+group).then(x=>x[k]))
 Practice.mount('2-'+k)

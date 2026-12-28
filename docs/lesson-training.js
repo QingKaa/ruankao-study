@@ -25,18 +25,37 @@ function mount(lesson,k,kind){
   const concepts=lesson.querySelector('.concepts')
   if(concepts){
    const expandable=[]
+   // Include every actual quote, not just the long ones. Short definitions
+   // remain open by default, so required concepts are still visible.
    for(const original of concepts.querySelectorAll('.entry > .original,.entry > .textcase')){
-    if(original.textContent.trim().length<60||original.textContent.startsWith('校注'))continue
+    if(original.textContent.trim().startsWith('校注'))continue
     const d=create('details','',null,'lessonQuote')
-    create('summary',original.matches('.textcase')?'展开教材举例':'展开教材原文',d)
+    const type=original.matches('.textcase')?'教材举例':'教材原文'
+    const summary=create('summary','',d)
+    d.open=original.textContent.trim().length<60
+    const updateSummary=()=>summary.textContent=(d.open?'收起':'展开')+type
+    updateSummary();d.addEventListener('toggle',updateSummary)
     original.before(d);d.append(original);expandable.push(d)
    }
    if(expandable.length){
     const controls=create('div','',null,'lessonQuoteControls')
-    create('small','核心解释、适用范围和教学案例仍直接显示；原书长引文可逐条打开。 ',controls)
-    const b=create('button','展开全部教材引文',controls);b.type='button'
-    b.onclick=()=>{const open=!expandable.every(d=>d.open);expandable.forEach(d=>d.open=open);b.textContent=open?'收起全部教材引文':'展开全部教材引文'}
-    concepts.querySelector('h2')?.after(controls)
+    create('small','核心解释、适用范围和教学案例始终显示；教材引文可单独或批量展开。',controls)
+    const open=create('button','展开全部教材引文',controls);open.type='button'
+    const close=create('button','收起全部教材引文',controls);close.type='button'
+    const locate=create('button','定位首条引文 ↓',controls);locate.type='button'
+    const status=create('span','',controls,'lessonQuoteStatus');status.setAttribute('role','status');status.setAttribute('aria-live','polite')
+    const refresh=()=>{
+     const count=expandable.filter(d=>d.open).length
+     status.textContent='已展开 '+count+' / '+expandable.length+' 条'
+     open.disabled=count===expandable.length
+     close.disabled=count===0
+    }
+    const setAll=value=>{expandable.forEach(d=>d.open=value);refresh()}
+    open.onclick=()=>setAll(true)
+    close.onclick=()=>setAll(false)
+    locate.onclick=()=>{const first=expandable[0],summary=first.querySelector('summary');first.scrollIntoView({block:'start'});summary.focus({preventScroll:true})}
+    expandable.forEach(d=>d.addEventListener('toggle',refresh))
+    refresh();concepts.querySelector('h2')?.after(controls)
    }
   }
  }

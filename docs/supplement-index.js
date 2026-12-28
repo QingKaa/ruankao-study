@@ -97,8 +97,9 @@ const StudySupplement=(()=>{
       const source=await sourceProvider()
       if(!Array.isArray(source))throw Error('source')
       area.replaceChildren()
-      source.slice(start,end).forEach(([pg,text],i)=>{if(!i||source[start+i-1][0]!==pg)page(area,pg,pdf);node('p',text,area)})
-      node('small','查看该条目的完整内容请打开原PDF或下方“展开二校文本”。',area)
+      if(window.SourceReading&&pdf)area.innerHTML=SourceReading.format(source.slice(start,end),k,pdf,[label],{compact:true})
+      else source.slice(start,end).forEach(([pg,text],i)=>{if(!i||source[start+i-1][0]!==pg)page(area,pg,pdf);node('p',text,area)})
+      node('small','查看该条目的完整内容请打开原PDF或下方“展开原文内容”。',area)
       loaded=true
      }catch{area.replaceChildren();node('p','原文加载失败，可打开对应教材PDF。',area);page(area,p,pdf);const retry=node('button','重试',area);retry.type='button';retry.onclick=open}
      finally{loading=false}
