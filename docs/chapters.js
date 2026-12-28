@@ -7,7 +7,7 @@ const Chapters=(()=>{
    const request=new Promise((resolve,reject)=>{
     const tag=document.createElement('script')
     tag.fetchPriority=priority
-    tag.src='chapters/'+name+'.js?v=3'
+    tag.src='chapters/'+name+'.js?v=4'
     tag.onload=tag.onerror=()=>{
      tag.remove()
      pending.delete(name)
@@ -89,7 +89,7 @@ const Chapters=(()=>{
    for(const name of ['catalog','records','sync']){
     const tag=document.createElement('script')
     tag.async=false
-    tag.src=name+'.js?v=3'
+    tag.src=name+'.js?v=4'
     tag.onerror=()=>{if(status)status.textContent='同步组件加载失败，请刷新'}
     document.head.append(tag)
    }
