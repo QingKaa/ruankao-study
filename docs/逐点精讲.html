@@ -53,7 +53,7 @@
  .concepts .entry .original{padding:5px 7px}
  .concepts .entry .termhead{margin-bottom:5px}
 }
-</style><body><link rel="stylesheet" href="back-to-top.css?v=1"><script defer src="back-to-top.js?v=1"></script><link rel="stylesheet" href="source-reading.css?v=1"><script src="source-reading.js?v=1"></script><script src="review.js"></script><script src="lesson-training.js?v=2"></script><link rel="stylesheet" href="lesson-training.css?v=2"><script src="common.js?v=5"></script><script src="chapters.js?v=6"></script><script defer src="catalog.js?v=3"></script><script defer src="records.js?v=3"></script><script defer src="sync.js?v=3"></script><style>
+</style><body><link rel="stylesheet" href="key-diagrams.css?v=1"><script src="key-diagram-data.js?v=1"></script><script src="key-diagrams.js?v=1"></script><link rel="stylesheet" href="back-to-top.css?v=1"><script defer src="back-to-top.js?v=1"></script><link rel="stylesheet" href="source-reading.css?v=1"><script src="source-reading.js?v=1"></script><script src="review.js"></script><script src="lesson-training.js?v=3"></script><link rel="stylesheet" href="lesson-training.css?v=2"><script src="common.js?v=5"></script><script src="chapters.js?v=6"></script><script defer src="catalog.js?v=3"></script><script defer src="records.js?v=3"></script><script defer src="sync.js?v=3"></script><style>
 #browseToggle{display:none}
 @media(max-width:800px){
  .studyTools{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -571,6 +571,7 @@ GuideMap.mount(k,$('lesson').querySelector('.panel'),true)
 StudySupplement.mountPoint(k,$('lesson'),pdf,()=>Chapters.load('source-'+group).then(x=>x[k]))
 Practice.mount('2-'+k)
 window.TrainingReview?.visit('逐点精讲.html#'+k,title,'reading')
+window.KeyDiagrams?.point($('lesson'),k,{title,desc,trap,note,nodes,concepts:conceptIndex[k]||[],all:conceptIndex,parent:SupplementData.parents?.[k.split('.').slice(0,2).join('.')],outline:SupplementData.outlines?.[k]||[],supplement:SupplementData.points?.[k]||[]})
 window.LessonTraining?.mount($('lesson'),k,'point')
 if(!$('kw').value.trim()){
  const next=A[ix+1]?.[0],warm=['source-'+group]

@@ -15,7 +15,7 @@ function mount(lesson,k,kind){
   const b=create('button',label,nav);b.type='button';b.onclick=()=>{el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});el.tabIndex=-1;el.focus({preventScroll:true})}
  }
  const definitions=lesson.querySelector('.supp-glossary,.supp-primer,.gTerms,.concepts,.supp-intro')||h
- const diagram=lesson.querySelector('.panel,.story,.gMap')
+ const diagram=lesson.querySelector('.keyDiagram')||lesson.querySelector('.panel,.story,.gMap')
  const application=lesson.querySelector('.practiceBox')
  const related=lesson.querySelector('.practice,.controls')
  const sources=[...lesson.querySelectorAll('h2')].find(x=>/^(教材依据|大纲与教材对照|回到教材)$/.test(x.textContent))
