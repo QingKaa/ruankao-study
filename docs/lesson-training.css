@@ -1,0 +1,15 @@
+.lessonSteps{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:9;background:#f3f9f6f5;border:1px solid #c9ded6;border-radius:10px;padding:7px;margin:10px 0;box-shadow:0 2px 4px #163e3c12}
+.lessonSteps>button{background:white;border:1px solid #bdcfc7;border-radius:6px;color:#145a50;font:600 13px system-ui;padding:7px 9px;cursor:pointer;flex:1 1 auto;min-width:48px;white-space:nowrap}
+.lessonSteps>button:hover,.lessonSteps>button:focus-visible{background:#dceee8;outline:2px solid #187f70}
+.lessonTrainingLinks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;padding:8px;border:1px dashed #bed6cc;border-radius:10px;font-size:14px}
+.lessonTrainingLinks a{color:#07665b;text-decoration:none;padding:4px 7px;border-bottom:1px solid #96c0b4}
+.practiceMeta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:13px}
+.practiceMeta label{flex:1 1 120px;max-width:220px}
+.practiceMeta select{display:block;width:100%;max-width:100%;padding:5px;margin:3px 0;border:1px solid #adc9c0;border-radius:6px;color:#24554d;background:white}
+#lesson :is(.supp-wrap,.gTerms,.supp-glossary,.panel,.practiceBox,.story,h2,.practice){scroll-margin-top:70px}
+@media(max-width:390px){.lessonSteps{gap:3px;padding:4px}.lessonSteps>button{font-size:12px;min-width:42px;padding:7px 4px}}
+
+.lessonQuote{margin:6px 0 10px;padding:7px 10px;border:1px solid #d1e1d9;background:#fbfdfb;border-radius:8px}
+.lessonQuote summary{color:#146157;font-size:14px;font-weight:600;cursor:pointer}
+.lessonQuoteControls{margin:8px 0 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lessonQuoteControls button{border:1px solid #b8d6ca;background:white;color:#0c665b;padding:5px 9px;border-radius:6px;font-size:13px;cursor:pointer}

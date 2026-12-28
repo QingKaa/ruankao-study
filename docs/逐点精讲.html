@@ -20,7 +20,7 @@
 .concepts dl>div:last-child dt{color:#8a500e}
 .concepts .textcase{padding-top:10px}
 @media(max-width:520px){.concepts dl>div{display:block}.concepts .entry .original{padding:8px}.concepts .termhead b{font-size:1rem}}
-</style><body><script src="common.js?v=5"></script><script src="chapters.js?v=5"></script><script defer src="catalog.js?v=3"></script><script defer src="records.js?v=3"></script><script defer src="sync.js?v=3"></script><style>
+</style><body><script src="review.js"></script><script src="lesson-training.js"></script><link rel="stylesheet" href="lesson-training.css"><script src="common.js?v=5"></script><script src="chapters.js?v=5"></script><script defer src="catalog.js?v=3"></script><script defer src="records.js?v=3"></script><script defer src="sync.js?v=3"></script><style>
 #browseToggle{display:none}
 @media(max-width:800px){
  .studyTools{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -151,7 +151,7 @@ body progress::-moz-progress-bar{background:var(--fill);border-radius:99px}
 <a class="brand" href="index.html" aria-label="信息系统项目管理师 · 返回学习首页" title="学习首页"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>信息系统项目管理师</a>
 <div class="here">逐点精讲</div>
 <button type="button" aria-expanded="false" aria-controls="studyMenu"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg><span class="wideLabel">更多</span><span class="mobileLabel">导航</span></button>
-<div id="studyMenu" class="navMenu" role="navigation" aria-label="学习导航"><div class="modules"><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html" aria-current="page">逐点精讲</a><a href="考点溯源自测.html">考点溯源自测</a><a href="历年真题练习.html">历年真题</a><a href="考纲图解记忆版.html">翻卡自测</a><a href="论文写作.html">论文写作</a></div><div class="quick"><a href="index.html">学习首页</a><a href="index.html#study">学习路线</a><a href="index.html#review">我的复习</a><a href="index.html#cloud" id="cloudStatus" aria-label="云端同步">云端同步</a><a href="index.html#backup">记录备份</a></div></div>
+<div id="studyMenu" class="navMenu" role="navigation" aria-label="学习导航"><div class="modules"><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html" aria-current="page">逐点精讲</a><a href="考点溯源自测.html">考点溯源自测</a><a href="历年真题练习.html">历年真题</a><a href="考纲图解记忆版.html">翻卡自测</a><a href="论文写作.html">论文写作</a></div><div class="quick"><a href="今日复习.html">今日复习</a><a href="综合训练.html">综合训练</a><a href="计算专项.html">计算专项</a><a href="案例分析.html">案例分析</a><a href="知识关系.html">知识关系</a><a href="index.html">学习首页</a><a href="index.html#study">学习路线</a><a href="index.html#review">我的复习</a><a href="index.html#cloud" id="cloudStatus" aria-label="云端同步">云端同步</a><a href="index.html#backup">记录备份</a></div></div>
 </div></header>
 <script>;(()=>{
  const bar=document.getElementById('studyHead')
@@ -186,7 +186,7 @@ function pointNumberFilter(text){
 #studyTrail .trailPath [aria-current=page]{font-weight:600;color:#193d45}
 @media(max-width:520px){#studyTrail{padding:10px;gap:8px;font-size:13px}#studyTrail .trailBack{min-height:44px}}
 </style><section><div id="studyTrail" role="navigation" aria-label="当前学习层级"></div><article id="lesson"></article><footer>讲解按本地第四版教材二校文本整理。场景、图解与易错提示为教学设计，不是历史事件或真题统计。原文按 PDF 文件页序定位，图表、公式及识别不清处请对照扫描页。第 25、26 项仅有大纲转录要求。<span id="saveinfo">记录保存在本浏览器。点击页码打开私有教材（需登录 GitHub），括号内为章内页码；换设备请在首页导入备份。</span></footer></section></main>
-<link rel="stylesheet" href="practice.css?v=3"><script>const PracticeBank={}</script><script src="practice.js?v=4"></script><!-- guide-map --><style>#lesson .gMap{margin:20px 0;line-height:1.75;color:#193d45;text-align:left;overflow-wrap:anywhere}
+<link rel="stylesheet" href="practice.css?v=3"><script>const PracticeBank={}</script><script src="practice.js?v=5"></script><!-- guide-map --><style>#lesson .gMap{margin:20px 0;line-height:1.75;color:#193d45;text-align:left;overflow-wrap:anywhere}
 #lesson .gMap h2{font-size:21px;margin:0 0 6px}
 #lesson .gMap p{margin:6px 0 12px}
 .gPanel{border-radius:15px;background:#edf6f3;padding:clamp(12px,2vw,22px)}
@@ -326,7 +326,7 @@ function pointNumberFilter(text){
  }
  return {mount}
 })()
-</script><!-- /guide-map --><!-- 教材补充模块开始 --><link rel="stylesheet" href="supplements.css?v=1"><script src="supplements.js?v=1"></script><!-- 教材补充模块结束 -->
+</script><!-- /guide-map --><!-- 教材补充模块开始 --><link rel="stylesheet" href="supplements.css?v=1"><script src="supplement-index.js?v=1"></script><!-- 教材补充模块结束 -->
 <script>const readState=(key,def={})=>{try{return JSON.parse(studyStorage.getItem(key))||def}catch{return def}}
 function visit(key,id){let m=readState(key);if(!m[id]){m[id]=true;try{studyStorage.setItem(key,JSON.stringify(m))}catch{}}return m}
 function studyState(done,opened){return done?'已学完':opened?'学习中':'未开始'}
@@ -521,12 +521,19 @@ if(!PracticeBank['2-'+k]){
  }
  if(ticket!==generation)return
 }
+try{await StudySupplement.loadPoint(k,group)}catch{
+ if(ticket===generation){$('lesson').innerHTML='<h1>'+esc(title)+'</h1><p>讲解补充加载失败。</p>';Chapters.retry($('lesson').lastElementChild,()=>show(j,scroll))}
+ return
+}
+if(ticket!==generation)return
 let source=p?'<div class=row>'+pdf(p)+'<a href="考点溯源自测.html#'+k+'">考点溯源自测 →</a></div><details><summary>展开二校文本 · '+k+'　共 '+lines+' 页有摘录</summary><div class=source></div></details>':'<div class=warn>教材无独立对应小节。以下仅为<a href="'+outline+'" target=_blank>大纲公开转录</a>中的要求：'+esc(title)+'。案例和英文句子均为自编。</div><details><summary>相关教材原文 · 用于理解示例，非独立考纲章节</summary><div class=source></div></details>'
 $('lesson').innerHTML='<div class=row><small>第 '+group+' 项　'+esc(unit)+'　/　'+k+'</small><button id=star></button></div><h1>'+esc(title)+'</h1>'+pointPractice(k,test,related)+definitions(k,desc,terms)+'<div class=panel><b>案例图解　·　'+(process?'图书馆预约系统':'情境演示')+'</b><div class=map>'+diagram+'</div>'+esc(sample)+'<div><small>点击任意节点遮住内容，再点一次核对。</small></div></div><div class=warn><b>容易出错　</b>'+esc(trap)+(note?'<br><b>记忆提示　</b>'+esc(note):'')+'</div><div id=extra></div><h2>'+(p?'教材依据':'大纲与教材对照')+'</h2>'+source+'<div class=row><button onclick="show(ix-1)" '+(ix?'':'disabled')+'>上一点</button><button class=primary id=done></button><button onclick="show(ix+1)" '+(ix+1<A.length?'':'disabled')+'>下一点 →</button></div>'
 Chapters.source($('lesson').querySelector('.source'),k,pdf,esc)
 GuideMap.mount(k,$('lesson').querySelector('.panel'),true)
 StudySupplement.mountPoint(k,$('lesson'),pdf,()=>Chapters.load('source-'+group).then(x=>x[k]))
 Practice.mount('2-'+k)
+window.TrainingReview?.visit('逐点精讲.html#'+k,title,'reading')
+window.LessonTraining?.mount($('lesson'),k,'point')
 if(!$('kw').value.trim()){
  const next=A[ix+1]?.[0],warm=['source-'+group]
  if(next&&ch(next)!==group)warm.push('lesson-'+ch(next))

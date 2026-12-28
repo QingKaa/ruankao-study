@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>综合训练 · 信息系统项目管理师</title><link rel="stylesheet" href="site.css?v=2">
+<style>
+body {background:#f5f7f2}
+.adv-header{background:#133943;color:white}
+.adv-header nav{width:min(1090px,92%);justify-content:flex-start;gap:10px;padding:13px 0}
+.adv-header a{color:#ecf8f6;padding:6px 9px;border-radius:8px;font-size:14px}
+.adv-header .brand{font-weight:700;font-size:16px;margin-right:auto}
+.adv-header a:hover,.adv-header a[aria-current=page]{background:#d9f3eb;color:#0b5b51;text-decoration:none}
+.adv-hero{margin-top:20px;background:linear-gradient(115deg,#133943,#12675c);padding:24px clamp(16px,4vw,30px);border-radius:18px;color:white}
+.adv-hero small{color:#cff4ec;letter-spacing:.06em}
+.adv-hero p{margin:0;color:#e0f4ee}.adv-hero h1{margin:6px 0;font-size:clamp(23px,4vw,34px)}
+.adv-controls{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+.adv-controls label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.adv-controls select,.adv-controls input,.adv-controls button{width:100%;min-width:0;padding:9px;border:1px solid #abc8c2;border-radius:8px;background:white;color:#1d4544;font:inherit}
+.adv-controls button.primary{background:#0d695e;color:white;font-weight:700}
+.adv-muted{font-size:14px;color:#50686a}.adv-notice{padding:10px 14px;background:#edf6ef;border-radius:10px}
+.adv-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.adv-nav button{min-width:40px;padding:5px 9px}
+.adv-nav button.answered{background:#e1f2ea;color:#155f4c}
+.adv-nav button.current{background:#155c55;color:white}
+.adv-nav button.is-wrong{border-color:#b75b38;background:#fff2eb;color:#963f23}
+.adv-nav button.current.is-wrong{background:#963f23;color:white}
+.adv-bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.adv-timer{font-size:20px;font-variant-numeric:tabular-nums;font-weight:bold}
+.adv-timer.urgent{color:#8e2b25}
+.adv-heading{font-size:18px;font-weight:700;margin:12px 0 16px;line-height:1.65}
+.adv-options{display:grid;gap:10px}
+.adv-option{display:flex;gap:11px;align-items:flex-start;border:1px solid #d8e4df;border-radius:11px;padding:11px 14px;cursor:pointer;color:#173942}
+.adv-option:has(input:checked){border-color:#147d71;background:#ecf8f3}
+.adv-option input{margin-top:7px;flex:none}
+.adv-option.right{background:#e3f4e8;border-color:#55986c}.adv-option.wrong{background:#fff1e9;border-color:#c26f4e}
+.adv-option span{min-width:0;overflow-wrap:anywhere}
+.adv-detail{border-top:1px solid #dbe7e2;margin-top:15px;padding-top:12px}
+.adv-detail p{margin:6px 0}
+.adv-chips{display:flex;gap:9px;flex-wrap:wrap}
+.adv-chips a{border:1px solid #bbd4cc;border-radius:8px;padding:5px 8px}
+.adv-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:15px}
+.adv-actions button[disabled]{cursor:not-allowed;opacity:.5}
+.adv-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.adv-summary b{font-size:24px;display:block}
+.adv-summary div{border:1px solid #dbe6e1;padding:10px;border-radius:10px;background:#f5faf7}
+.adv-result-list{display:grid;gap:5px}
+.adv-result-list button{text-align:left}
+.adv-source a{overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #88c4bc;outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:780px){.adv-controls{grid-template-columns:1fr 1fr}.adv-controls .primary{grid-column:1/-1}.adv-header .brand{width:100%;padding-bottom:0}.adv-header nav{gap:4px}.adv-header a{font-size:13px;padding:5px}.adv-option{padding:10px}.adv-timer{font-size:18px}}
+@media(max-width:360px){.adv-summary{grid-template-columns:1fr}.adv-options{gap:8px}.adv-nav button{min-width:34px}}
+</style></head><body>
+<header class="adv-header"><nav aria-label="学习导航"><a class="brand" href="index.html">项目管理师 · 学习首页</a><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html">逐点精讲</a><a href="历年真题练习.html">历年真题</a><a href="综合训练.html" aria-current="page">综合训练</a></nav></header>
+<main>
+<section class="adv-hero"><small>综合知识 · 应用能力</small><h1>综合训练</h1><p>从认概念到做判断。按考点完成陌生场景训练、概念边界辨析与混合限时练习。</p></section>
+<section class="box" aria-labelledby="choose-heading" style="margin-top:14px">
+<h2 id="choose-heading" style="margin-top:0">配置本次练习</h2>
+<p class="adv-muted" id="bank-count"></p>
+<form id="config" class="adv-controls">
+<label>章节<select id="chapter"></select></label>
+<label>能力层次<select id="level"><option value="all">全部 L2 / L3</option><option value="L2">L2 · 边界辨析</option><option value="L3">L3 · 场景应用</option></select></label>
+<label>模式<select id="mode"><option value="practice">逐题解析</option><option value="timed">限时测练</option></select></label>
+<label>题数<select id="count"></select></label>
+<label>时长（分钟）<input id="minutes" type="number" min="1" max="180" step="1" value="30" disabled required></label>
+<button type="submit" class="primary">开始训练</button>
+</form>
+<p id="config-help" role="status" class="adv-muted" style="margin:12px 0 0"></p>
+<p id="resume-help" class="adv-notice" hidden></p>
+</section>
+<p id="storage-warning" role="status" class="adv-notice" hidden></p>
+<section id="session" class="box" hidden style="margin-top:14px" aria-labelledby="session-label">
+<div class="adv-bar"><b id="session-label">本次练习</b><span id="timer" class="adv-timer" aria-label="剩余时间"></span></div>
+<progress id="progress" value="0" max="1" aria-label="答题进度"></progress>
+<p id="progress-label" class="adv-muted"></p>
+<div id="question-nav" class="adv-nav" aria-label="题目导航"></div>
+<article id="question" aria-live="off"></article>
+<div id="action-bar" class="adv-actions">
+<button type="button" id="prev">上一题</button><button type="button" id="next">下一题</button><button type="button" id="finish" class="primary">结束并查看结果</button>
+</div>
+</section>
+<section id="results" class="box" hidden style="margin-top:14px" aria-labelledby="results-title"></section>
+<details class="box adv-source" style="margin-top:14px"><summary>题目来源与 2026 真题收录状态</summary>
+<p>本站综合训练为原创练习，依据第四版教材考点编写，不是往年真题或官方试卷；L2 为概念边界辨析，L3 为场景应用与迁移。限时测练仅模拟作答流程，题量、时间和成绩不等同正式考试，不能据此推断考试通过率。</p>
+<p>截至 2026-12-28，本次核查确认 2026 年上半年安排信息系统项目管理师考试，未找到可核验、由考试主管机构公开发布的完整试卷及标准答案，因此暂不把任何新题标作 2026 官方真题。</p>
+<ul><li><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/tzxx/202603/t20260325_4566179.html" target="_blank" rel="noopener noreferrer">北京市政府 · 2026 上半年考试官方通知</a></li><li><a href="https://www.cnitpm.com/pm1/1866112fpdazsjee.html" target="_blank" rel="noopener noreferrer">信管网 · 2026 上半年第 1 批次考友回忆（第三方、非官方）</a></li><li><a href="https://www.cnitpm.com/pm1/186614vbg8nb9y2e.html" target="_blank" rel="noopener noreferrer">信管网 · 2026 上半年第 2 批次考友回忆（第三方、非官方）</a></li></ul>
+<p class="adv-muted">第三方回忆资料仅提供检索入口，未转录或计入本站题库。以后新增回忆题必须核验来源、批次、考点及答案，并与原创题分开标注。</p>
+</details>
+<footer>原有随堂练习及历年真题练习依旧保留；新练习记录与旧题互不覆盖。题目链接直达相应教材考点。限时模式提交后才显示解析。</footer>
+</main>
+<script src="common.js?v=5"></script><script src="catalog.js?v=3"></script><script src="advanced-question-data.js?v=1"></script><script src="review.js?v=1"></script><script src="advanced-quiz.js?v=1"></script>
+</body></html>

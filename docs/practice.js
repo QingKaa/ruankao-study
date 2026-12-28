@@ -33,10 +33,11 @@ const Practice=(()=>{
   }
   rows.forEach(([q,opts,answer,why,page],i)=>{
    const id=group+'-'+(i+1),card=make('div','',box,'practiceCard')
-   let shown
+   let shown,started,seenSolution=false
    function render(redo=false){
     const val=saved[id],graded=!redo&&val!=null
     shown=val
+    started=Date.now()
     card.replaceChildren()
     make('b',(i+1)+'. '+q,card)
     const submit=make('button',graded?'重新作答':'提交答案',null,'practiceSubmit')
@@ -51,9 +52,20 @@ const Practice=(()=>{
      if(graded)label.className=j===answer?'pqRight':j===val?'pqWrong':''
      return input
     })
+    let confidence,reason
+    if(!graded){
+     const controls=make('div','',card,'practiceMeta')
+     const c=make('label','作答信心（选填） ',controls)
+     confidence=make('select','',c)
+     ;[['0','未选择'],['1','猜测'],['2','不太确定'],['3','有把握']].forEach(([v,t])=>confidence.add(new Option(t,v)))
+     const r=make('label','当前主要困难（选填） ',controls)
+     reason=make('select','',r)
+     ;['','概念不清','术语混淆','公式选错','计算失误','读题错误','猜中','其他'].forEach(t=>reason.add(new Option(t||'未选择',t)))
+    }
     let result=make('div','',card)
     result.setAttribute('role','status')
     if(graded){
+     seenSolution=true
      make('strong',(val===answer?'答对了':'你选了 '+ 'ABC'[val]+'，再看看解析')+' · 正确答案 '+ 'ABC'[answer],result)
      make('p',why,result)
      const ref=make('a',(group.match(/^2-(25|26\.)/)?'关联阅读':'教材 PDF')+' 第 '+page+' 页 ↗',result)
@@ -68,7 +80,11 @@ const Practice=(()=>{
      try{
       const next={...read(),[id]:choice}
       storage.setItem(key,JSON.stringify(next))
+      const k=group.slice(2),url=(group.startsWith('1-')?'入门讲解':'逐点精讲')+'.html?retryPractice='+(i+1)+'#'+k
+      const conceptIds=window.TrainingReview?.conceptsForPoint(k,q,opts[answer])||['point:'+k]
+      const recorded=window.TrainingReview?.record({questionId:'practice:'+id,revision:1,conceptIds,subject:'comprehensive',correct:choice===answer,answer:'ABC'[choice],confidence:Number(confidence?.value||0),reason:reason?.value||'',hint:seenSolution,durationMs:Date.now()-started,url,title:label+' · '+k+' · 第'+(i+1)+'题'})
       saved=next;render();count()
+      if(window.TrainingReview&&!recorded)make('p','原答题状态已保存，但专项历史保存失败；请检查浏览器存储空间。',card)
       card.querySelector('[role=status]').tabIndex=-1
       card.querySelector('[role=status]').focus()
      }catch{result.textContent='未能保存，请检查存储权限。正确答案 '+ 'ABC'[answer]+'。'+why}

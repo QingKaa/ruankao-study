@@ -6,9 +6,14 @@ function render(){
  try{x=Records.read();el('warning').textContent=''}catch{el('warning').textContent='无法读取记录，请检查浏览器存储权限或原有数据格式。';return}
  const s=Records.stats(x),r=x.pmRead387,pct=Math.round(s.read*1000/Object.keys(points).length)/10
  el('rate').textContent=pct+'%';el('ring').style.setProperty('--pct',pct+'%')
- const paths=[['入门讲解','入门讲解.html',s.guide,guides.length,'已学'],['逐点精讲','逐点精讲.html',s.read,Object.keys(points).length,'已学'],['考点溯源自测','考点溯源自测.html',s.mastered,Object.keys(points).length,'已掌握'],['历年真题','历年真题练习.html',s.answered,Object.keys(tests).length,'已答']]
+ const paths=[['入门讲解','入门讲解.html',s.guide,guides.length,'已学'],['逐点精讲','逐点精讲.html',s.read,Object.keys(points).length,'已学'],['考点溯源自测','考点溯源自测.html',s.mastered,Object.keys(points).length,'人工标记'],['历年真题','历年真题练习.html',s.answered,Object.keys(tests).length,'已答']]
  const resume=el('resume')
- if(r.last||x.pmLast!==null){
+ const activity=window.TrainingReview?.last()
+ if(activity){
+  el('welcome').textContent='继续上次学习'
+  el('resumeText').textContent=activity.title
+  resume.href=activity.url;resume.textContent='继续学习　→'
+ }else if(r.last||x.pmLast!==null){
   el('welcome').textContent=r.last?'继续逐点精讲':'继续入门导读'
   el('resumeText').textContent=r.last?r.last+'　'+points[r.last]:'导读第 '+(x.pmLast+1)+' 课　'+guides[x.pmLast][1]
   resume.href=r.last?'逐点精讲.html#'+r.last:'入门讲解.html#'+guides[x.pmLast][0]

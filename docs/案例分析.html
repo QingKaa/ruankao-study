@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>案例分析 · 信息系统项目管理师</title>
+<style>
+:root{--ink:#173843;--muted:#4f6a6d;--accent:#10685e;--line:#d6e5df;--paper:#f5f6f2}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:3px}button,select,input,textarea{font:inherit;color:inherit}
+header{background:#133943;color:#fff}header nav{max-width:1180px;margin:auto;display:flex;gap:12px 20px;align-items:center;padding:12px 3%;flex-wrap:wrap}header a{color:#eaf7f2;text-decoration:none}header a[aria-current]{font-weight:700;color:#fff}header a:hover{text-decoration:underline}
+main{max-width:1180px;margin:auto;padding:26px 3% 50px}
+h1,h2,h3,h4,p,ol,ul{margin:0 0 .65em}h1,h2,h3,h4{line-height:1.45}h1{font-size:28px}h2{font-size:23px}h3{font-size:18px}h4{font-size:16px}small,.muted{font-size:14px;color:var(--muted)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.note{background:#e9f3ef;border-radius:12px;padding:12px 15px;margin-bottom:16px}.warn{background:#fff5df;border:1px solid #eddbab;padding:9px 12px;border-radius:9px}.notice{font-size:14px;color:#865300}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0;overflow-wrap:anywhere}
+aside{min-width:0}aside .card{padding:14px}aside label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}aside select{width:100%;margin-bottom:8px}
+button,select,input[type=number],textarea{border:1px solid #bfd5cf;background:white;padding:7px 10px;border-radius:9px;max-width:100%}button{cursor:pointer}button:hover{background:#edf7f3;border-color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}button.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:650}button.primary:hover{background:#09544b}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #e0a539;outline-offset:2px}
+.caseList{display:grid;gap:5px}button.caseRow{display:block;width:100%;text-align:left;font-size:14px;line-height:1.45;border:none;padding:9px 10px}button.caseRow[aria-current=true]{color:#07574e;background:#d8eee7;font-weight:700}button.caseRow span{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:3px}
+.tags,.actions,.timer,.refs,.qnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tag{font-size:12px;padding:2px 8px;background:#edf5f3;color:#1b675c;border-radius:99px;line-height:1.55;font-weight:600}
+.hero{margin-bottom:15px}.hero p.material{background:#f2f8f6;padding:17px;border-radius:11px;line-height:1.9;margin:12px 0}.qnav a{background:#edf5f3;border-radius:8px;padding:4px 8px;text-decoration:none;font-size:14px}
+.timer{padding:10px 0;border-top:1px solid var(--line)}#timeleft{min-width:4.5em;font-variant-numeric:tabular-nums;font-size:20px;font-weight:700}
+.question{margin-bottom:12px;scroll-margin-top:10px}.question label{font-weight:600}.question textarea{width:100%;display:block;resize:vertical;min-height:120px;cursor:text;margin:7px 0;font-size:15px}.numberGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.numberGrid label{display:grid;font-size:14px}.numberGrid input{width:100%}.parameter{white-space:pre-wrap}
+.reference{margin-top:13px;background:#eef6f3;border-radius:12px;padding:14px}.reference h4{color:var(--accent)}.reference label.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:7px 0;cursor:pointer}.reference label.check input{flex:none;width:18px;height:18px;margin-top:6px;accent-color:var(--accent)}.reference .result{font-weight:700;color:#16695d}.numericResult{margin:10px 0;padding:9px;background:white;border-radius:8px}.numericResult p{margin:3px 0;font-size:14px}.pass{color:#14725c}.fail{color:#a94732}
+.refs a{font-size:13px;background:#fff;border:1px solid var(--line);padding:3px 7px;border-radius:7px;text-decoration:none}.refs a:hover{text-decoration:underline}.refs .ref-title{font-size:13px;color:var(--muted)}
+.status{font-size:13px;font-weight:600;float:right;padding-left:6px;color:var(--muted)}.status.pass{color:#14725c}.status.fail{color:#a94732}
+.hidden,[hidden]{display:none!important}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.caseList{grid-template-columns:repeat(2,minmax(0,1fr));max-height:225px;overflow:auto;overscroll-behavior:contain}.card{padding:15px}main{padding:17px 3% 40px}h1{font-size:24px}h2{font-size:21px}}
+@media(max-width:400px){header nav{gap:8px 12px;font-size:14px}.caseList{grid-template-columns:1fr;max-height:180px}.numberGrid{grid-template-columns:1fr}.card{padding:12px}.actions button{font-size:14px}.qnav a{font-size:13px}}
+</style></head><body>
+<header><nav aria-label="学习导航"><a href="index.html">⌂ 学习首页</a><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html">逐点精讲</a><a href="历年真题练习.html">历年真题</a><a href="计算专项.html">计算专项</a><a href="案例分析.html" aria-current="page">案例分析</a><a href="论文写作.html">论文写作</a></nav></header>
+<main>
+<div class="top"><h1>案例分析训练</h1><span id="total" class="muted"></span></div>
+<div class="note"><strong>独立审题 → 书面作答 → 对照要点 → 复盘再练。</strong><br><span class="muted">以下均为原创训练材料，不是历年真题。数值栏由明确规则核对；开放题由你对照要点自评，不代表官方阅卷或分数。草稿只保存在当前浏览器，不上传到学习进度同步。</span></div>
+<div id="storageWarning" class="warn" role="alert" hidden></div>
+<div class="layout">
+<aside><div class="card"><label for="caseGroup">练习范围</label><select id="caseGroup"><option value="all">全部案例</option><option value="core">首批八项重点</option><option value="extra">拓展综合案例</option></select><label for="caseTopic">按专题筛选</label><select id="caseTopic"><option value="">全部专题</option></select><p id="listSummary" class="muted"></p><div id="caseList" class="caseList" aria-label="案例列表"></div></div></aside>
+<div id="training" aria-live="off"></div>
+</div></main>
+<script src="common.js"></script><script src="catalog.js"></script><script src="review.js"></script><script src="case-data.js"></script><script src="case-training.js"></script>
+</body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算专项 · 信息系统项目管理师</title>
+<link rel="stylesheet" href="site.css?v=2">
+<style>
+.calcMain{max-width:1100px;width:min(1080px,94%);margin:24px auto 60px;color:#173942}
+.calcHero{background:linear-gradient(115deg,#123945,#105955);color:white;border-radius:18px;padding:24px 4%;margin-bottom:22px}
+.calcHero h1{font-size:clamp(24px,3vw,33px);margin:4px 0}
+.calcHero p{color:#d6e8e4;margin:8px 0 0}
+.calcHero small{font-size:13px;color:#b9e6da}
+.calcRow{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:16px}
+.calcMain .box{min-width:0;padding:18px}
+.calcTopics{display:grid;gap:8px;}
+.calcTopics button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;line-height:1.5;min-height:54px;overflow-wrap:anywhere}
+.calcTopics button small{font-size:12px;color:inherit;opacity:.92}
+.calcTopics button[aria-current=true]{background:#0d695e;color:white}
+.calcSelects{display:grid;grid-template-columns:minmax(0,1fr) 126px;gap:10px;margin-top:12px}
+.calcSelects label,.calcMeta label{display:flex;flex-direction:column;font-size:13px;color:#47615f;gap:4px}
+.calcSelects select,.calcMeta select{width:100%;min-width:0;font:inherit;height:auto;min-height:44px;padding:8px}
+.calcMain h2{font-size:20px;margin:0 0 10px}
+.calcMain h3{font-size:17px;margin:10px 0}
+.calcSection{border-top:1px solid #e0ebe5;padding-top:16px;margin-top:18px}
+.calcConcepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;margin:12px 0}
+.calcConcepts>div{border:1px solid #cfe1db;border-radius:10px;padding:10px 12px;background:#f1f7f3}
+.calcConcepts dt{color:#0b6257;font-weight:bold;font-size:14px}
+.calcConcepts dd{margin:4px 0 0;font-size:14px;color:#234d49;line-height:1.6}
+.calcRefs{display:flex;gap:5px 14px;flex-wrap:wrap;font-size:13px;color:#52716c}
+.calcPrompt{white-space:pre-wrap;line-height:1.8}
+.calcTable{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:14px 0;border:1px solid #dfe7e0;border-radius:10px}
+.calcTable table{margin:0;width:100%;min-width:min-content;font-size:14px;}
+.calcTable caption{font-weight:700;color:#245952;text-align:left;padding:10px}
+.calcTable th{background:#dfefea;font-weight:650}
+.calcTable th,.calcTable td{min-width:52px;padding:10px;white-space:normal;vertical-align:top}
+.calcTable td:last-child{font-weight:400;color:#173942}
+.calcTable td:first-child{font-weight:650}
+.calcHint{background:#fff9e8;border:1px solid #e8d9a8;border-radius:10px;padding:12px;margin:14px 0}
+.calcHint summary{font-weight:700;color:#80631e}
+.calcHint p{margin:8px 0 0}
+.calcFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 14px;margin:16px 0}
+.calcField{display:grid;grid-template-rows:auto auto auto;gap:4px;align-content:start;min-width:0}
+.calcField label{font-size:14px;font-weight:650}
+.calcField input,.calcField select{width:100%;min-width:0;max-width:100%;min-height:44px;border:1px solid #bfd2cb;border-radius:8px;padding:8px 10px;font:inherit;background:#fff;color:#173942}
+.calcField select{font-size:14px}
+.calcField small{font-size:12px;color:#607977}
+.calcField .fieldResult{font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.calcField.good :is(input,select){border-color:#0b886b;background:#f0fbf4}
+.calcField.bad :is(input,select){border-color:#ad5542;background:#fff4f0}
+.calcField.good .fieldResult{color:#176448}.calcField.bad .fieldResult{color:#9e372e}
+.calcGroup{grid-column:1/-1;border:1px solid #dce8e2;border-radius:12px;padding:10px 12px 13px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:12px 8px}
+.calcGroup legend{padding:0 6px;font-size:15px;font-weight:700;color:#0a695e}
+.calcGraphic{position:relative;max-width:100%;margin:8px 0 16px;border-radius:12px;background:#f1f7f3;padding:10px;overflow:hidden}
+.calcGraphic svg{width:100%;height:auto;display:block}
+.calcActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.calcActions button{min-height:44px}.calcMeta{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.calcMeta label{flex:1 1 160px}
+.calcError{color:#9e372e;min-height:1.5em;font-size:14px;margin:6px 0}
+.calcResult{margin:14px 0;padding:14px;background:#eaf5ed;border:1px solid #b9dcc6;border-radius:13px}
+.calcResult[data-correct=false]{background:#fff8e9;border-color:#ebce9a;}
+.calcResult ol{padding-left:22px;margin:10px 0}
+.calcResult li{margin:9px 0}
+.calcNote{color:#56716b;font-size:13px}
+.calcHeader nav{margin:auto;width:min(1080px,94%);gap:8px 18px}
+.calcHeader a[aria-current=page]{background:#dbf0e9;color:#0d695e;font-weight:700;padding:3px 7px;border-radius:6px}
+.calcMain :is(button,a,input,select,summary):focus-visible{outline:3px solid #218f86;outline-offset:2px}
+.calcMain [hidden]{display:none!important}
+@media(max-width:780px){.calcRow{display:block}.calcRow aside{margin-bottom:16px}.calcTopics{grid-template-columns:repeat(2,minmax(0,1fr))}.calcTopics button{font-size:14px;padding:8px}.calcSelects{grid-template-columns:minmax(0,1fr) 108px}.calcMain{margin-top:10px}.calcMain .box{padding:13px}.calcHero{padding:19px}.calcHero h1{margin-top:4px}.calcHeader nav b{font-size:16px;width:100%}}
+@media(max-width:370px){.calcSelects{grid-template-columns:1fr}.calcTopics{gap:5px}.calcTopics button small{font-size:11px}}
+</style></head>
+<body>
+<header class="calcHeader"><nav aria-label="学习导航"><b><a href="index.html">高项 · 第四版</a></b><a href="index.html">学习首页</a><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html">逐点精讲</a><a href="计算专项.html" aria-current="page">计算专项</a><a href="案例分析.html">案例分析</a><a href="历年真题练习.html">历年真题</a><a href="今日复习.html">今日复习</a><a href="论文写作.html">论文写作</a></nav></header>
+<main class="calcMain">
+ <section class="calcHero"><small>原创专项训练　/　从会背走向会算</small><h1>计算专项</h1><p id="calcSummary">挣值、进度、估算、风险、经济、运筹六大训练模块。先答再校验，同类题换数据再练。</p></section>
+ <div class="calcRow">
+  <aside class="box" aria-label="选择计算主题"><h2>专项路线</h2><div id="calcTopics" class="calcTopics"></div><p class="calcNote" id="topicCount"></p><a href="今日复习.html">查看今日复习与历史记录 →</a></aside>
+  <article class="box">
+   <div class="calcSelects"><label for="calcExercise">题型<select id="calcExercise" aria-label="选择题型"></select></label><label for="calcVariant">数值变体<select id="calcVariant" aria-label="选择数值变体"></select></label></div>
+   <section class="calcSection" aria-labelledby="conceptTitle"><h2 id="conceptTitle">前置概念（先读懂名词）</h2><dl class="calcConcepts" id="calcConcepts"></dl><div id="calcRefs" class="calcRefs"></div></section>
+   <section class="calcSection" aria-labelledby="exerciseTitle"><div class="calcNote">独立作答 · 原创练习 · 非官方真题</div><h2 id="exerciseTitle"></h2><p class="calcPrompt" id="calcPrompt"></p><div id="calcTables"></div><div id="calcDiagram"></div>
+    <details class="calcHint" id="calcHint"><summary>需要时查看公式／思路提示（记录使用提示）</summary><p id="hintText"></p></details>
+    <form id="calcForm" novalidate>
+     <p class="calcNote">数字按题目单位填写，不带单位；整数题须精确，其他结果保留两位小数。中间过程保持精度；百分数按题目标示填写（如 12.34）。</p>
+     <div class="calcFields" id="calcFields"></div>
+     <div class="calcMeta"><label>本次答题信心<select id="calcConfidence"><option value="0">未评价（可选）</option><option value="1">低 · 有猜测</option><option value="2">中 · 大致理解</option><option value="3">高 · 独立确认</option></select></label></div>
+     <p class="calcError" id="calcError" role="alert"></p><div class="calcActions"><button class="primary" type="submit" id="calcSubmit">提交并核对各项</button><button type="button" id="calcReset" hidden>本题重练（已看答案）</button><button type="button" id="calcNext">换一组新数据</button></div>
+    </form>
+    <section class="calcResult" id="calcResult" aria-live="polite" hidden><h3 id="resultTitle"></h3><p id="resultNote"></p><ol id="resultSteps"></ol><a href="今日复习.html">进入每日复习</a></section>
+   </section>
+  </article>
+ </div>
+ <footer>计算校验是本地确定性练习评分，不是官方考试评分，也不据一次答对判断长期掌握。核对完成后用不同数据复练。</footer>
+</main>
+<script src="common.js"></script><script src="review.js"></script><script src="calculation-data.js"></script><script src="calculation.js"></script>
+</body></html>

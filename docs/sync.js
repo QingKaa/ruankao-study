@@ -19,7 +19,7 @@ function display(){
  el('account').textContent=linked?'GitHub · '+owner:(owner?'本机保留 '+owner+' 的学习记录':'当前仅保存在本机')
 }
 if(location.protocol==='file:'){
- if(home){el('connectForm').hidden=true;status('本地文件模式不连接云端。请从线上站点连接账号，或使用下方 JSON 备份。')}
+ if(home){el('connectForm').hidden=true;if(el('trainingOptIn'))el('trainingOptIn').disabled=true;status('本地文件模式不连接云端。请从线上站点连接账号，或使用下方 JSON 备份。')}
  return
 }
 try{display()}catch{status('浏览器不允许存储，无法启用同步。',true);return}
@@ -92,13 +92,14 @@ window.addEventListener('pm-change',()=>{
   try{observe();if(token()){status('变更已保存，等待同步');schedule()}}catch{status('记录格式异常或存储空间不足，无法同步。',true)}
  })
 })
-async function api(path,key,body){
+async function api(path,key,body,optionalMissing=false){
  const signal=control.signal
  const timeout=setTimeout(()=>{if(control?.signal===signal)control.abort()},18000)
  try{
  const res=await fetch('https://api.github.com/'+path,{method:body?'PUT':'GET',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',signal,
  headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined})
  if(!res.ok){
+  if(optionalMissing&&res.status===404)return null
   if(body&&[409,422].includes(res.status))return null
   fail(({401:'授权失效，请断开后重新连接。',403:'权限不足或请求受限。请检查 Contents 读写权限，稍后重试。',404:'未找到私有同步仓库或 progress.json，请核对令牌选中的仓库。',429:'请求过于频繁，请稍后重试。'})[res.status]||'GitHub 暂时无法完成同步（'+res.status+'）。')
  }
@@ -126,6 +127,69 @@ function encode(fields){
 function message(e){
  return e instanceof SyntaxError?'记录内容无法解析，未覆盖数据。':e instanceof TypeError||e.name==='AbortError'?'网络不可用或连接超时，已保留本地记录，稍后重试。':e.message
 }
+// Optional separate, monthly training history. Old progress.json format stays at v1.
+const trainingOpt=el('trainingOptIn'),trainingTip=el('trainingCloudStatus')
+const trainingEnabled=()=>home&&trainingOpt?.checked&&!!token()&&typeof TrainingReview!=='undefined'
+const trainingStatus=s=>{if(trainingTip)trainingTip.textContent=s}
+if(trainingOpt){
+ trainingOpt.checked=get('trainingOptIn')==='yes'
+ trainingOpt.onchange=()=>{put('trainingOptIn',trainingOpt.checked?'yes':'no');trainingStatus(trainingOpt.checked?'已开启；连接私有仓库后在首页同步新增专项元数据。':'已关闭专项同步。云端与本地历史保留。');if(trainingOpt.checked&&token())schedule(200)}
+ addEventListener('training-change',()=>{if(trainingEnabled()&&!active)schedule(1500)})
+}
+const month=e=>new Date(e.time).toISOString().slice(0,7)
+async function digest(entries){
+ const bytes=new TextEncoder().encode(entries.map(x=>x.id).sort().join('\n'))
+ return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('')
+}
+function encodeTraining(doc){
+ const bytes=new TextEncoder().encode(JSON.stringify(doc))
+ if(bytes.length>900000)fail('单月专项记录超过 900 KB，同步已暂停；本机历史保留，请导出备份。')
+ let str='';for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.subarray(i,i+8192))
+ return btoa(str)
+}
+async function syncTraining(progressPath,key,check){
+ if(!trainingEnabled())return
+ try{
+  trainingStatus('正在合并专项复习记录…')
+  const path=progressPath.replace(/progress\.json$/,'training-review')
+  const listing=await api(path,key,undefined,true)||[];check()
+  if(!Array.isArray(listing))fail('专项归档目录格式异常。')
+  const remote=new Map()
+  for(const f of listing){
+   const match=/^(\d{4}-\d{2})\.json$/.exec(f.name||'')
+   if(match&&f.type==='file')remote.set(match[1],f.sha)
+  }
+  const local=TrainingReview.events(),groups=new Map()
+  for(const e of local){const m=month(e);if(!groups.has(m))groups.set(m,[]);groups.get(m).push(e)}
+  const seen=JSON.parse(get('trainingSeen')||'{}')
+  for(const m of new Set([...remote.keys(),...groups.keys()])){
+   check();if(!trainingEnabled())return
+   const entries=groups.get(m)||[],signature=await digest(entries),sha=remote.get(m)||''
+   if(sha&&seen[m]?.sha===sha&&seen[m]?.signature===signature)continue
+   const filePath=path+'/'+m+'.json',file=sha?await api(filePath,key):null;check()
+   let uploaded=[]
+   if(file){
+    if(file.type!=='file'||file.encoding!=='base64'||!file.content||file.size>900000)fail('专项归档文件太大或无法读取。')
+    const doc=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),x=>x.charCodeAt(0))))
+    uploaded=TrainingReview.validateBundle(doc)
+    if(uploaded.some(e=>month(e)!==m))fail('专项归档月份不匹配。')
+    TrainingReview.mergeEvents(uploaded)
+   }
+   const combined=TrainingReview.events().filter(e=>month(e)===m)
+   let finalSha=file?.sha||''
+   if(combined.length!==uploaded.length){
+    check();if(!trainingEnabled())return
+    const body={message:'同步专项复习元数据 '+m,content:encodeTraining({format:'pm4-training',version:1,events:combined})}
+    if(file)body.sha=file.sha
+    const updated=await api(filePath,key,body);check()
+    if(!updated)fail('其他设备正在同步专项记录，稍后重试。')
+    finalSha=updated.content?.sha||''
+   }
+   seen[m]={sha:finalSha,signature:await digest(combined)};put('trainingSeen',JSON.stringify(seen))
+  }
+  trainingStatus('专项复习已合并 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false})+'（不含草稿）')
+ }catch(e){trainingStatus('专项记录仍保存在本机：'+message(e))}
+}
 async function run(){
  const key=token()
  if(!key)return
@@ -149,7 +213,7 @@ async function run(){
    check()
    if(JSON.stringify(cached())!==JSON.stringify(both)){queued=true;return}
    const when=new Date().toLocaleTimeString('zh-CN',{hour12:false})
-   status('已同步 · '+when);return
+   status('已同步 · '+when);await syncTraining(path,key,check);return
   }
   fail('其他设备正在提交记录，稍后自动重试。')
  }catch(e){if(current===epoch)status(message(e),true)}
