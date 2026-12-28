@@ -8,27 +8,47 @@ const studyStorage=(()=>{
  }
  return {getItem:k=>localStorage.getItem(prefix+k),setItem:(k,v)=>mutate(k,String(v)),removeItem:k=>mutate(k,null)}
 })()
-;(()=>{
- if(document.currentScript?.hasAttribute('data-home'))return
- let pdfURL=''
- document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#pdf-"]')
-  if(!a)return
-  e.preventDefault()
-  const page=Number(a.hash.slice(5))
-  const open=()=>window.open(pdfURL+'#page='+page,'_blank','noopener')
-  if(pdfURL)return open()
-  const dialog=document.createElement('dialog')
-  dialog.style.cssText='border:1px solid #c7dbd6;border-radius:18px;padding:26px;max-width:min(440px,90vw);color:#173d3a;font:16px/1.7 system-ui'
-  dialog.innerHTML='<b>查阅教材 PDF · 第 '+page+' 页</b><p>请选择本机的第四版教材（752 页，含封面）。文件仅在本页打开，不会上传。部分阅读器需要手动输入页码。</p><input type="file" accept="application/pdf,.pdf" style="width:100%"><p role="status"></p><button>取消</button>'
-  document.body.append(dialog);dialog.onclose=()=>dialog.remove()
-  dialog.querySelector('button').onclick=()=>dialog.close()
-  dialog.querySelector('input').onchange=async e=>{
-   const f=e.target.files[0];if(!f)return
-   if(!((await f.slice(0,5).text())==='%PDF-')){dialog.querySelector('[role=status]').textContent='文件不是有效的 PDF，请重新选择。';return}
-   pdfURL=URL.createObjectURL(f.slice(0,f.size,'application/pdf'))
-   const go=document.createElement('a');go.href=pdfURL+'#page='+page;go.target='_blank';go.rel='noopener';go.textContent='打开第 '+page+' 页 ↗';go.onclick=()=>dialog.close();dialog.querySelector('[role=status]').replaceChildren(go)
-  }
-  dialog.showModal()
- })
+// 原书页码（含封面）映射到私有仓库的章内页码；不需要本机文件或访问令牌。
+const textbookPdf=(()=>{
+ const starts=[1,16,52,82,108,144,198,240,252,287,312,349,373,395,429,446,487,518,535,570,587,622,656,678,732,746,753]
+ const base='https://github.com/QingKaa/ruankao-materials/blob/main/'
+ function target(page){
+  if(!Number.isInteger(page)||page<1||page>=starts[starts.length-1])return null
+  const chapter=starts.findIndex((start,index)=>index+1<starts.length&&page>=start&&page<starts[index+1])
+  const localPage=page-starts[chapter]+1
+  const name='chapter-'+String(chapter).padStart(2,'0')+'.pdf'
+  const label=chapter===0?'封面·前言·目录':chapter===25?'参考文献':'第 '+chapter+' 章'
+  return {url:base+name+'#page='+localPage,chapter,localPage,label}
+ }
+ function upgrade(a){
+  const href=a.getAttribute('href')||''
+  const match=/^#pdf-([0-9]+)$/.exec(href)
+  if(!match)return
+  const page=Number(match[1]),item=target(page)
+  if(!item)return
+  a.href=item.url
+  a.target='_blank'
+  a.rel='noopener noreferrer'
+  a.title='登录本人 GitHub 查看私有教材；如未自动跳页，请定位'+item.label+'第 '+item.localPage+' 页。'
+  a.textContent='教材第 '+page+' 页（'+item.label+' · 第 '+item.localPage+' 页） ↗'
+ }
+ function scan(node){
+  if(node.nodeType!==1&&node.nodeType!==9)return
+  if(node.matches?.('a[href^="#pdf-"]'))upgrade(node)
+  node.querySelectorAll?.('a[href^="#pdf-"]').forEach(upgrade)
+ }
+ if(!document.currentScript?.hasAttribute('data-home')){
+  scan(document)
+  new MutationObserver(records=>{
+   for(const record of records){
+    if(record.type==='attributes')scan(record.target)
+    else for(const node of record.addedNodes)scan(node)
+   }
+  }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']})
+  document.addEventListener('click',e=>{
+   const a=e.target.closest?.('a[href^="#pdf-"]')
+   if(a)upgrade(a)
+  },true)
+ }
+ return {target}
 })()

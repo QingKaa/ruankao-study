@@ -56,7 +56,7 @@ const Practice=(()=>{
     if(graded){
      make('strong',(val===answer?'答对了':'你选了 '+ 'ABC'[val]+'，再看看解析')+' · 正确答案 '+ 'ABC'[answer],result)
      make('p',why,result)
-     const ref=make('a',(group.match(/^2-(25|26\.)/)?'关联阅读':'本机 PDF')+' 第 '+page+' 页 ↗',result)
+     const ref=make('a',(group.match(/^2-(25|26\.)/)?'关联阅读':'教材 PDF')+' 第 '+page+' 页 ↗',result)
      ref.href=typeof studyStorage==='undefined'?'../信息系统项目管理师教程 第四版.pdf#page='+page:'#pdf-'+page
      ref.target='_blank';ref.rel='noopener'
     }
