@@ -3,6 +3,9 @@
 .practiceCard,.practiceBox{scroll-margin-top:95px}
 .practiceCard{border-top:1px solid #c7dfda;padding:18px 0 10px}
 .practiceCard b,.practiceCard p{white-space:pre-line}
+#lesson .practiceCard .practiceQuestionSource{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 9px;color:#456760;font-size:13px;line-height:1.55;font-weight:400}
+#lesson .practiceCard .practiceRelation{display:inline-block;background:#e0eee8;border:1px solid #c7dfd6;border-radius:6px;padding:2px 7px;color:#14594f;font-weight:600}
+#lesson .practiceCard .practiceQuestion{display:block;margin:0 0 12px;color:#16383c;font-size:16px;font-weight:650;line-height:1.65;overflow-wrap:anywhere}
 #lesson .practiceCard label{display:flex;align-items:baseline;gap:10px;background:white;border:1px solid #d1dfdc;border-radius:9px;padding:10px;margin:9px 0;cursor:pointer;line-height:1.6}
 #lesson .practiceCard input{width:16px;height:16px;flex:none;margin:0;accent-color:#11695f}
 #lesson .practiceCard label:has(input:checked),#lesson .practiceCard label.pqRight{border-color:#168675;background:#def4eb}

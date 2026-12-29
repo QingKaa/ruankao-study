@@ -122,8 +122,11 @@ const Practice=(()=>{
    let shown,started,seenSolution=false
    function render(redo=false){
     const val=saved[id],graded=!redo&&val!=null;shown=val;started=Date.now();card.replaceChildren()
-    make('small',label(r)+' · '+batch(r)+' 第 '+num+' 题 · 关联考点 '+point,card)
-    make('b',(i+1)+'. '+q,card)
+    const heading=make('div','',card,'practiceQuestionSource')
+    make('span',label(r),heading,'practiceRelation')
+    make('span',batch(r)+' · 第 '+num+' 题',heading)
+    make('span','关联考点 '+point,heading)
+    make('b',(i+1)+'. '+q,card,'practiceQuestion')
     const submit=make('button',graded?'重新作答':'提交答案',null,'practiceSubmit');submit.disabled=!graded
     const radios=opts.map((v,j)=>{
      const opt=make('label','',card),input=make('input','',opt);input.type='radio';input.name='exam-'+id;input.value=j;input.disabled=graded;input.checked=graded&&val===j;input.onchange=()=>submit.disabled=false
