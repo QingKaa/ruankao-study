@@ -109,7 +109,7 @@ function render(){
 }
 if($('reviewTasks')){
  $('mode').onchange=render
- $('saveSettings').onclick=()=>{try{T.setPrefs({minutes:$('timeBudget').value,intervals:$('intervals').value.split(/[,，]/).map(x=>Number(x.trim()))});$('status').textContent='已保存计划设置。'}catch(e){$('status').textContent=e.message}}
+ $('saveSettings').onclick=()=>{const notice=$('settingsStatus')||$('status');try{T.setPrefs({minutes:$('timeBudget').value,intervals:$('intervals').value.split(/[,，]/).map(x=>Number(x.trim()))});notice.textContent='已保存计划设置。'}catch(e){notice.textContent=e.message}}
  $('downloadTraining').onclick=()=>{try{T.download();$('status').textContent='已生成专项记录备份，不含论文或案例草稿。'}catch(e){$('status').textContent=e.message}}
  let staged=null
  $('importTraining').onchange=async e=>{staged=null;$('mergeTraining').disabled=true;try{const f=e.target.files[0];if(!f)return;if(f.size>12*1024*1024)throw Error('专项备份超过 12 MB。');staged=T.validateBundle(JSON.parse(await f.text()));$('status').textContent='已校验 '+staged.length+' 条记录，确认后按事件ID合并；不会覆盖旧记录。';$('mergeTraining').disabled=false}catch(err){$('status').textContent=err.message}}

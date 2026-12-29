@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>学习首页 · 信息系统项目管理师</title><link rel="stylesheet" href="site.css?v=2"></head><body><link rel="stylesheet" href="back-to-top.css?v=1"><script defer src="back-to-top.js?v=1"></script>
+<title>学习首页 · 信息系统项目管理师</title><link rel="stylesheet" href="site.css?v=2"><link rel="stylesheet" href="home-masonry.css?v=1"></head><body><link rel="stylesheet" href="back-to-top.css?v=1"><script defer src="back-to-top.js?v=1"></script>
 <!-- shared-study-header -->
 <style>/* Shared header. All rules are scoped to avoid changing lesson controls. */
 header.studyHead{display:block;position:relative;z-index:15;margin:0;padding:0;border:0;background:#133943;color:#fff;font:15px/1.4 system-ui,sans-serif;text-align:left}
@@ -142,15 +142,19 @@ function pointNumberFilter(text){
 }
 </script>
 <!-- /shared-study-header -->
-<main>
+<main class="homePage">
 <section id="hero"><div><small>个人学习手册　/　第四版</small><h1 id="welcome">从认识项目开始</h1><p id="resumeText">从图书馆预约系统的案例出发，了解项目怎样从想法变成成果。</p><a id="resume" class="button" href="入门讲解.html">开始第一课　→</a></div>
 <div class="ring" id="ring"><div><strong id="rate">0%</strong>精讲进度</div></div></section>
 <div role="alert" id="warning"></div>
-<div class="dashboard">
-<section id="study"><h2>今日任务</h2><div class="box" id="trainingOverview"><a href="今日复习.html">开启每日复习</a></div><h2>三科训练</h2><div class="training-links"><a class="path" href="综合训练.html"><span>综</span><div><b>综合知识</b><br><small>辨析、迁移、自编模拟</small></div>→</a><a class="path" href="计算专项.html"><span>算</span><div><b>计算专项</b><br><small>独立计算与参数变体</small></div>→</a><a class="path" href="案例分析.html"><span>案</span><div><b>案例分析</b><br><small>多问材料与自评</small></div>→</a><a class="path" href="论文写作.html"><span>论</span><div><b>论文写作</b><br><small>限时训练与分问自评</small></div>→</a></div><p><a href="知识关系.html">十大知识领域 · 49过程 · 8绩效域 →</a></p><h2>教材学习路线</h2><div id="paths"></div><a href="考纲图解记忆版.html">快速复习 · 翻卡自测 →</a><div><a href="论文写作.html">专题练习 · 论文写作 →</a><small id="essayCount" style="display:block">19 道题 · 2 篇精读</small></div></section>
-<section id="review"><h2>原学习记录 · 最近状态</h2><div class="box"><p><a href="今日复习.html">查看新复习计划与完整错题历史 →</a></p><div id="reviews"></div><div id="items"></div></div></section>
-</div>
-<section id="cloud"><h2>云端自动同步</h2>
+<div class="homeMasonry" id="homeMasonry">
+<section id="homeToday" class="box homeTile" aria-labelledby="todayHeading"><h2 id="todayHeading">今日任务</h2><div id="trainingOverview"><a href="今日复习.html">开启每日复习</a></div></section>
+<section id="study" class="box homeTile" aria-labelledby="pathsHeading"><h2 id="pathsHeading">教材学习路线</h2><div id="paths"></div></section>
+<section id="training" class="box homeTile" aria-labelledby="trainingHeading"><h2 id="trainingHeading">三科训练</h2><div class="training-links"><a class="path" href="综合训练.html"><span>综</span><div><b>综合知识</b><br><small>辨析、迁移、自编模拟</small></div>→</a><a class="path" href="计算专项.html"><span>算</span><div><b>计算专项</b><br><small>独立计算与参数变体</small></div>→</a><a class="path" href="案例分析.html"><span>案</span><div><b>案例分析</b><br><small>多问材料与自评</small></div>→</a><a class="path" href="论文写作.html"><span>论</span><div><b>论文写作</b><br><small>限时训练与分问自评</small></div>→</a></div><small id="essayCount" class="homeTileNote">19 道题 · 2 篇精读</small></section>
+<section id="review" class="box homeTile" aria-labelledby="reviewHeading"><h2 id="reviewHeading">原学习记录 · 最近状态</h2><div class="box"><p><a href="今日复习.html">查看新复习计划与完整错题历史 →</a></p><div id="reviews"></div><div id="items"></div></div></section>
+<section id="memoryModule" class="box homeTile" aria-labelledby="memoryHeading"><h2 id="memoryHeading">知识关系与记忆</h2>
+<a class="path" href="知识关系.html"><span>图</span><div><b>知识关系图</b><br><small>十大知识领域 · 49 过程 · 8 绩效域</small></div>→</a>
+<a class="path" href="考纲图解记忆版.html"><span>忆</span><div><b>翻卡自测</b><br><small>快速复习 · 关键概念与易错点</small></div>→</a></section>
+<section id="cloud" class="box homeTile" aria-labelledby="cloudHeading"><h2 id="cloudHeading">云端自动同步</h2>
 <div class="box"><h3>学习账号 · Supabase</h3>
 <b id="sbAccount">当前仅保存在本机</b><p id="sbStatus" role="status" aria-live="polite">学习记录保留在本机，登录后自动同步。</p>
 <form id="sbLogin"><label for="sbEmail">邮箱</label><input id="sbEmail" type="email" autocomplete="username" required style="display:block;width:100%;max-width:480px;margin:8px 0">
@@ -162,7 +166,7 @@ function pointNumberFilter(text){
 <div id="sbActions" hidden><button id="sbManual" class="primary">立即同步</button> <button id="sbDisconnect">断开此设备</button></div>
 <details><summary>同步规则</summary>初次绑定同编号冲突以云端已有状态为准，本机独有条目补上；后续逐条版本合并，不覆盖其他设备不同条目的进度。练习历史按唯一编号合并；断网先保存本机，联网后补传。退出不会删除本机或云端记录，换账号请使用独立浏览器配置。现有备份入口仍然可用。</details>
 </div>
-<details id="githubLegacy" open><summary>旧 GitHub 同步（已绑定 Supabase 的设备自动停用）</summary><div class="box">
+<details id="githubLegacy"><summary>旧 GitHub 同步（已绑定 Supabase 的设备自动停用）</summary><div class="box">
 <b id="account">个人学习空间</b><p id="cloudStatus" role="status"></p>
 <form id="connectForm" hidden>
 <p>在手机和电脑分别连接 GitHub 账号 QingKaa。学习记录只写入该账号的私有仓库 <a href="https://github.com/QingKaa/ruankao-study-sync" target="_blank" rel="noopener">ruankao-study-sync ↗</a>。</p>
@@ -177,7 +181,7 @@ function pointNumberFilter(text){
 <div id="actions" hidden><button class="primary" id="manual">立即同步</button> <button id="disconnect">断开此设备</button></div>
 <div id="trainingCloud"><label><input id="trainingOptIn" type="checkbox"> 同步新增专项复习记录（可选）</label><p id="trainingCloudStatus" role="status"><small>默认仅本机。开启后按月份合并至同一个已验证私有仓库；不含案例/论文正文、草稿、令牌。旧进度文件保持兼容。仅学习首页连接时同步。</small></p></div><details><summary>进度怎样合并？</summary>首次连接按条目合并，已有同一条记录时以云端为准。以后按知识点和题号分别保存，同一项以设备记录的最近更改为准，请开启系统自动校时。联网时修改后自动提交，打开或切回页面会拉取记录，前台约每分钟检查一次。离线时先保存在本机。错题依据最近答案计算。导入或撤销也会同步，覆盖前请先导出。私有仓库的提交历史会保留旧版本。断开不会删除记录；如需撤销令牌，请前往 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub 令牌设置</a>。</details>
 </div></details></section>
-<section id="backup"><h2>学习记录备份</h2><div class="box">
+<section id="backup" class="box homeTile" aria-labelledby="backupHeading"><h2 id="backupHeading">学习记录备份</h2><div class="box">
 <p id="location">可独立备份或迁移本地记录，备份不含令牌。启用云同步时，导入和撤销也会同步到其他设备。</p>
 <div class="buttons"><button id="export" class="primary">导出学习记录</button><label class="button file">导入 JSON 文件<input type="file" id="upload" accept=".json,application/json"></label><button hidden id="undo">撤销本次导入</button></div>
 <p role="status" id="message"></p>
@@ -186,7 +190,7 @@ function pointNumberFilter(text){
 <div class="buttons"><button class="primary" id="apply">确认合并记录</button><button id="cancel">取消</button></div></div>
 <details><summary>备份包含哪些内容？</summary>包含导读、精讲及浏览状态、上次阅读位置、学习顺序、收藏、自测标记、随堂练习和真题答题记录。文件不含教材或题库，不会自动上传。合并时保留两边的已学与收藏；覆盖会用备份替换全部记录。导入后在本页可撤销一次，离开或刷新页面后失效。</details>
 </div></section>
-<footer>学习资料依据第四版教材及公开回忆题整理。案例为教学示例。PDF 原书页码对应含封面的 752 页文件；教材链接跳转私有仓库，需登录有权访问的 GitHub 账号。</footer>
+</div><!-- /homeMasonry --><footer>学习资料依据第四版教材及公开回忆题整理。案例为教学示例。PDF 原书页码对应含封面的 752 页文件；教材链接跳转私有仓库，需登录有权访问的 GitHub 账号。</footer>
 </main>
 <script src="common.js?v=6" data-home></script><script src="catalog.js?v=6"></script><script src="records.js?v=6"></script><script src="review.js?v=6"></script><script src="home.js?v=5"></script><script src="recall-data.js?v=1"></script><script src="recall-review.js?v=1"></script><script src="review-ui.js?v=7"></script><script src="sync.js?v=6"></script>
 
@@ -202,4 +206,4 @@ function showDraftCount(){
 }
 addEventListener('pageshow',showDraftCount)
 addEventListener('storage',showDraftCount)
-</script><script defer src="supabase-config.js?v=1"></script><script defer src="supabase-sync.js?v=4"></script></body></html>
+</script><script defer src="supabase-config.js?v=1"></script><script defer src="supabase-sync.js?v=4"></script><script defer src="home-masonry.js?v=1"></script></body></html>
