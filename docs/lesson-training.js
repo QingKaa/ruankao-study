@@ -95,13 +95,53 @@ function pointLayout(lesson,nav,application,related,sources,extras){
  }
  const oldJump=qa(':scope>button').find(n=>/^(?:精讲练习|历史精讲自编练习|模块历年真题).+↓$/.test(n.textContent.trim()))
  oldJump?.remove()
- // Keep unique interactive cases, but do not confuse them with a relationship map.
- const cases=qa(':scope>.kd-legacy')
+ // Never interpret unrelated example fragments as a process. If no reviewed
+ // relationship diagram exists, show the exact concept-specific teaching
+ // examples once, with links to their already-reviewed conceptual explanation.
+ const cases=qa(':scope>.pointScenario')
  const hasDiagram=qa(':scope>section,:scope>.kd-domain-context',map).length>0
- if(!hasDiagram&&cases.length){
-  const example=cases.find(n=>q('.gMap',n))||cases[0]
-  example.open=true;q('summary',example).textContent='情境图解 · 辅助示意'
-  const caption=q(':scope>.kd-caption',map);if(caption)caption.textContent='本点没有独立的关系图，下面用情境示意辅助理解。概念释义在上一节。'
+ if(!hasDiagram){
+  q(':scope>h2',map).textContent='本点情境应用'
+  const caption=q(':scope>.kd-caption',map)
+  if(caption)caption.textContent='以下为本节概念对应的模拟教学情境，不是流程或因果关系图；点击概念可返回理解依据。'
+  const section=create('section','',map,'point-case-comparison')
+  const prepared=entries.map((entry,index)=>{
+   const field=qa('dl>div',entry).find(row=>q('dt',row)?.textContent==='教学案例')
+   const name=q('.termhead b',entry)?.lastChild?.textContent.trim()
+   const example=q('dd',field)?.textContent.trim()
+   const why=qa('dl>div',entry).find(row=>q('dt',row)?.textContent==='通俗理解')
+   const explanation=q('dd',why)?.textContent.trim()||''
+   // Reuse the reviewed explanation, omitting only a separately introduced example.
+   const cue=explanation.split(/例[：:]/)[0].trim()||explanation
+   return {entry,index,field,name,example,cue}
+  }).filter(x=>x.name&&x.example)
+  if(!prepared.length)create('p','本点暂未整理独立情境示例，请对照核心概念与教材依据。',section)
+  else{
+   const head=create('div','',section,'point-case-head')
+   create('span','对应概念',head);create('span','具体情境',head);create('span','理解要点',head)
+   const primary=create('div','',section,'point-case-list')
+   let more,remaining
+   if(prepared.length>6){
+    more=create('details','',section,'point-case-more')
+    create('summary','展开其余 '+(prepared.length-6)+' 条情境',more)
+    remaining=create('div','',more,'point-case-list')
+   }
+   prepared.forEach(({entry,index,field,name,example,cue},i)=>{
+    const row=create('div','',i<6?primary:remaining,'point-case-row')
+    row.dataset.index=String(index);row.tabIndex=-1
+    const concept=create('button',name,row,'point-case-concept');concept.type='button'
+    concept.title='返回本概念的解释与判断依据'
+    concept.onclick=()=>{entry.scrollIntoView({block:'start'});entry.focus({preventScroll:true})}
+    const text=create('p',example,row,'point-case-example');text.dataset.index=String(index)
+    create('p',cue&&cue!==example?cue:'点击概念查看理解依据',row,'point-case-cue')
+    const dd=q('dd',field);dd.replaceChildren()
+    const link=create('button','查看对应情境 ↓',dd,'point-case-link');link.type='button'
+    link.onclick=()=>{if(i>=6&&more)more.open=true;row.scrollIntoView({block:'center'});row.focus({preventScroll:true})}
+   })
+   q('.lessonQuoteControls small',concepts)?.replaceChildren(document.createTextNode('核心解释和适用范围始终显示；教学案例集中在本点情境应用，教材引文可单独或批量展开。'))
+  }
+  const diagramButton=qa('button',nav).find(n=>n.textContent==='图解')
+  if(diagramButton)diagramButton.textContent='应用'
  }
  // The previous mount left the actual source index after the source heading.
  // Capture that complete region before moving it into one evidence section.

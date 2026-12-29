@@ -130,7 +130,7 @@ function intro(lesson,id,points){
  if(anchor?.matches('.gPanel'))legacyPanel(anchor,'原互动案例 · 继续练习三种判断情境')
 }
 function point(lesson,id,ctx){
- const old=lesson?.querySelector('.gMap,.panel'),r=makeRoot(lesson,id,'本考点的核心知识、对象之间的联系与容易混淆的地方。',old)
+ const anchor=lesson?.querySelector('.pointScenario,#pointDiagramAnchor'),r=makeRoot(lesson,id,'本考点的核心知识、对象之间的联系与容易混淆的地方。',anchor)
  if(!r)return
  const title=ctx.title||id
  paragraph(r,'本点目标',ctx.desc,'kd-goal')
@@ -207,7 +207,7 @@ function point(lesson,id,ctx){
  paragraph(r,'容易出错',ctx.trap,'kd-boundary')
  if(ctx.note)paragraph(r,'记忆与应用',ctx.note,'kd-exam')
  if(maps[id]?.exam&&maps[id]?.extra)paragraph(r,'做题时',maps[id].exam,'kd-exam')
- if(old){legacyPanel(old,'原案例简图 · 辅助示意（非完整知识图）');const other=lesson.querySelector('.panel');if(other&&other!==old)legacyPanel(other,'原三节点案例 · 辅助示意')}
+ lesson.querySelector('#pointDiagramAnchor')?.remove()
 }
 root.KeyDiagrams={intro,point}
 })(window)

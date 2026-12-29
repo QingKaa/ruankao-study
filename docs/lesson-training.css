@@ -77,3 +77,35 @@
 #lesson.point-detail .supp-nav a{color:#146456;background:white}
 #lesson.point-detail .supp-nav a:hover,#lesson.point-detail .supp-nav a:focus-visible{background:#e1f1eb}
 #lesson.point-detail :is(.keyDiagram,.concepts,.entry,.practiceBox,.practice,h2){scroll-margin-top:86px}
+
+ /* Concept-specific examples: independent rows, never fabricated arrows. */
+#lesson.point-detail .point-case-comparison{margin:12px 0}
+#lesson.point-detail .point-case-head,#lesson.point-detail .point-case-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.4fr);gap:12px;align-items:start}
+#lesson.point-detail .point-case-head{padding:8px 10px;color:#375e55;background:#e3eee9;border-radius:7px;font-size:13px;font-weight:650}
+#lesson.point-detail .point-case-row{padding:10px;border-bottom:1px solid #deebe5;scroll-margin-top:96px;overflow-wrap:anywhere}
+#lesson.point-detail .point-case-row:focus{outline:2px solid #219083;outline-offset:-2px;border-radius:6px;background:#f1f9f5}
+#lesson.point-detail .point-case-concept,#lesson.point-detail .point-case-link{border:0;background:transparent;color:#14665b;font:600 14px/1.55 system-ui;text-align:left;padding:0;margin:0;white-space:normal;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#lesson.point-detail .point-case-example,#lesson.point-detail .point-case-cue{margin:0;color:#233f3a;font-size:15px;line-height:1.65}
+#lesson.point-detail .point-case-cue{font-size:14px;color:#45675d}
+#lesson.point-detail .point-case-more{margin:8px 0 0}
+#lesson.point-detail .point-case-more summary{color:#14665b;font-weight:600;padding:6px 10px;cursor:pointer}
+#lesson.point-detail .pointScenario{border:1px solid #cbdfd6;background:#fafcfb;border-radius:10px;margin:10px 0 14px;padding:11px 13px}
+#lesson.point-detail .pointScenario>summary{font-weight:650;color:#24594e;cursor:pointer}
+#lesson.point-detail .point-scenario-body h3{margin:12px 0 5px;font-size:17px;color:#184b41}
+#lesson.point-detail .point-scenario-definition,#lesson.point-detail .point-scenario-caption{font-size:14px;color:#45675d}
+#lesson.point-detail .point-scenario-grid{margin:12px 0}
+#lesson.point-detail .point-scenario-head,#lesson.point-detail .point-scenario-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.65fr) minmax(0,1.6fr);gap:10px;align-items:start}
+#lesson.point-detail .point-scenario-head{padding:7px 9px;background:#e3eee9;border-radius:7px;font-size:13px;font-weight:650;color:#375e55}
+#lesson.point-detail .point-scenario-row{padding:10px 9px;border-bottom:1px solid #dbe8e2;font-size:14px;overflow-wrap:anywhere}
+#lesson.point-detail .point-scenario-result{color:#126a56}
+#lesson.point-detail .point-scenario-reason{margin:0;line-height:1.7}
+#lesson.point-detail .point-scenario-boundary{margin:10px 0 0;padding:9px 11px;border-left:3px solid #bf923e;background:#fff8e8;color:#6b4e1f;font-size:14px}
+@media(max-width:600px){
+ #lesson.point-detail .point-case-head,#lesson.point-detail .point-scenario-head{display:none}
+ #lesson.point-detail .point-case-row,#lesson.point-detail .point-scenario-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 4px}
+ #lesson.point-detail .point-case-example::before{content:'情境：';font-weight:600}
+ #lesson.point-detail .point-case-cue::before{content:'要点：';font-weight:600}
+ #lesson.point-detail .point-scenario-fact::before{content:'情境：';font-weight:600}
+ #lesson.point-detail .point-scenario-result::before{content:'判断：'}
+ #lesson.point-detail .point-scenario-reason::before{content:'依据：';font-weight:600}
+}
