@@ -4,6 +4,134 @@ const create=(tag,text,parent,cls)=>{const e=document.createElement(tag);e.textC
 const calcByPoint={'10.5.2':'mixed-dependencies','10.6.2':'three-point-time','10.7.2':'cpm','11.1.2':'evm','11.4.2':'three-point-cost','11.6.2':'evm','15.6.2':'emv','21.1.1':'interest','21.1.2':'npv','21.2.1':'linear','21.2.2':'transport','21.2.3':'assignment','21.2.4':'allocation','21.2.5':'shortest','21.2.6':'game','21.2.7':'regret'}
 const advancedByPoint={'11.1.2':'cost-value-boundary','11.6.2':'cost-index','13.3.2':'resource-raci','9.7.2':'scope-confirm-vs-quality','10.7.2':'schedule-path-impact'}
 const caseByChapter={'8':'scope-change','9':'requirements','10':'critical-path','11':'evm-delivery','12':'quality-delivery','13':'team-raci','14':'issue-escalation','15':'risk-response','16':'procurement','17':'stakeholder','18':'agile-release','19':'config-release','20':'portfolio'}
+// One canonical location for each kind of information. Keep audited source data and
+// unique diagrams/cases; only remove duplicate rendered views after checking coverage.
+function pointLayout(lesson,nav,application,related,sources,extras){
+ const q=(selector,parent=lesson)=>parent?.querySelector(selector)
+ const qa=(selector,parent=lesson)=>[...(parent?.querySelectorAll(selector)||[])]
+ const norm=x=>String(x||'').replace(/\s+/g,'').trim()
+ const same=(a,b)=>norm(a)===norm(b)
+ const move=(parent,...nodes)=>nodes.filter(Boolean).forEach(n=>parent.append(n))
+ const concepts=q('.concepts'),wrap=q('.supp-wrap'),map=q('.keyDiagram')
+ if(!concepts||!map||!sources||!application)return
+ lesson.classList.add('point-detail')
+ const entries=qa('.entry',concepts),goal=q(':scope>.kd-goal',map)
+ if(goal){
+  const summary=q('span',goal)
+  const duplicate=qa(':scope>p',concepts).find(p=>same(p.textContent,summary?.textContent))
+  duplicate?.remove()
+  goal.className='point-goal';q('strong',goal).textContent='本点学习目标'
+  nav.after(goal)
+ }
+ // The diagrams must depict relationships/actual application, not repeat the
+ // full plain-language concept cards, supplement cards or complete source index.
+ const conceptCopy=q(':scope>.kd-point-concepts',map)
+ if(conceptCopy){
+  const copies=qa('.kd-node',conceptCopy)
+  if(copies.length===entries.length&&copies.every((n,i)=>{
+   const text=q('.kd-node-main',n)?.textContent
+   return !text||qa('dd',entries[i]).some(v=>same(v.textContent,text))
+  }))conceptCopy.remove()
+ }
+ const supplement=q('.supp-content',wrap),suppCopy=q(':scope>.kd-point-supplement',map)
+ if(supplement&&suppCopy){
+  const cards=qa('.supp-card',supplement),copies=qa('.kd-node',suppCopy)
+  if(copies.length===cards.length&&copies.every((n,i)=>same(q('b',n)?.textContent,q('h3',cards[i])?.textContent)&&same(q('p',n)?.textContent,q('p',cards[i])?.textContent)))suppCopy.remove()
+ }
+ const outline=q('.supp-outline'),outlineCopy=qa(':scope>.kd-coverage',map).find(n=>q('summary',n)?.textContent.startsWith('教材要点结构'))
+ if(outline&&outlineCopy){
+  const items=qa('.supp-topic',outline),copies=qa('.kd-outline li',outlineCopy)
+  if(items.length===copies.length&&copies.every((n,i)=>same(n.childNodes[0]?.textContent,q('summary span',items[i])?.textContent))){
+   outlineCopy.remove();q(':scope>.kd-outline-overview',map)?.remove()
+  }
+ }
+ const parent=q('.supp-parent p',wrap),process=q('.kd-process',map)
+ if(parent&&process)qa(':scope>p',process).filter(n=>same(n.textContent,parent.textContent)).forEach(n=>n.remove())
+ const warning=qa(':scope>.warn').find(n=>q('b',n)?.textContent.includes('容易出错'))
+ if(warning)for(const n of qa(':scope>.kd-boundary,:scope>.kd-exam',map)){
+  const label=q('strong',n)?.textContent.trim(),value=q('span',n)?.textContent
+  if(['容易出错','记忆与应用'].includes(label)&&value&&norm(warning.textContent).includes(norm(value)))n.remove()
+ }
+ // Put teaching explanations first; a repeated, identical scope shared by
+ // several concept cards belongs once in a common note, not in every card.
+ const scopeGroups=new Map()
+ entries.forEach((entry,i)=>{
+  const dl=q('dl',entry)
+  const why=qa(':scope>div',dl).find(n=>q('dt',n)?.textContent==='通俗理解')
+  if(why)dl.prepend(why)
+  if(dl){const first=q('.lessonQuote',entry);if(first)first.before(dl)}
+  const scope=qa(':scope>div',dl).find(n=>q('dt',n)?.textContent==='适用范围'),value=norm(q('dd',scope)?.textContent)
+  if(value){if(!scopeGroups.has(value))scopeGroups.set(value,[]);scopeGroups.get(value).push({scope,i})}
+ })
+ for(const [value,group] of scopeGroups){
+  if(group.length<2)continue
+  const note=create('div','',null,'point-shared-scope')
+  create('b','共同适用范围 · 概念 '+group.map(x=>x.i+1).join('、'),note)
+  create('p',q('dd',group[0].scope).textContent,note)
+  entries[0].before(note);group.forEach(x=>x.scope.remove())
+ }
+ // Full source quotes are available but are not another default reading path.
+ const directory=q('.concept-directory',concepts),controls=q('.lessonQuoteControls',concepts)
+ if(directory&&controls)directory.after(controls)
+ const glossary=q('.supp-glossary',wrap)||q('section.supp-primer .supp-terms',wrap)?.closest('section')
+ // For matching terminology, leave the English expansion visible in the
+ // reference table; repeated prose and additional nuances are secondary.
+ for(const row of qa('.supp-terms>div',wrap)){
+  const dt=q('dt',row),abbr=q('strong',dt)?.textContent.trim(),en=q('small',dt)?.textContent.trim()
+  const entry=abbr&&en&&entries.find(n=>q('.termhead b',n)?.textContent.split(/[^A-Za-z]+/).includes(abbr)&&norm(q('dl',n)?.textContent).includes(norm(en)))
+  const dd=q('dd',row)
+  if(entry&&dd){
+   const fold=create('details','',null,'point-term-extra')
+   create('summary','补充定义与公式',fold)
+   while(dd.firstChild)fold.append(dd.firstChild)
+   dd.append(fold)
+   row.classList.add('point-term-reference')
+  }
+ }
+ const abbreviations=q('.abbreviations',concepts)
+ if(glossary&&abbreviations){
+  const detail=create('details','',null,'point-abbreviations')
+  create('summary','教材缩写补充与原页码（按需对照）',detail);abbreviations.before(detail);detail.append(abbreviations)
+ }
+ const oldJump=qa(':scope>button').find(n=>/^(?:精讲练习|历史精讲自编练习|模块历年真题).+↓$/.test(n.textContent.trim()))
+ oldJump?.remove()
+ // Keep unique interactive cases, but do not confuse them with a relationship map.
+ const cases=qa(':scope>.kd-legacy')
+ const hasDiagram=qa(':scope>section,:scope>.kd-domain-context',map).length>0
+ if(!hasDiagram&&cases.length){
+  const example=cases.find(n=>q('.gMap',n))||cases[0]
+  example.open=true;q('summary',example).textContent='情境图解 · 辅助示意'
+  const caption=q(':scope>.kd-caption',map);if(caption)caption.textContent='本点没有独立的关系图，下面用情境示意辅助理解。概念释义在上一节。'
+ }
+ // The previous mount left the actual source index after the source heading.
+ // Capture that complete region before moving it into one evidence section.
+ const sourceNodes=[];let cur=sources.nextElementSibling
+ const footer=lesson.lastElementChild
+ while(cur&&cur!==footer){sourceNodes.push(cur);cur=cur.nextElementSibling}
+ const stage=(num,title,id)=>{
+  const section=create('section','',null,'point-stage')
+  section.id='point-'+id
+  const heading=create('header','',section,'point-stage-head')
+  create('span',num,heading,'point-stage-num');create('h2',title,heading)
+  return section
+ }
+ const core=stage('01','先学 · 核心概念','core')
+ const structure=stage('02','理解 · 关系与方法','structure')
+ const train=stage('03','回忆 · 应用与真题','practice')
+ const evidence=stage('04','核对 · 教材依据','evidence')
+ // All sections inserted in reading order, before the original previous/next controls.
+ footer.before(core,structure,train,evidence)
+ move(core,q('.supp-parent',wrap),concepts,wrap)
+ // Concept supplements are canonical here, not copied into the diagram.
+ move(structure,map,supplement,...cases,warning)
+ move(train,extras,application,related)
+ move(evidence,sources,...sourceNodes)
+ for(const part of [core,structure,train,evidence]){
+  part.setAttribute('aria-labelledby',part.id+'-heading')
+  q('.point-stage-head h2',part).id=part.id+'-heading'
+ }
+ // Existing duplicated practice back-link is now represented by the sticky navigation.
+}
 function mount(lesson,k,kind){
  if(!lesson)return
  lesson.querySelector('.lessonSteps')?.remove()
@@ -12,7 +140,7 @@ function mount(lesson,k,kind){
  nav.setAttribute('role','navigation');nav.setAttribute('aria-label','本课快捷导航')
  const go=(label,el)=>{
   if(!el)return
-  const b=create('button',label,nav);b.type='button';b.onclick=()=>{el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});el.tabIndex=-1;el.focus({preventScroll:true})}
+  const b=create('button',label,nav);b.type='button';b.onclick=()=>{el.scrollIntoView({behavior:kind==='point'||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});el.tabIndex=-1;el.focus({preventScroll:true})}
  }
  const definitions=lesson.querySelector('.supp-glossary,.supp-primer,.gTerms,.concepts,.supp-intro')||h
  const diagram=lesson.querySelector('.keyDiagram')||lesson.querySelector('.panel,.story,.gMap')
@@ -30,12 +158,16 @@ function mount(lesson,k,kind){
    for(const original of concepts.querySelectorAll('.entry > .original,.entry > .textcase')){
     if(original.textContent.trim().startsWith('校注'))continue
     const d=create('details','',null,'lessonQuote')
-    const type=original.matches('.textcase')?'教材举例':'教材原文'
+    const prev=original.previousElementSibling,maybeLabel=prev?.matches('a')?prev.previousElementSibling:prev
+    const kind=maybeLabel?.matches('strong')?maybeLabel.textContent.trim():''
+    const type=original.matches('.textcase')?'教材举例':kind||'教材原文'
     const summary=create('summary','',d)
-    d.open=original.textContent.trim().length<60
+    d.open=false
     const updateSummary=()=>summary.textContent=(d.open?'收起':'展开')+type
     updateSummary();d.addEventListener('toggle',updateSummary)
-    original.before(d);d.append(original);expandable.push(d)
+    original.before(d)
+    if(kind&&original.matches('.original')){maybeLabel.remove();if(prev?.matches('a'))d.append(prev)}
+    d.append(original);expandable.push(d)
    }
    if(expandable.length){
     const controls=create('div','',null,'lessonQuoteControls')
@@ -68,15 +200,16 @@ function mount(lesson,k,kind){
   if(items&&outline)outline.before(items)
  }
  h.after(nav)
- go('基础',definitions);go('图解',diagram);go('应用',application);go('教材',sources);go('关联',related)
+ go('基础',kind==='point'?(lesson.querySelector('.concepts')||lesson.querySelector('.supp-wrap')||definitions):definitions);go('图解',diagram);go('真题',application);go('教材',sources);go(kind==='point'?'考法':'关联',related)
  const extras=create('div','',null,'lessonTrainingLinks')
  const link=(title,href)=>{const a=create('a',title,extras);a.href=href}
  const chapter=k.split('.')[0],calc=calcByPoint[k]||({'10':'cpm','11':'evm','15':'emv','21':'npv'}[chapter])
  if(calc)link('计算专项 · 本点应用 →','计算专项.html#'+calc+'/1')
  link('综合应用 →','综合训练.html'+(advancedByPoint[k]?'#'+advancedByPoint[k]:''))
  if(caseByChapter[chapter])link('关联案例 →','案例分析.html#'+caseByChapter[chapter]+'/q1')
- link('知识关系 →','知识关系.html');link('今日复习 →','今日复习.html')
+ link('知识关系 →','知识关系.html');link(kind==='point'?'主动回忆 · 今日复习 →':'今日复习 →','今日复习.html'+(kind==='point'?'#recall-'+k:''))
  if(application)application.before(extras);else nav.after(extras)
+ if(kind==='point')pointLayout(lesson,nav,application,related,sources,extras)
 }
 window.LessonTraining={mount}
 })()

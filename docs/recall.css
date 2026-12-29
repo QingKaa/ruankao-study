@@ -1,0 +1,16 @@
+#recall{scroll-margin-top:20px;overflow-wrap:anywhere}
+#recall h2,#recall h3{margin-top:0}
+.recall-actions,.recall-grade{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.recall-actions label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.recall-actions select{max-width:100%}
+.recall-task{margin-top:16px;border:1px solid #cadbd6;border-radius:12px;padding:clamp(12px,3vw,24px);background:#f5faf8}
+.recall-task h3{font-size:clamp(18px,2.5vw,24px);white-space:pre-line;line-height:1.65;margin:10px 0}
+.recall-task textarea{display:block;width:100%;max-width:100%;min-height:100px;box-sizing:border-box;padding:10px;border:1px solid #b7cec6;border-radius:8px;font:inherit;resize:vertical;margin:7px 0 12px;background:#fff}
+.recall-answer{background:white;padding:14px;border-left:4px solid #23806a;border-radius:8px;margin:15px 0}
+.recall-answer p{white-space:pre-wrap;line-height:1.7}
+.recall-grade button{flex:1 1 130px;min-height:44px;border:1px solid #b9ccc5;font-weight:600;border-radius:7px}
+.recall-grade button[data-rating="again"]{color:#983e38;background:#fff3f1}
+.recall-grade button[data-rating="hard"]{color:#815518;background:#fff8e6}
+.recall-grade button[data-rating="good"]{color:#155d46;background:#e5f5ee}
+#recallStatus{min-height:1.5em;font-size:.92rem;color:#345a4e}
+#recallWork[hidden],#recallAnswer[hidden],#recallGrade[hidden],#recallReveal[hidden]{display:none!important}

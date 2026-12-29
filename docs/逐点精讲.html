@@ -53,7 +53,7 @@
  .concepts .entry .original{padding:5px 7px}
  .concepts .entry .termhead{margin-bottom:5px}
 }
-</style><body><link rel="stylesheet" href="key-diagrams.css?v=1"><script src="key-diagram-data.js?v=1"></script><script src="key-diagrams.js?v=1"></script><link rel="stylesheet" href="back-to-top.css?v=1"><script defer src="back-to-top.js?v=1"></script><link rel="stylesheet" href="source-reading.css?v=1"><script src="source-reading.js?v=1"></script><script src="review.js?v=6"></script><script src="lesson-training.js?v=3"></script><link rel="stylesheet" href="lesson-training.css?v=2"><script src="common.js?v=6"></script><script src="chapters.js?v=6"></script><script defer src="catalog.js?v=6"></script><script defer src="records.js?v=6"></script><script defer src="sync.js?v=6"></script><style>
+</style><body><link rel="stylesheet" href="key-diagrams.css?v=1"><script src="key-diagram-data.js?v=1"></script><script src="key-diagrams.js?v=1"></script><link rel="stylesheet" href="back-to-top.css?v=1"><script defer src="back-to-top.js?v=1"></script><link rel="stylesheet" href="source-reading.css?v=1"><script src="source-reading.js?v=1"></script><script src="review.js?v=6"></script><script src="lesson-training.js?v=8"></script><link rel="stylesheet" href="lesson-training.css?v=3"><script src="common.js?v=6"></script><script src="chapters.js?v=6"></script><script defer src="catalog.js?v=6"></script><script defer src="records.js?v=6"></script><script defer src="sync.js?v=6"></script><style>
 #browseToggle{display:none}
 @media(max-width:800px){
  .studyTools{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -219,7 +219,7 @@ function pointNumberFilter(text){
 #studyTrail .trailPath [aria-current=page]{font-weight:600;color:#193d45}
 @media(max-width:520px){#studyTrail{padding:10px;gap:8px;font-size:13px}#studyTrail .trailBack{min-height:44px}}
 </style><section><div id="studyTrail" role="navigation" aria-label="当前学习层级"></div><article id="lesson"></article><footer>讲解按本地第四版教材原文校对稿整理。场景、图解与易错提示为教学设计，不是历史事件或真题统计。原文按 PDF 文件页序定位，图表、公式及识别不清处请对照扫描页。第 25、26 项仅有大纲转录要求。<span id="saveinfo">记录保存在本浏览器。点击页码打开私有教材（需登录 GitHub），括号内为章内页码；换设备请在首页导入备份。</span></footer></section></main>
-<link rel="stylesheet" href="practice.css?v=3"><script>const PracticeBank={}</script><script src="practice.js?v=5"></script><!-- guide-map --><style>#lesson .gMap{margin:20px 0;line-height:1.75;color:#193d45;text-align:left;overflow-wrap:anywhere}
+<link rel="stylesheet" href="practice.css?v=3"><script>const PracticeBank={}</script><script src="exam-data.js?v=1"></script><script src="practice.js?v=6"></script><!-- guide-map --><style>#lesson .gMap{margin:20px 0;line-height:1.75;color:#193d45;text-align:left;overflow-wrap:anywhere}
 #lesson .gMap h2{font-size:21px;margin:0 0 6px}
 #lesson .gMap p{margin:6px 0 12px}
 .gPanel{border-radius:15px;background:#edf6f3;padding:clamp(12px,2vw,22px)}
@@ -531,7 +531,7 @@ function pointPractice(k,test,related){
  const links=test.map(x=>'<div class="examrow"><a class="specific" href="'+examLink(x)+'">'+stamp(x)+'　做题 ↗</a><b>'+esc(x[5])+'</b><details><summary>查看判断方法与易错点</summary><p>'+esc(x[6])+'</p><a target="_blank" rel="noopener" href="'+x[7]+'">核对本批来源 ↗</a></details></div>').join('')
  const same=related.length?'<details><summary>同节延伸 · '+related.length+' 题（其他知识点）</summary>'+related.map(qlink).join('')+'</details>':''
  const label=test.length?'<div class="emphasis"><b>真题重点</b>　<small>'+ (test.length>1?'跨批次考查 · ':'')+'按已收录回忆题提炼</small>'+links+'</div>':'<small>本点暂无已核实的直接真题。填空为自测练习。</small>'
- return '<div class="practice"><div class=row>'+go+recall+'</div>'+label+same+'</div>'
+ return '<details class="practice"><summary>历年考法与判断方法（作答后按需展开）</summary><div class=row>'+go+recall+'</div>'+label+same+'</details>'
 }
 let generation=0
 async function show(j,scroll=true){
@@ -588,6 +588,13 @@ if(preview||!opened[k]&&!store.done[k]){
 for(let type of ['star','done']){let el=$(type),label=()=>el.textContent=type=='star'?(store.star[k]?'★ 已收藏':'☆ 收藏'):(store.done[k]?'已学完 · 撤销':'标为已学');label();el.onclick=()=>{store[type][k]=!store[type][k];persist();label();if((type==='done'&&$('study').value)||(type==='star'&&$('mode').value==='收藏'))filter(k);else side()}}
 if(scroll)window.scrollTo(0,0)
 }
+addEventListener('hashchange',()=>{
+ const k=location.hash.slice(1);if(!D.some(row=>row[0]===k)||A[ix]?.[0]===k)return
+ const j=A.findIndex(row=>row[0]===k)
+ if(j>=0){show(j);return}
+ for(const id of keys)$(id).value=id==='mode'?'全部知识点':''
+ filter(k)
+})
 function hideStep(j){let el=$('node'+j).querySelector('b');el.textContent=el.textContent=='想好后点此揭晓'?A[ix][4][j]:'想好后点此揭晓'}
 $('mobile').onchange=()=>{show(+$('mobile').value);setBrowse(false);$('browseToggle').focus({preventScroll:true})}
 const cancelTyping=Chapters.searchInput($('kw'),()=>filter(A[ix]?.[0]))

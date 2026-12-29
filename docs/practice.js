@@ -3,8 +3,8 @@ const Practice=(()=>{
  const key='pmPractice',read=()=>JSON.parse(storage.getItem(key)||'{}')
  let refresh, retry=Number(new URLSearchParams(location.search).get('retryPractice'))
  addEventListener('pm-refresh',()=>refresh?.())
- addEventListener('storage',e=>{if(e.key?.endsWith(key))refresh?.()})
- function mount(group){
+ addEventListener('storage',e=>{if(e.key?.endsWith(key)||e.key?.endsWith('pmExam04'))refresh?.()})
+ function mountLegacy(group){
   const rows=PracticeBank[group],lesson=document.getElementById('lesson')
   const make=(tag,text,parent,cls)=>{
    const el=document.createElement(tag)
@@ -18,10 +18,10 @@ const Practice=(()=>{
   lesson.querySelector('h1').after(jump)
   const scroll=()=>box.scrollIntoView({block:'start'})
   jump.onclick=scroll
-  const label=group.startsWith('1-')?'导读练习':'精讲练习'
+  const label=group.startsWith('1-')?'历史导读自编练习':'历史精讲自编练习'
   make('h2',label,box)
   const score=make('strong','',box)
-  make('p','自编单选题 · 每题提交后查看解析，答错可重练。记录与历年真题分开统计。',box)
+  make('p','历史自编题（从旧作答记录进入） · 不属于历年真题。原始答题记录保留。',box)
   const update=[]
   let saved={}
   try{saved=read()}catch{make('p','记录读取失败，请检查浏览器存储权限。',box)}
@@ -97,6 +97,64 @@ const Practice=(()=>{
   })
   count()
   refresh=()=>{if(box.isConnected){saved=read();count();update.forEach(fn=>fn())}}
+ }
+ function mount(group){
+  if(retry>0)return mountLegacy(group)
+  const k=group.slice(2),lesson=document.getElementById('lesson'),chapter=k.split('.')[0]
+  const make=(tag,text,parent,cls)=>{const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;parent?.append(el);return el}
+  const box=make('section','',null,'practiceBox'),jump=make('button','模块历年真题回忆 ↓')
+  lesson.lastElementChild.before(box);lesson.querySelector('h1').after(jump);jump.onclick=()=>box.scrollIntoView({block:'start'})
+  make('h2','模块历年真题回忆',box)
+  make('p','依据现有已核对的公开考生回忆版转述，非官方原卷或标准答案。优先本考点，其次同节与同章关联题；不以自编题替代。',box)
+  if(typeof ExamBank==='undefined'){make('p','真题库未加载，请刷新重试。',box);return}
+  const score=make('strong','',box),key='pmExam04',get=()=>JSON.parse(storage.getItem(key)||'{}'),idFor=r=>r.slice(0,3).join('-'),batch=r=>r[1]?r[0]+' 年第 '+r[1]+' 批':'2023 年上半年'
+  const parent=k=>k.split('.').slice(0,2).join('.'),label=r=>r[3]===k?'本考点真题':parent(r[3])===parent(k)&&k.includes('.')?'同节关联题':'同章关联题'
+  const chapterRows=ExamBank.filter(r=>r[3].split('.')[0]===chapter)
+  const rows=chapterRows.slice().sort((a,b)=>Number(b[3]===k)-Number(a[3]===k)||Number(parent(b[3])===parent(k))-Number(parent(a[3])===parent(k))||b[0]-a[0]||b[1]-a[1]||String(a[2]).localeCompare(String(b[2]),undefined,{numeric:true})).slice(0,Math.max(3,chapterRows.filter(r=>r[3]===k).length))
+  if(!rows.length){score.textContent='当前章节尚未收录已核对历年真题回忆题。';make('p','继续主动回忆或专项练习；不会把未核实题目伪装成历年真题。',box);const a=make('a','查看本点主动回忆 →',box);a.href='今日复习.html#recall-'+k;return}
+  if(!rows.some(r=>r[3]===k))make('p','本考点尚无直接命中题目，以下为本章真实关联回忆题。',box)
+  let saved={}
+  try{saved=get()}catch{make('p','无法读取答题记录。',box)}
+  const updates=[]
+  function count(){const done=rows.filter(r=>saved[idFor(r)]!=null).length,right=rows.filter(r=>saved[idFor(r)]===r[6]).length;score.textContent='已答 '+done+' / '+rows.length+' · 答对 '+right+' 题 · 全站真题进度共享';jump.textContent='模块历年真题 '+done+'/'+rows.length+' ↓'}
+  rows.forEach((r,i)=>{
+   const [y,b,num,point,q,opts,answer,why,page,quote,source]=r,id=idFor(r),card=make('div','',box,'practiceCard')
+   let shown,started,seenSolution=false
+   function render(redo=false){
+    const val=saved[id],graded=!redo&&val!=null;shown=val;started=Date.now();card.replaceChildren()
+    make('small',label(r)+' · '+batch(r)+' 第 '+num+' 题 · 关联考点 '+point,card)
+    make('b',(i+1)+'. '+q,card)
+    const submit=make('button',graded?'重新作答':'提交答案',null,'practiceSubmit');submit.disabled=!graded
+    const radios=opts.map((v,j)=>{
+     const opt=make('label','',card),input=make('input','',opt);input.type='radio';input.name='exam-'+id;input.value=j;input.disabled=graded;input.checked=graded&&val===j;input.onchange=()=>submit.disabled=false
+     make('span','ABCD'[j]+'. '+v,opt);if(graded)opt.className=j===answer?'pqRight':j===val?'pqWrong':'';return input
+    })
+    let confidence
+    if(!graded){const meta=make('div','',card,'practiceMeta'),l=make('label','作答信心（选填） ',meta);confidence=make('select','',l);[['0','未选择'],['1','猜测'],['2','不太确定'],['3','有把握']].forEach(([v,t])=>confidence.add(new Option(t,v)))}
+    const result=make('div','',card);result.setAttribute('role','status')
+    if(graded){
+     seenSolution=true;make('strong',(val===answer?'答对了':'你选了 '+'ABCD'[val])+' · 参考答案 '+'ABCD'[answer],result);make('p',why,result)
+     const a=make('a','查看完整真题解析与教材第 '+page+' 页依据 →',result);a.href='历年真题练习.html?item='+id+'#'+point
+     const ref=make('a','　回忆题来源 ↗',result);ref.href=source;ref.target='_blank';ref.rel='noopener'
+    }
+    card.append(submit)
+    submit.onclick=()=>{
+     if(graded){render(true);card.querySelector('input').focus();return}
+     const choice=radios.findIndex(x=>x.checked);if(choice<0)return
+     try{
+      const next={...get(),[id]:choice};storage.setItem(key,JSON.stringify(next))
+      const T=window.TrainingReview,url='历年真题练习.html?retry=1&item='+id+'#'+point
+      const recorded=T?.record({questionId:'exam:'+id,revision:1,conceptIds:T.conceptsForPoint(point,q,opts[answer]),subject:'comprehensive',correct:choice===answer,answer:'ABCD'[choice],confidence:Number(confidence?.value||0),hint:seenSolution,durationMs:Date.now()-started,url,title:batch(r)+' 第'+num+'题'})
+      saved=next;render();count()
+      if(T&&!recorded)make('p','真题状态已保存，但专项历史记录失败。',card)
+      card.querySelector('[role=status]').tabIndex=-1;card.querySelector('[role=status]').focus()
+     }catch{result.textContent='未能保存，请检查存储权限。'}
+    }
+   }
+   updates.push(()=>{if(shown!==saved[id])render()});render()
+  })
+  const a=make('a','查看本章全部 '+chapterRows.length+' 道已收录回忆题 →',box);a.href='历年真题练习.html?chapter='+chapter
+  count();refresh=()=>{if(box.isConnected){saved=get();count();updates.forEach(fn=>fn())}}
  }
  return {mount}
 })()

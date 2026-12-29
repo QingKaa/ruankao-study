@@ -24,3 +24,56 @@
 .concepts .entry .lessonQuote[open]>summary{margin-bottom:3px}
 .concepts .lessonQuoteControls{margin:6px 0 8px;gap:4px}
 .concepts .lessonQuoteControls small{line-height:1.5}
+
+/* Detail points: one continuous reading lane, four distinct stages. */
+#lesson.point-detail .point-goal{margin:12px 0 16px;padding:11px 13px;border:1px solid #bcd8cb;border-radius:9px;background:#f2f9f6;line-height:1.65;font-size:15px;color:#244b43}
+#lesson.point-detail .point-goal strong{display:block;color:#126456;font-size:13px;letter-spacing:.03em;margin-bottom:3px}
+#lesson.point-detail .point-stage{margin:18px 0 24px;min-width:0;border-top:1px solid #d5e5de;padding-top:12px;scroll-margin-top:90px}
+#lesson.point-detail .point-stage-head{display:flex;align-items:center;gap:9px;background:transparent;color:#154c43;margin:0 0 12px;padding:0;position:static}
+#lesson.point-detail .point-stage-num{display:inline-grid;place-items:center;background:#11665c;color:#fff;border-radius:7px;flex:0 0 30px;height:30px;font-weight:750;font-size:13px}
+#lesson.point-detail .point-stage-head h2{font-size:20px;margin:0;color:#164c45;line-height:1.4}
+#lesson.point-detail .supp-wrap{margin:0 0 14px;padding:0}
+#lesson.point-detail .supp-parent,#lesson.point-detail .supp-content,#lesson.point-detail .supp-glossary,#lesson.point-detail .supp-primer{margin:8px 0 12px;padding:11px 13px;box-shadow:none;border-radius:9px}
+#lesson.point-detail .supp-wrap h2,#lesson.point-detail .supp-content h2,#lesson.point-detail .concepts>h2{font-size:17px;margin:0 0 5px;color:#1f554d}
+#lesson.point-detail .supp-terms{gap:6px;margin:6px 0}
+#lesson.point-detail .supp-terms>div{padding:7px 9px}
+#lesson.point-detail .supp-terms dd{margin-top:4px}
+#lesson.point-detail .concepts{margin:10px 0 0}
+#lesson.point-detail .concepts .entry{border-left:3px solid #7eae9e;padding:10px 12px;margin:8px 0;background:#fff}
+#lesson.point-detail .concepts .entry .termhead{margin-bottom:5px}
+#lesson.point-detail .concepts .entry dl{display:block;margin:2px 0 6px}
+#lesson.point-detail .concepts .entry dl>div{display:grid;grid-template-columns:4.8em minmax(0,1fr);align-items:baseline;gap:8px;padding:5px 0;background:transparent;border:0;border-bottom:1px solid #edf2ef;border-radius:0}
+#lesson.point-detail .concepts .entry dl>div:first-child dd{color:#153f36;font-weight:550}
+#lesson.point-detail .concepts .entry dl>div:last-child{background:#f8fbf9;border:0;padding:6px 8px;border-radius:5px}
+#lesson.point-detail .concepts .entry dt{margin:0}
+#lesson.point-detail .concepts .entry dd{font-size:15px}
+#lesson.point-detail .point-shared-scope{padding:7px 11px;background:#f4f8f5;border:1px solid #dce9e2;border-radius:7px;margin:5px 0;font-size:14px}
+#lesson.point-detail .point-shared-scope b{font-size:13px;color:#216754}
+#lesson.point-detail .point-shared-scope p{margin:3px 0}
+#lesson.point-detail .point-abbreviations{margin:12px 0;overflow-wrap:anywhere}
+#lesson.point-detail .point-abbreviations summary{font-size:14px}
+#lesson.point-detail .keyDiagram{margin:0 0 12px;padding:12px 14px;border-radius:9px;box-shadow:none}
+#lesson.point-detail .lessonTrainingLinks{margin:0 0 11px}
+#lesson.point-detail .practiceBox,#lesson.point-detail .practice{margin:8px 0 12px}
+#lesson.point-detail .point-stage .supp-content{margin-top:11px}
+#lesson.point-detail .point-stage .warn{margin:10px 0}
+#lesson.point-detail .point-stage .kd-legacy{margin:7px 0}
+@media(max-width:680px){
+ #lesson.point-detail .point-stage{margin:15px 0 18px;padding-top:10px}
+ #lesson.point-detail .point-stage-head h2{font-size:17px}
+ #lesson.point-detail .keyDiagram{padding:9px}
+ #lesson.point-detail .supp-parent,#lesson.point-detail .supp-content,#lesson.point-detail .supp-glossary,#lesson.point-detail .supp-primer{padding:9px}
+ #lesson.point-detail .concepts .entry{padding:8px}
+ #lesson.point-detail .concepts .entry dl>div{display:block;padding:5px 0}
+ #lesson.point-detail .concepts .entry dt{margin-bottom:2px}
+ #lesson.point-detail .concepts .entry dl>div:last-child{padding:6px}
+}
+#lesson.point-detail #point-core>.supp-parent{margin:0 0 12px;background:#f7faf8}
+#lesson.point-detail #point-core .concepts{margin:0 0 14px}
+#lesson.point-detail .point-term-extra{font-size:14px;line-height:1.55}
+#lesson.point-detail .point-term-extra summary{color:#427065;font-weight:500;font-size:13px}
+#lesson.point-detail .point-term-reference{background:#fcfdfc}
+#lesson.point-detail .supp-wrap:empty{display:none}
+#lesson.point-detail .supp-nav a{color:#146456;background:white}
+#lesson.point-detail .supp-nav a:hover,#lesson.point-detail .supp-nav a:focus-visible{background:#e1f1eb}
+#lesson.point-detail :is(.keyDiagram,.concepts,.entry,.practiceBox,.practice,h2){scroll-margin-top:86px}

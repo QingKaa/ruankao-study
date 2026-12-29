@@ -28,16 +28,18 @@ function legacy(history){
  }catch{return []}
 }
 function summarize(list){
- const s=T.states(list,T.day(Date.now()),T.prefs().intervals)
- return {states:s,due:s.filter(x=>x.isDue).sort((a,b)=>a.due-b.due||b.failures-a.failures),wrong:s.filter(x=>!x.last.correct),history:s.filter(x=>x.failures>0),weak:s.filter(x=>x.status==='待巩固'),legacy:legacy(list)}
+ const s=T.states(list.filter(x=>!window.RecallReview?.isRecall(x)),T.day(Date.now()),T.prefs().intervals),current=x=>!x.last.questionId.startsWith('practice:')
+ return {states:s,due:s.filter(x=>x.isDue&&current(x)).sort((a,b)=>a.due-b.due||b.failures-a.failures),wrong:s.filter(x=>!x.last.correct),history:s.filter(x=>x.failures>0),weak:s.filter(x=>x.status==='待巩固'&&current(x)),legacy:legacy(list)}
 }
+function recallPlan(list,p){return window.RecallReview&&window.RecallCards?RecallReview.plan({cards:RecallCards,events:list,records:Records.read(),today:T.day(Date.now()),gaps:p.intervals,day:T.day,minutes:p.minutes}):null}
 function renderHome(){
  if(!$('trainingOverview'))return
  const box=$('trainingOverview');box.replaceChildren()
  try{
   const list=T.events(),s=summarize(list)
   element('p','到期 '+s.due.length+' 项 · 历史错题 '+s.history.length+' 项 · 旧记录待复习 '+s.legacy.length+' 项',box)
-  const a=link(box,'打开今日任务 →','今日复习.html');a.className='button primary'
+  const recall=recallPlan(list,T.prefs());if(recall)element('p','主动回忆：'+recall.due+' 张到期 · 本轮计划 '+recall.queue.length+' 张 · 今天已练 '+recall.completedToday+' 张',box)
+  const a=link(box,'开始今日复习 →','今日复习.html#recall');a.className='button primary'
   if(s.due.length)link(box,'　开始第一项：'+title(s.due[0].last),alternative(s.due[0].last))
  }catch(e){element('p','专项学习记录无法读取，可保留原有学习记录。',box)}
 }
@@ -45,10 +47,10 @@ function render(){
  renderHome()
  const host=$('reviewTasks');if(!host)return
  try{
-  const list=T.events(),s=summarize(list),p=T.prefs(),now=T.day(Date.now()),concepts=T.states(list.filter(x=>x.subject!=='case'&&x.subject!=='essay'),now,p.intervals,true)
+  const list=T.events(),s=summarize(list),p=T.prefs(),now=T.day(Date.now()),concepts=T.states(list.filter(x=>x.subject!=='case'&&x.subject!=='essay'&&x.subject!=='reading'),now,p.intervals,true)
   $('dayLabel').textContent=fmt(now);$('timeBudget').value=p.minutes
   $('intervals').value=p.intervals.join(',')
-  $('summary').textContent='到期 '+s.due.length+' · 当前答错 '+s.wrong.length+' · 历史错题 '+s.history.length+' · 训练作答 '+list.length
+  $('summary').textContent='到期 '+s.due.length+' · 当前答错 '+s.wrong.length+' · 历史错题 '+s.history.length+' · 应用作答 '+list.filter(x=>!window.RecallReview?.isRecall(x)).length
   $('subjectStats').replaceChildren()
   for(const [subject,url] of Object.entries(names)){
    const data=list.filter(x=>x.subject===subject),rows=s.states.filter(x=>x.last.subject===subject)
@@ -58,7 +60,8 @@ function render(){
    element('small',subject==='case'||subject==='essay'?'自评证据，不是官方得分':'仅表示已有训练，不预测考试通过率',card)
   }
   host.replaceChildren()
-  let budget=p.minutes,planned=0
+  const recall=recallPlan(list,p),reserve=recall?Math.min(p.minutes,recall.completedMinutes+recall.minutes):0
+  let budget=Math.max(0,p.minutes-reserve),planned=0
   const add=(item,reason,url,cost)=>{
    const li=element('li','',host);link(li,title(item)+' →',url);element('small',reason+' · 约 '+cost+' 分钟',li)
    budget-=cost;planned++
@@ -69,17 +72,17 @@ function render(){
    // Immediate correct retries are scheduled for later, not same-day forced tasks.
    if(!row.isDue&&row.last.correct)continue
    const cost={case:15,essay:25,calculation:7,comprehensive:3}[row.last.subject]||3
-   if(cost>budget&&planned)continue
+   if(cost>budget)continue
    selected.add(row.id);add(row.last,(row.isDue?'到期 '+fmt(row.due):'薄弱项')+'，历史错误 '+row.failures,alternative(row.last),cost)
    if(budget<=0)break
   }
-  for(const l of s.legacy){if(budget<3)break;add(l,'旧记录仅有末次状态，无作答时间',l.url,3)}
+  for(const l of s.legacy.filter(x=>!x.id.startsWith('practice:'))){if(budget<3)break;add(l,'旧记录仅有末次状态，无作答时间',l.url,3)}
   // Fill remaining minutes with both application and new learning, without assigning false mastery.
   for(const [name,url,cost] of [['学习新知识 / 继续上次','入门讲解.html',10],['新变体计算','计算专项.html',7],['综合应用题','综合训练.html',5],['案例分问','案例分析.html',15],['论文提纲','论文写作.html',15]]){
    if(budget>=cost)add({title:name},'新学习或迁移训练',url,cost)
   }
-  if(!planned)add({title:'从综合应用开始'},'新学习','综合训练.html',5)
-  $('budgetLabel').textContent='预算 '+p.minutes+' 分钟 · 计划约 '+(p.minutes-budget)+' 分钟；实际耗时因人而异。'
+  if(!planned)element('li','剩余预算不足，可先完成闭卷回忆或调整今日时长。',host)
+  $('budgetLabel').textContent='预算 '+p.minutes+' 分钟 · 主动回忆已用及预留约 '+reserve+' 分钟 · 应用训练约 '+(p.minutes-reserve-budget)+' 分钟。'
   $('concepts').replaceChildren()
   const display=concepts.filter(x=>!x.id.startsWith('point:')||!concepts.some(y=>y.last.questionId===x.last.questionId&&!y.id.startsWith('point:')))
   for(const row of display.sort((a,b)=>Number(b.isDue)-Number(a.isDue)||b.failures-a.failures).slice(0,100)){
