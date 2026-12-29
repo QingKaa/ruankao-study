@@ -4,7 +4,7 @@
 const el=id=>document.getElementById(id), home=!!el('cloud'),repo='ruankao-study-sync'
 const get=key=>studyStorage.getItem('cloud.'+key),put=(key,v)=>studyStorage.setItem('cloud.'+key,v),del=k=>studyStorage.removeItem('cloud.'+k)
 const sessionKey='pm4.key:'+new URL('.',location.href).pathname
-const token=()=>get('key')||sessionStorage.getItem(sessionKey)
+const token=()=>studyStorage.getItem('sync.provider')==='supabase'?null:(get('key')||sessionStorage.getItem(sessionKey))
 const maps=['pmRead','pmIntroOpened','pmOpened387','pm4source','pmExam04','pmPractice','done','star']
 const scalars=['pmLast','order','last']
 let active=false,queued=false,timer,applying=false,control=null,epoch=0,dirty=false
@@ -85,7 +85,7 @@ function schedule(ms=1700){
  if(token())timer=setTimeout(run,ms)
 }
 window.addEventListener('pm-change',()=>{
- if(applying||!get('owner')||dirty)return
+ if(applying||studyStorage.getItem('sync.provider')==='supabase'||!get('owner')||dirty)return
  dirty=true
  queueMicrotask(()=>{
   dirty=false
@@ -222,6 +222,7 @@ async function run(){
 if(home){
  el('connectForm').onsubmit=async e=>{
   e.preventDefault()
+  if(studyStorage.getItem('sync.provider')==='supabase'){status('此设备已切换至 Supabase，旧同步停用。');return}
   if(active)return
   const key=el('secret').value.trim()
   el('secret').value=''
@@ -246,7 +247,7 @@ if(home){
   display();status('已断开此设备，本地和云端记录均保留。')
  }
 }
-window.addEventListener('storage',e=>{if(e.key?.endsWith('cloud.key')){epoch++;control?.abort();display();if(token())schedule(500);else status('已断开')}})
+window.addEventListener('storage',e=>{if(e.key?.endsWith('cloud.key')||e.key?.endsWith('sync.provider')){epoch++;control?.abort();display();if(token())schedule(500);else status('已断开')}})
 window.addEventListener('online',()=>schedule(300))
 window.addEventListener('pageshow',()=>schedule(400))
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule(500)})

@@ -60,7 +60,7 @@ function record(raw){
 }
 function visit(url,title,subject){
  const link=safeURL(url);if(!link||!subjects.has(subject))return false
- try{write('last',{url:link,title:text(title,180)||link,subject,time:Date.now()});return true}catch{return false}
+ try{write('last',{url:link,title:text(title,180)||link,subject,time:Date.now()});root.dispatchEvent(new Event('training-change'));return true}catch{return false}
 }
 function last(){try{const v=read('last',null);return v&&safeURL(v.url)&&subjects.has(v.subject)?v:null}catch{return null}}
 function prefs(){
@@ -116,11 +116,34 @@ function mergeEvents(entries){
  root.dispatchEvent(new Event('training-change'))
  return written.length
 }
+function syncMeta(){
+ return {settings:root.localStorage.getItem(key('settings'))===null?null:prefs(),last:last()}
+}
+function validateSyncMeta(o){
+ if(!o||!Object.hasOwn(o,'settings')||!Object.hasOwn(o,'last'))throw Error('复习设置结构异常')
+ let settings=o.settings,last=o.last
+ if(settings!==null){
+  if(!settings||![15,30,45,60,90,120].includes(settings.minutes)||!Array.isArray(settings.intervals)||settings.intervals.length!==5||!settings.intervals.every((x,i)=>Number.isInteger(x)&&x>=1&&x<=365&&(!i||x>settings.intervals[i-1])))throw Error('云端复习设置无效')
+  settings={minutes:settings.minutes,intervals:settings.intervals.slice()}
+ }
+ if(last!==null){
+  if(!last||!safeURL(last.url)||!subjects.has(last.subject)||typeof last.title!=='string'||last.title.length>180||!Number.isSafeInteger(last.time)||last.time<0||last.time>Date.now()+86400000)throw Error('云端学习位置无效')
+  last={url:safeURL(last.url),title:last.title,subject:last.subject,time:last.time}
+ }
+ return {settings,last}
+}
+function applySyncMeta(raw){
+ const o=validateSyncMeta(raw),old=syncMeta()
+ if(JSON.stringify(old)===JSON.stringify(o))return false
+ if(o.settings===null)root.localStorage.removeItem(key('settings'));else write('settings',o.settings)
+ if(o.last===null)root.localStorage.removeItem(key('last'));else write('last',o.last)
+ root.dispatchEvent(new Event('training-change'));return true
+}
 function download(){
  const blob=new Blob([JSON.stringify(makeExport(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob)
  const a=document.createElement('a');a.href=url;a.download='高项专项复习记录-'+formatDay(day(Date.now()))+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
-const api={record,events,visit,last,prefs,setPrefs,states,day,formatDay,makeExport,validateBundle,mergeEvents,download,safeURL,familyId,conceptsForPoint}
+const api={record,events,visit,last,prefs,setPrefs,syncMeta,validateSyncMeta,applySyncMeta,states,day,formatDay,makeExport,validateBundle,mergeEvents,download,safeURL,familyId,conceptsForPoint}
 root.TrainingReview=api
 if(typeof module==='object'&&module.exports)module.exports=api
 })(typeof window!=='undefined'?window:globalThis)

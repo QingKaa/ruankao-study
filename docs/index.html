@@ -150,7 +150,19 @@ function pointNumberFilter(text){
 <section id="study"><h2>今日任务</h2><div class="box" id="trainingOverview"><a href="今日复习.html">开启每日复习</a></div><h2>三科训练</h2><div class="training-links"><a class="path" href="综合训练.html"><span>综</span><div><b>综合知识</b><br><small>辨析、迁移、自编模拟</small></div>→</a><a class="path" href="计算专项.html"><span>算</span><div><b>计算专项</b><br><small>独立计算与参数变体</small></div>→</a><a class="path" href="案例分析.html"><span>案</span><div><b>案例分析</b><br><small>多问材料与自评</small></div>→</a><a class="path" href="论文写作.html"><span>论</span><div><b>论文写作</b><br><small>限时训练与分问自评</small></div>→</a></div><p><a href="知识关系.html">十大知识领域 · 49过程 · 8绩效域 →</a></p><h2>教材学习路线</h2><div id="paths"></div><a href="考纲图解记忆版.html">快速复习 · 翻卡自测 →</a><div><a href="论文写作.html">专题练习 · 论文写作 →</a><small id="essayCount" style="display:block">19 道题 · 2 篇精读</small></div></section>
 <section id="review"><h2>原学习记录 · 最近状态</h2><div class="box"><p><a href="今日复习.html">查看新复习计划与完整错题历史 →</a></p><div id="reviews"></div><div id="items"></div></div></section>
 </div>
-<section id="cloud"><h2>云端自动同步</h2><div class="box">
+<section id="cloud"><h2>云端自动同步</h2>
+<div class="box"><h3>学习账号 · Supabase</h3>
+<b id="sbAccount">当前仅保存在本机</b><p id="sbStatus" role="status" aria-live="polite">学习记录保留在本机，登录后自动同步。</p>
+<form id="sbLogin"><label for="sbEmail">邮箱</label><input id="sbEmail" type="email" autocomplete="username" required style="display:block;width:100%;max-width:480px;margin:8px 0">
+<label for="sbPassword">密码</label><input id="sbPassword" type="password" autocomplete="current-password" required style="display:block;width:100%;max-width:480px;margin:8px 0">
+<label><input id="sbRemember" type="checkbox"> 在此可信设备记住登录</label>
+<p><small>仅同步已学、收藏、答题、复习设置和最近学习位置。案例与论文草稿、密码和旧 GitHub 令牌不会上传。首次绑定需要确认后才上传本机记录。若已有 GitHub 云端进度，请先在旧入口拉取到本机，再绑定 Supabase。记住登录会在当前浏览器保存会话，请勿在公用设备勾选。</small></p>
+<button class="primary" id="sbConnect" type="submit">登录学习账号</button></form>
+<div id="sbPreview" hidden><p id="sbPreviewText"></p><button id="sbConfirm" class="primary">确认绑定并合并</button> <button id="sbCancel">取消</button></div>
+<div id="sbActions" hidden><button id="sbManual" class="primary">立即同步</button> <button id="sbDisconnect">断开此设备</button></div>
+<details><summary>同步规则</summary>初次绑定同编号冲突以云端已有状态为准，本机独有条目补上；后续逐条版本合并，不覆盖其他设备不同条目的进度。练习历史按唯一编号合并；断网先保存本机，联网后补传。退出不会删除本机或云端记录，换账号请使用独立浏览器配置。现有备份入口仍然可用。</details>
+</div>
+<details id="githubLegacy" open><summary>旧 GitHub 同步（已绑定 Supabase 的设备自动停用）</summary><div class="box">
 <b id="account">个人学习空间</b><p id="cloudStatus" role="status"></p>
 <form id="connectForm" hidden>
 <p>在手机和电脑分别连接 GitHub 账号 QingKaa。学习记录只写入该账号的私有仓库 <a href="https://github.com/QingKaa/ruankao-study-sync" target="_blank" rel="noopener">ruankao-study-sync ↗</a>。</p>
@@ -164,7 +176,7 @@ function pointNumberFilter(text){
 <button class="primary" id="connect">验证账号并开启同步</button></form>
 <div id="actions" hidden><button class="primary" id="manual">立即同步</button> <button id="disconnect">断开此设备</button></div>
 <div id="trainingCloud"><label><input id="trainingOptIn" type="checkbox"> 同步新增专项复习记录（可选）</label><p id="trainingCloudStatus" role="status"><small>默认仅本机。开启后按月份合并至同一个已验证私有仓库；不含案例/论文正文、草稿、令牌。旧进度文件保持兼容。仅学习首页连接时同步。</small></p></div><details><summary>进度怎样合并？</summary>首次连接按条目合并，已有同一条记录时以云端为准。以后按知识点和题号分别保存，同一项以设备记录的最近更改为准，请开启系统自动校时。联网时修改后自动提交，打开或切回页面会拉取记录，前台约每分钟检查一次。离线时先保存在本机。错题依据最近答案计算。导入或撤销也会同步，覆盖前请先导出。私有仓库的提交历史会保留旧版本。断开不会删除记录；如需撤销令牌，请前往 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub 令牌设置</a>。</details>
-</div></section>
+</div></details></section>
 <section id="backup"><h2>学习记录备份</h2><div class="box">
 <p id="location">可独立备份或迁移本地记录，备份不含令牌。启用云同步时，导入和撤销也会同步到其他设备。</p>
 <div class="buttons"><button id="export" class="primary">导出学习记录</button><label class="button file">导入 JSON 文件<input type="file" id="upload" accept=".json,application/json"></label><button hidden id="undo">撤销本次导入</button></div>
@@ -176,7 +188,7 @@ function pointNumberFilter(text){
 </div></section>
 <footer>学习资料依据第四版教材及公开回忆题整理。案例为教学示例。PDF 原书页码对应含封面的 752 页文件；教材链接跳转私有仓库，需登录有权访问的 GitHub 账号。</footer>
 </main>
-<script src="common.js?v=5" data-home></script><script src="catalog.js?v=3"></script><script src="records.js?v=3"></script><script src="review.js"></script><script src="home.js?v=5"></script><script src="review-ui.js"></script><script src="sync.js?v=5"></script>
+<script src="common.js?v=6" data-home></script><script src="catalog.js?v=6"></script><script src="records.js?v=6"></script><script src="review.js?v=6"></script><script src="home.js?v=5"></script><script src="review-ui.js"></script><script src="sync.js?v=6"></script>
 
 
 <script>
@@ -190,4 +202,4 @@ function showDraftCount(){
 }
 addEventListener('pageshow',showDraftCount)
 addEventListener('storage',showDraftCount)
-</script></body></html>
+</script><script defer src="supabase-config.js?v=1"></script><script defer src="supabase-sync.js?v=4"></script></body></html>
