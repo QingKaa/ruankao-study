@@ -19,7 +19,7 @@ function render(){
   resume.href=r.last?'逐点精讲.html#'+r.last:'入门讲解.html#'+guides[x.pmLast][0]
   resume.textContent='继续学习　→'
  }else{
-  el('welcome').textContent='从认识项目开始';el('resumeText').textContent='从图书馆预约系统的案例出发，了解项目怎样从想法变成成果。';resume.href='入门讲解.html';resume.textContent='开始第一课　→'
+  el('welcome').textContent='像项目经理一样学习';el('resumeText').textContent='从实际项目决策出发，在解决问题的过程中掌握知识。';resume.href='情境闯关.html';resume.textContent='开始情境闯关　→'
  }
  el('paths').innerHTML=paths.map(([label,url,n,total,status],i)=>'<a class="path" href="'+url+'"><span>0'+(i+1)+'</span><div><div class="counts"><b>'+label+'</b><em>'+status+' '+n+' / '+total+'</em></div><progress aria-label="'+label+'进度" value="'+n+'" max="'+total+'"></progress></div>→</a>').join('')
  const lists={'错题':[],'随堂错题':[],'收藏':[],'待复习':[]}

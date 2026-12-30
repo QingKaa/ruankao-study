@@ -1,0 +1,39 @@
+.mixedReview{--mixed-soft:var(--theme-surface-e9f5f2,#e9f5f2);--mixed-line:var(--theme-line-d7e6e2,#d7e6e2);--mixed-muted:var(--theme-ink-627978,#627978)}
+.mixedReview h2{margin:0 0 10px}
+.mixedReview p{margin:4px 0 12px}
+.mixedReview .mixSetup{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;margin:20px 0;padding:20px}
+.mixedReview .mixSetup>div{min-width:0}
+.mixedReview .mixControls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mixedReview .mixControls label{display:flex;align-items:center;gap:8px}
+.mixedReview .mixControls select{width:112px}
+.mixedReview .mixMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.mixedReview .mixMetric{padding:15px;border:1px solid var(--mixed-line);background:var(--theme-surface-ffffff,#fff);border-radius:15px}
+.mixedReview .mixMetric span{display:block;font-size:13px;color:var(--mixed-muted)}
+.mixedReview .mixMetric b{display:block;font-size:clamp(21px,3vw,26px);line-height:1.4}
+.mixedReview .mixColumns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:16px}
+.mixedReview .mixColumns>section{min-width:0}
+.mixedReview .mixBox{padding:20px}
+.mixedReview .mixSectionHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mixedReview .mixSectionHead small{color:var(--mixed-muted)}
+.mixedReview .mixList{padding:0;list-style:none;margin:0;display:grid;gap:10px}
+.mixedReview .mixTask{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--mixed-line);border-radius:12px;padding:12px;overflow-wrap:anywhere}
+.mixedReview .mixStep{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--mixed-soft);font-weight:700}
+.mixedReview .mixMeta{font-size:12px;color:var(--mixed-muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mixedReview .mixPill{font-weight:700;border-radius:100px;background:var(--mixed-soft);color:var(--theme-ink-125b55,#125b55);padding:2px 8px}
+.mixedReview .mixTask strong{display:block;margin:6px 0;line-height:1.5}
+.mixedReview .mixTask .button,.mixedReview .mixTask button{font-size:14px;margin-top:8px;padding:7px 11px}
+.mixedReview .mixTask .mixDone{color:var(--theme-ink-096355,#096355);font-size:13px;font-weight:650}
+.mixedReview .mixTask[data-done=true]{background:var(--mixed-soft)}
+.mixedReview .mixDeferred{display:flex;flex-direction:column;gap:16px}
+.mixedReview .mixDeferred h3{margin:0 0 8px;font-size:16px}
+.mixedReview #mixRecallWork{border:1px solid var(--theme-line-609c93,#609c93);border-radius:15px;background:var(--theme-surface-ffffff,#fff);margin:0 0 20px;padding:22px;scroll-margin-top:12px}
+.mixedReview #mixRecallPrompt{margin:10px 0 15px;font-size:clamp(18px,2.5vw,21px);line-height:1.65;white-space:pre-wrap}
+.mixedReview #mixRecallInput{display:block;width:100%;min-height:82px;resize:vertical;border:1px solid var(--mixed-line);border-radius:10px;padding:12px;margin:8px 0;background:var(--theme-surface-ffffff,#fff);color:inherit;font:inherit}
+.mixedReview #mixRecallAnswer{border-radius:12px;padding:15px;margin:12px 0;background:var(--mixed-soft);white-space:pre-wrap}
+.mixedReview #mixRecallAnswer h3{margin-top:0}
+.mixedReview .mixGrades{display:flex;gap:8px;flex-wrap:wrap}
+.mixedReview [hidden]{display:none!important}
+.mixedReview #mixStatus{font-weight:600;color:var(--theme-ink-125b55,#125b55);overflow-wrap:anywhere}
+.mixedReview footer{font-size:13px;color:var(--mixed-muted);margin-top:25px}
+@media(max-width:900px){.mixedReview .mixColumns{grid-template-columns:1fr}.mixedReview .mixSetup{grid-template-columns:1fr}.mixedReview .mixDeferred{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:600px){.mixedReview .mixDeferred{display:flex}.mixedReview .mixMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.mixedReview .mixSetup,.mixedReview .mixBox,.mixedReview #mixRecallWork{padding:14px}.mixedReview .mixTask{grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px}.mixedReview .mixStep{width:26px;height:26px;font-size:13px}.mixedReview .mixControls select{width:97px}.mixedReview .mixControls button{font-size:14px}}

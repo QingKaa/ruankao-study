@@ -38,8 +38,9 @@ function renderHome(){
  try{
   const list=T.events(),s=summarize(list)
   element('p','到期 '+s.due.length+' 项 · 历史错题 '+s.history.length+' 项 · 旧记录待复习 '+s.legacy.length+' 项',box)
-  const recall=recallPlan(list,T.prefs());if(recall)element('p','主动回忆：'+recall.due+' 张到期 · 本轮计划 '+recall.queue.length+' 张 · 今天已练 '+recall.completedToday+' 张',box)
-  const a=link(box,'开始今日复习 →','今日复习.html#recall');a.className='button primary'
+  const recall=recallPlan(list,T.prefs());if(recall)element('p','主动回忆：'+recall.due+' 张到期 · 独立回忆计划 '+recall.queue.length+' 张 · 今天已练 '+recall.completedToday+' 张',box)
+  const a=link(box,'开始每日混合复习 →','混合复习.html');a.className='button primary'
+  link(box,'单独进行主动回忆 / 查看历史 →','今日复习.html#recall')
   if(s.due.length)link(box,'　开始第一项：'+title(s.due[0].last),alternative(s.due[0].last))
  }catch(e){element('p','专项学习记录无法读取，可保留原有学习记录。',box)}
 }

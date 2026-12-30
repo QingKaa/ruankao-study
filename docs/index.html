@@ -16,7 +16,7 @@ header.studyHead{display:block;position:relative;z-index:15;margin:0;padding:0;b
 .studyHead button{border:1px solid var(--theme-line-527078,#527078)}
 .studyHead .quick,.studyHead .navMenu.open{border-radius:14px}
 .studyHead .quick{display:none}
-.studyHead .open .quick{display:grid;position:absolute;right:3%;top:calc(100% - 4px);width:220px;padding:7px;background:var(--theme-surface-ffffff,#fff);border:1px solid var(--theme-line-d7e6e2,#d7e6e2);box-shadow:0 10px 30px var(--theme-shadow-15394424,#15394424)}
+.studyHead .open .quick{max-height:calc(100dvh - 72px);overflow:auto;display:grid;position:absolute;right:3%;top:calc(100% - 4px);width:220px;padding:7px;background:var(--theme-surface-ffffff,#fff);border:1px solid var(--theme-line-d7e6e2,#d7e6e2);box-shadow:0 10px 30px var(--theme-shadow-15394424,#15394424)}
 .studyHead .quick a{justify-content:flex-start;color:var(--theme-ink-125b55,#125b55)}
 .studyHead .quick a:hover{background:var(--theme-surface-e9f5f2,#e9f5f2)}
 .studyHead .quick a:focus-visible{outline-color:var(--theme-accent-168474,#168474)}
@@ -29,7 +29,7 @@ header.studyHead{display:block;position:relative;z-index:15;margin:0;padding:0;b
  .studyHead .wideLabel,.studyHead .navMenu{display:none}
  .studyHead .mobileLabel{display:inline}
  .studyHead .navMenu.open{position:absolute;display:block;top:calc(100% - 2px);left:10px;right:10px;max-height:calc(100dvh - 68px);overflow:auto;padding:10px;background:var(--theme-surface-ffffff,white);box-shadow:0 12px 24px var(--theme-shadow-102b3440,#102b3440);border:1px solid var(--theme-line-d7e6e2,#d7e6e2)}
- .studyHead .modules,.studyHead .open .quick{display:grid;grid-template-columns:1fr 1fr;position:static;gap:4px;width:auto;box-shadow:none;border:none;padding:0}
+ .studyHead .modules,.studyHead .open .quick{max-height:none;overflow:visible;display:grid;grid-template-columns:1fr 1fr;position:static;gap:4px;width:auto;box-shadow:none;border:none;padding:0}
  .studyHead .open .quick{border-top:1px solid var(--theme-line-dbe5e2,#dbe5e2);padding-top:8px;margin-top:8px;border-radius:0}
  .studyHead .navMenu a{justify-content:flex-start;color:var(--theme-ink-145c56,#145c56);font-size:14px;white-space:normal;padding:6px 9px}
  .studyHead .navMenu a:hover{background:var(--theme-surface-e9f5f2,#e9f5f2)}
@@ -116,7 +116,7 @@ body progress::-moz-progress-bar{background:var(--fill);border-radius:99px}
 <a class="brand" href="index.html" aria-label="信息系统项目管理师 · 返回学习首页" title="学习首页"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>信息系统项目管理师</a>
 <div class="here">学习首页</div>
 <button type="button" aria-expanded="false" aria-controls="studyMenu"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg><span class="wideLabel">更多</span><span class="mobileLabel">导航</span></button>
-<div id="studyMenu" class="navMenu" role="navigation" aria-label="学习导航"><div class="modules"><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html">逐点精讲</a><a href="考点溯源自测.html">考点溯源自测</a><a href="历年真题练习.html">历年真题</a><a href="考纲图解记忆版.html">翻卡自测</a><a href="论文写作.html">论文写作</a></div><div class="quick"><a href="今日复习.html">今日复习</a><a href="综合训练.html">综合训练</a><a href="计算专项.html">计算专项</a><a href="案例分析.html">案例分析</a><a href="知识关系.html">知识关系</a><a href="index.html" aria-current="page">学习首页</a><a href="#study">学习路线</a><a href="#review">我的复习</a><a href="#cloud">云端同步</a><a href="#backup">记录备份</a></div></div>
+<div id="studyMenu" class="navMenu" role="navigation" aria-label="学习导航"><div class="modules"><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html">逐点精讲</a><a href="考点溯源自测.html">考点溯源自测</a><a href="历年真题练习.html">历年真题</a><a href="考纲图解记忆版.html">翻卡自测</a><a href="论文写作.html">论文写作</a></div><div class="quick"><a href="情境闯关.html">情境闯关</a><a href="以题带学.html">以题带学</a><a href="混合复习.html">每日混合复习</a><a href="今日复习.html">今日复习</a><a href="综合训练.html">综合训练</a><a href="计算专项.html">计算专项</a><a href="案例分析.html">案例分析</a><a href="知识关系.html">知识关系</a><a href="index.html" aria-current="page">学习首页</a><a href="#study">学习路线</a><a href="#review">我的复习</a><a href="#cloud">云端同步</a><a href="#backup">记录备份</a></div></div>
 </div></header>
 <script>;(()=>{
  const bar=document.getElementById('studyHead')
@@ -143,10 +143,12 @@ function pointNumberFilter(text){
 </script>
 <!-- /shared-study-header -->
 <main class="homePage">
-<section id="hero"><div><small>个人学习手册　/　第四版</small><h1 id="welcome">从认识项目开始</h1><p id="resumeText">从图书馆预约系统的案例出发，了解项目怎样从想法变成成果。</p><a id="resume" class="button" href="入门讲解.html">开始第一课　→</a></div>
+<section id="hero"><div><small>个人学习手册　/　第四版</small><h1 id="welcome">像项目经理一样学习</h1><p id="resumeText">从实际项目决策出发，在解决问题的过程中掌握知识。</p><a id="resume" class="button" href="情境闯关.html">开始情境闯关　→</a></div>
 <div class="ring" id="ring"><div><strong id="rate">0%</strong>精讲进度</div></div></section>
 <div role="alert" id="warning"></div>
 <div class="homeMasonry" id="homeMasonry">
+<section id="interactiveModes" class="box homeTile" aria-labelledby="interactiveHeading"><h2 id="interactiveHeading">互动学习 · 推荐</h2><p class="homeTileNote">不用从头逐点阅读，先实践，再按需查阅教材。</p><a class="path" href="情境闯关.html"><span>关</span><div><b>情境闯关</b><br><small>扮演项目经理，先做决策再学知识</small></div>→</a><a class="path" href="以题带学.html"><span>题</span><div><b>以题带学</b><br><small>优先薄弱题与未见题，答后定位知识点</small></div>→</a><a class="path" href="混合复习.html"><span>复</span><div><b>每日混合复习</b><br><small>按时长组合到期回忆、错题和应用训练</small></div>→</a></section>
+
 <section id="homeToday" class="box homeTile" aria-labelledby="todayHeading"><h2 id="todayHeading">今日任务</h2><div id="trainingOverview"><a href="今日复习.html">开启每日复习</a></div></section>
 <section id="study" class="box homeTile" aria-labelledby="pathsHeading"><h2 id="pathsHeading">教材学习路线</h2><div id="paths"></div></section>
 <section id="training" class="box homeTile" aria-labelledby="trainingHeading"><h2 id="trainingHeading">三科训练</h2><div class="training-links"><a class="path" href="综合训练.html"><span>综</span><div><b>综合知识</b><br><small>辨析、迁移、自编模拟</small></div>→</a><a class="path" href="计算专项.html"><span>算</span><div><b>计算专项</b><br><small>独立计算与参数变体</small></div>→</a><a class="path" href="案例分析.html"><span>案</span><div><b>案例分析</b><br><small>多问材料与自评</small></div>→</a><a class="path" href="论文写作.html"><span>论</span><div><b>论文写作</b><br><small>限时训练与分问自评</small></div>→</a></div><small id="essayCount" class="homeTileNote">19 道题 · 2 篇精读</small></section>
@@ -192,7 +194,7 @@ function pointNumberFilter(text){
 </div></section>
 </div><!-- /homeMasonry --><footer>学习资料依据第四版教材及公开回忆题整理。案例为教学示例。PDF 原书页码对应含封面的 752 页文件；教材链接跳转私有仓库，需登录有权访问的 GitHub 账号。</footer>
 </main>
-<script src="common.js?v=6" data-home></script><script src="catalog.js?v=6"></script><script src="records.js?v=6"></script><script src="review.js?v=6"></script><script src="home.js?v=5"></script><script src="recall-data.js?v=1"></script><script src="recall-review.js?v=1"></script><script src="review-ui.js?v=7"></script><script src="sync.js?v=6"></script>
+<script src="common.js?v=6" data-home></script><script src="catalog.js?v=6"></script><script src="records.js?v=6"></script><script src="review.js?v=7"></script><script src="home.js?v=6"></script><script src="recall-data.js?v=1"></script><script src="recall-review.js?v=1"></script><script src="review-ui.js?v=9"></script><script src="sync.js?v=6"></script>
 
 
 <script>
@@ -206,4 +208,4 @@ function showDraftCount(){
 }
 addEventListener('pageshow',showDraftCount)
 addEventListener('storage',showDraftCount)
-</script><script defer src="supabase-config.js?v=1"></script><script defer src="supabase-sync.js?v=4"></script><script defer src="home-masonry.js?v=1"></script></body></html>
+</script><script defer src="supabase-config.js?v=1"></script><script defer src="supabase-sync.js?v=4"></script><script defer src="home-masonry.js?v=2"></script></body></html>

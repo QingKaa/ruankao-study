@@ -2,7 +2,7 @@
    Legacy Records keys and private progress.json remain unchanged. */
 ;(function(root){
 'use strict'
-const allowedPages=new Set(['入门讲解.html','逐点精讲.html','考点溯源自测.html','历年真题练习.html','计算专项.html','案例分析.html','综合训练.html','论文写作.html','考纲图解记忆版.html','今日复习.html','知识关系.html'])
+const allowedPages=new Set(['入门讲解.html','逐点精讲.html','考点溯源自测.html','历年真题练习.html','计算专项.html','案例分析.html','综合训练.html','论文写作.html','考纲图解记忆版.html','今日复习.html','知识关系.html','情境闯关.html','以题带学.html','混合复习.html'])
 const subjects=new Set(['comprehensive','calculation','case','essay','reading'])
 const reasons=['概念不清','术语混淆','公式选错','计算失误','读题错误','猜中','其他']
 const intervals=[1,3,7,14,30]

@@ -30,6 +30,6 @@
  addEventListener('load',()=>{
   if(frame)cancelAnimationFrame(frame);layout()
   const id=location.hash.slice(1)
-  if(['study','review','cloud','backup','homeToday','training','memoryModule'].includes(id))document.getElementById(id)?.scrollIntoView({block:'start'})
+  if(['study','review','cloud','backup','homeToday','training','memoryModule','interactiveModes'].includes(id))document.getElementById(id)?.scrollIntoView({block:'start'})
  },{once:true})
 })()

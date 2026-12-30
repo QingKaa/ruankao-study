@@ -1,0 +1,55 @@
+/* Shared visual foundation for the three interactive learning modes.
+   site.css owns the palette, typography, base cards/buttons and hero. */
+.interactivePage{width:min(1090px,92%);max-width:none;margin:0 auto;padding:0 0 24px;min-width:0}
+.interactivePage #hero{margin:28px 0 16px;padding:34px 4%;border:0;border-radius:20px;background:linear-gradient(115deg,var(--theme-surface-123945,#123945),var(--theme-surface-105955,#105955));color:var(--theme-ink-ffffff,#fff);line-height:1.7}
+.interactivePage #hero h1{font-size:clamp(25px,3vw,34px);line-height:1.4;margin:6px 0;color:inherit}
+.interactivePage #hero small{color:var(--theme-ink-b7e5d9,#b7e5d9);font-size:13.3333px;letter-spacing:2px;font-weight:400}
+.interactivePage #hero p{margin:6px 0 0;color:var(--theme-ink-d3e9e6,#d3e9e6);line-height:1.7}
+.interactivePage .box,.interactivePage .scenario-panel,.interactivePage #mixRecallWork{background:var(--theme-surface-ffffff,#fff);border:1px solid var(--theme-line-dfe7e0,#dfe7e0);border-radius:15px;padding:20px;min-width:0}
+.interactivePage h2{font-size:21px;line-height:1.45;margin:0 0 10px}
+.interactivePage h3{font-size:18px;line-height:1.45;margin:14px 0 8px}
+.interactivePage .ql-question,.interactivePage #scenarioAsk,.interactivePage #mixRecallPrompt{font-size:clamp(18px,2.5vw,21px);line-height:1.6;overflow-wrap:anywhere}
+.interactivePage .scenario-option,.interactivePage .ql-option{border-color:var(--theme-line-d8e4df,#d8e4df);border-radius:10px;padding:11px 12px;gap:10px}
+.interactivePage .scenario-option:has(input:checked),.interactivePage .ql-option:has(input:checked){background:var(--theme-surface-ecf8f3,#ecf8f3);border-color:var(--theme-line-147d71,#147d71)}
+.interactivePage .scenario-option input,.interactivePage .ql-option input{width:18px;height:18px;flex:none;margin:5px 0 0;accent-color:var(--theme-accent-08776c,#08776c)}
+.interactivePage .ql-option.ql-right{background:var(--theme-surface-e3f4e8,#e3f4e8);border-color:var(--theme-line-55986c,#55986c)}
+.interactivePage .ql-option.ql-wrong{background:var(--theme-surface-fff1e9,#fff1e9);border-color:var(--theme-line-b75b38,#b75b38)}
+.interactivePage :is(button,select,.button){border-radius:9px}
+.interactivePage button:disabled{opacity:.48;cursor:not-allowed}
+.interactivePage :is(button,select,a,input,textarea):focus-visible{outline:3px solid var(--theme-accent-168474,#168474);outline-offset:2px}
+.interactivePage footer,.interactivePage .scenario-footnote{font-size:14px;color:var(--theme-ink-50686a,#50686a);margin:24px 0}
+.interactivePage #hero.scenario-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:20px;align-items:center}
+.interactivePage #hero .scenario-overview{background:var(--theme-surface-125354,#125354);border:1px solid var(--theme-surface-ffffff29,#ffffff29);border-radius:15px;padding:14px;color:var(--theme-ink-d3e9e6,#d3e9e6)}
+.interactivePage #hero .scenario-stat{color:var(--theme-ink-d3e9e6,#d3e9e6)}
+.interactivePage #hero .scenario-stat strong{color:var(--theme-ink-ffffff,#fff)}
+.interactivePage #hero .scenario-overview button{background:var(--theme-surface-ffdc92,#ffdc92);color:var(--theme-ink-263e3e,#263e3e);border-color:transparent;font-weight:700}
+.interactivePage #hero .scenario-overview progress{accent-color:var(--theme-surface-ffdc92,#ffdc92)}
+.interactivePage #hero .scenario-overview .scenario-muted{font-size:13px;margin:6px 0 10px}
+@media(max-width:840px){
+ .interactivePage #hero{margin-bottom:14px;padding:22px}
+ .interactivePage #hero.scenario-intro{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media(max-width:760px){
+ .interactivePage #hero{margin-top:14px}
+ .interactivePage #hero h1{font-size:23px}
+ .interactivePage #hero p{font-size:14px}
+ .interactivePage .box,.interactivePage .scenario-panel,.interactivePage #mixRecallWork{padding:14px}
+ .interactivePage h2{font-size:20px}
+}
+/* Mobile users reach the decision instead of scrolling past five full stage cards. */
+@media(max-width:760px){
+ .interactivePage .scenario-timeline{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:14px}
+ .interactivePage .scenario-stage{padding:8px 3px;align-items:center;justify-content:center;text-align:center;gap:2px;border-radius:9px;line-height:1.4}
+ .interactivePage .scenario-stage strong{font-size:12px;white-space:nowrap}
+ .interactivePage .scenario-stage span{font-size:11px}
+ .interactivePage .scenario-stage small{display:none}
+ .interactivePage .scenario-overview{padding:12px}
+ .interactivePage #hero .scenario-brief{margin-top:4px}
+}
+@media(max-width:600px){
+ .interactivePage .mixControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .interactivePage .mixControls label{grid-column:1/-1;justify-content:space-between}
+ .interactivePage .mixControls select{width:auto;min-width:112px}
+ .interactivePage .mixControls button{width:100%;padding:8px 4px;min-height:44px}
+}
+@media(max-width:360px){.interactivePage .scenario-option,.interactivePage .ql-option{padding:9px;gap:7px}}
