@@ -1,14 +1,14 @@
-#lesson .practiceBox{margin:24px 0;padding:clamp(12px,3vw,24px);background:#f4f9f7;border:1px solid #c7dfda;border-radius:16px;color:#16383c;overflow-wrap:anywhere}
+#lesson .practiceBox{margin:24px 0;padding:clamp(12px,3vw,24px);background:var(--theme-surface-f4f9f7,#f4f9f7);border:1px solid var(--theme-line-c7dfda,#c7dfda);border-radius:16px;color:var(--theme-ink-16383c,#16383c);overflow-wrap:anywhere}
 #lesson .practiceBox h2{display:inline-block;margin:0 18px 0 0}
 .practiceCard,.practiceBox{scroll-margin-top:95px}
-.practiceCard{border-top:1px solid #c7dfda;padding:18px 0 10px}
+.practiceCard{border-top:1px solid var(--theme-line-c7dfda,#c7dfda);padding:18px 0 10px}
 .practiceCard b,.practiceCard p{white-space:pre-line}
-#lesson .practiceCard .practiceQuestionSource{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 9px;color:#456760;font-size:13px;line-height:1.55;font-weight:400}
-#lesson .practiceCard .practiceRelation{display:inline-block;background:#e0eee8;border:1px solid #c7dfd6;border-radius:6px;padding:2px 7px;color:#14594f;font-weight:600}
-#lesson .practiceCard .practiceQuestion{display:block;margin:0 0 12px;color:#16383c;font-size:16px;font-weight:650;line-height:1.65;overflow-wrap:anywhere}
-#lesson .practiceCard label{display:flex;align-items:baseline;gap:10px;background:white;border:1px solid #d1dfdc;border-radius:9px;padding:10px;margin:9px 0;cursor:pointer;line-height:1.6}
-#lesson .practiceCard input{width:16px;height:16px;flex:none;margin:0;accent-color:#11695f}
-#lesson .practiceCard label:has(input:checked),#lesson .practiceCard label.pqRight{border-color:#168675;background:#def4eb}
-#lesson .practiceCard label.pqWrong{border-color:#bd582f;background:#fff0de}
-#lesson .practiceSubmit{background:#10685e;color:white;padding:8px 16px;margin-top:10px}
+#lesson .practiceCard .practiceQuestionSource{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 9px;color:var(--theme-ink-456760,#456760);font-size:13px;line-height:1.55;font-weight:400}
+#lesson .practiceCard .practiceRelation{display:inline-block;background:var(--theme-surface-e0eee8,#e0eee8);border:1px solid var(--theme-line-c7dfd6,#c7dfd6);border-radius:6px;padding:2px 7px;color:var(--theme-ink-14594f,#14594f);font-weight:600}
+#lesson .practiceCard .practiceQuestion{display:block;margin:0 0 12px;color:var(--theme-ink-16383c,#16383c);font-size:16px;font-weight:650;line-height:1.65;overflow-wrap:anywhere}
+#lesson .practiceCard label{display:flex;align-items:baseline;gap:10px;background:var(--theme-surface-ffffff,white);border:1px solid var(--theme-line-d1dfdc,#d1dfdc);border-radius:9px;padding:10px;margin:9px 0;cursor:pointer;line-height:1.6}
+#lesson .practiceCard input{width:16px;height:16px;flex:none;margin:0;accent-color:var(--theme-accent-11695f,#11695f)}
+#lesson .practiceCard label:has(input:checked),#lesson .practiceCard label.pqRight{border-color:var(--theme-line-168675,#168675);background:var(--theme-surface-def4eb,#def4eb)}
+#lesson .practiceCard label.pqWrong{border-color:var(--theme-line-bd582f,#bd582f);background:var(--theme-surface-fff0de,#fff0de)}
+#lesson .practiceSubmit{background:var(--theme-surface-10685e,#10685e);color:var(--theme-ink-ffffff,white);padding:8px 16px;margin-top:10px}
 #lesson .practiceSubmit:disabled{opacity:.55}

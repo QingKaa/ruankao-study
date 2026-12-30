@@ -1,21 +1,21 @@
-.essay-controls{background:#f4f8f6;border:1px solid #d9e5df;border-radius:12px;padding:14px 16px;margin:12px 0}
+.essay-controls{background:var(--theme-surface-f4f8f6,#f4f8f6);border:1px solid var(--theme-line-d9e5df,#d9e5df);border-radius:12px;padding:14px 16px;margin:12px 0}
 .essay-controls .bar{margin-bottom:8px;gap:8px}
 .essay-controls .switch{margin:8px 0 0}
-#essayClock{font:700 2rem/1.2 ui-monospace,SFMono-Regular,monospace;color:#116961;font-variant-numeric:tabular-nums}
-#essayMinutes{width:86px;height:40px;padding:6px 9px;border:1px solid #bfd5cf;border-radius:8px;color:inherit;font:inherit;background:#fff}
+#essayClock{font:700 2rem/1.2 ui-monospace,SFMono-Regular,monospace;color:var(--theme-ink-116961,#116961);font-variant-numeric:tabular-nums}
+#essayMinutes{width:86px;height:40px;padding:6px 9px;border:1px solid var(--theme-line-bfd5cf,#bfd5cf);border-radius:8px;color:inherit;font:inherit;background:var(--theme-surface-ffffff,#fff)}
 .essay-controls label{display:block;margin:.4em 0}
 .essay-controls button:disabled,#essayAssess:disabled{opacity:.5;cursor:not-allowed}
-.essay-rubric-card{min-width:0;margin:12px 0;padding:12px 14px;border:1px solid #d2e5de;border-radius:11px;background:#fff}
-.essay-rubric-card legend{font-weight:650;padding:0 4px;color:#165f56}
+.essay-rubric-card{min-width:0;margin:12px 0;padding:12px 14px;border:1px solid var(--theme-line-d2e5de,#d2e5de);border-radius:11px;background:var(--theme-surface-ffffff,#fff)}
+.essay-rubric-card legend{font-weight:650;padding:0 4px;color:var(--theme-ink-165f56,#165f56)}
 .essay-rubric-card label{display:block;font-size:14px;margin:8px 0 4px}
 .essay-rubric-card input,.essay-rubric-card select{width:100%;max-width:100%}
 .essay-detail{margin:2px 0;border-top:none;padding:4px 0;font-size:14px}
-.essay-detail p{background:#f0f7f4;padding:8px 10px;border-radius:7px;margin-bottom:4px}
-#essayActionStatus{min-height:1.5em;font-weight:500;color:#165f56;margin:10px 0;overflow-wrap:anywhere}
+.essay-detail p{background:var(--theme-surface-f0f7f4,#f0f7f4);padding:8px 10px;border-radius:7px;margin-bottom:4px}
+#essayActionStatus{min-height:1.5em;font-weight:500;color:var(--theme-ink-165f56,#165f56);margin:10px 0;overflow-wrap:anywhere}
 #essayVersionPicker{width:100%;margin:8px 0}
 .essay-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .essay-compare-grid>div{min-width:0}
-.essay-compare-grid pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 system-ui,sans-serif;border:1px solid #e1eae6;background:#fff;padding:10px;border-radius:7px;max-height:380px;overflow:auto;min-height:75px}
+.essay-compare-grid pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 system-ui,sans-serif;border:1px solid var(--theme-line-e1eae6,#e1eae6);background:var(--theme-surface-ffffff,#fff);padding:10px;border-radius:7px;max-height:380px;overflow:auto;min-height:75px}
 .essay-file{font-size:14px;max-width:100%;overflow-wrap:anywhere}
 #essayImport{max-width:100%;font-size:14px}
 @media(max-width:620px){.essay-controls{padding:10px 12px}.essay-rubric-card{padding:10px}.essay-compare-grid{grid-template-columns:1fr}.essay-compare-grid pre{max-height:220px}}

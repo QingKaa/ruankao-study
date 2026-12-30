@@ -1,41 +1,41 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>入门讲解 · 信息系统项目管理师</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>入门讲解 · 信息系统项目管理师</title><script src="study-theme.js?v=1"></script><link rel="stylesheet" href="study-theme.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#193542;font:16px/1.8 system-ui}header{background:#133943;color:white}nav,main{max-width:1210px;margin:auto;padding:18px 3%;display:flex;gap:20px}nav{align-items:center;flex-wrap:wrap}nav b{margin-right:auto}nav a{color:#d3efeb}a{color:#096c62;text-underline-offset:4px}aside{width:315px;flex-shrink:0;position:sticky;top:12px;height:94vh;overflow:auto;padding-right:9px}section{flex:1;min-width:0}article{background:white;border-radius:18px;padding:clamp(16px,3vw,38px)}button,select,input{background:#fff;border:1px solid #cad9d7;border-radius:9px;color:inherit;font:inherit;padding:7px 12px;max-width:100%}button,select,summary{cursor:pointer}aside button{display:block;width:100%;text-align:left;font-size:14px;padding:10px;margin:5px 0;border-color:transparent}button:hover,.sel{background:#d7ede5;color:#125749}aside input,progress{width:100%}progress{accent-color:#087469}h1{font-size:clamp(23px,2.5vw,31px);line-height:1.4;margin:10px 0}h2{font-size:18px;margin:20px 0 6px}p{margin:7px 0 14px}small,summary{color:#096a60;font-weight:600}.flow,.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.flow{margin:20px 0;color:#09635b}.flow span{padding:6px 12px;background:#e6f4ef;border-radius:8px;font-weight:600}.story{border-left:4px solid #dfaa47;background:#fff6df;padding:16px 20px;border-radius:0 10px 10px 0}.story b{color:#895212}.check{background:#eef4f6;border-radius:12px;padding:15px 20px;margin:22px 0}.primary{color:#fff;background:#076d64}.primary:hover{color:#fff;background:#13434a}footer{font-size:14px;color:#586a73;padding:16px 4px}details{margin:10px 0}.controls{margin:16px 0}#more{max-height:42vh;overflow:auto;overflow-wrap:anywhere;font-size:15px;padding:10px}#more a{display:inline-block;margin-right:14px}#jump{display:none}button:disabled{opacity:.5;cursor:default} @media(max-width:800px){main{display:block}aside{width:100%;height:auto;position:static;padding:0;margin-bottom:12px}#catalog{display:none}#jump{display:block;width:100%}nav{gap:12px;font-size:14px}nav b{width:100%}progress{height:8px;display:block;margin:6px 0}}
-.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}.chip{display:inline-block;border-radius:6px;padding:1px 7px;font:600 12px/1.8 system-ui}.idle{background:#edf0f3;color:#506071}.started{background:#dceaff;color:#1e508b}.passed{background:#d6f4df;color:#12623e}.retry{background:#ffe4d7;color:#913616}</style>
-<body><link rel="stylesheet" href="key-diagrams.css?v=1"><script src="key-diagram-data.js?v=1"></script><script src="key-diagrams.js?v=1"></script><link rel="stylesheet" href="back-to-top.css?v=1"><script defer src="back-to-top.js?v=1"></script><link rel="stylesheet" href="source-reading.css?v=1"><script src="source-reading.js?v=1"></script><script src="review.js?v=6"></script><script src="lesson-training.js?v=8"></script><link rel="stylesheet" href="lesson-training.css?v=3"><script src="common.js?v=6"></script><script defer src="catalog.js?v=6"></script><script defer src="records.js?v=6"></script><script defer src="sync.js?v=6"></script><!-- shared-study-header -->
+*{box-sizing:border-box}body{margin:0;background:var(--theme-surface-f5f5ee,#f5f5ee);color:var(--theme-ink-193542,#193542);font:16px/1.8 system-ui}header{background:var(--theme-surface-133943,#133943);color:var(--theme-ink-ffffff,white)}nav,main{max-width:1210px;margin:auto;padding:18px 3%;display:flex;gap:20px}nav{align-items:center;flex-wrap:wrap}nav b{margin-right:auto}nav a{color:var(--theme-ink-d3efeb,#d3efeb)}a{color:var(--theme-ink-096c62,#096c62);text-underline-offset:4px}aside{width:315px;flex-shrink:0;position:sticky;top:12px;height:94vh;overflow:auto;padding-right:9px}section{flex:1;min-width:0}article{background:var(--theme-surface-ffffff,white);border-radius:18px;padding:clamp(16px,3vw,38px)}button,select,input{background:var(--theme-surface-ffffff,#fff);border:1px solid var(--theme-line-cad9d7,#cad9d7);border-radius:9px;color:inherit;font:inherit;padding:7px 12px;max-width:100%}button,select,summary{cursor:pointer}aside button{display:block;width:100%;text-align:left;font-size:14px;padding:10px;margin:5px 0;border-color:transparent}button:hover,.sel{background:var(--theme-surface-d7ede5,#d7ede5);color:var(--theme-ink-125749,#125749)}aside input,progress{width:100%}progress{accent-color:var(--theme-accent-087469,#087469)}h1{font-size:clamp(23px,2.5vw,31px);line-height:1.4;margin:10px 0}h2{font-size:18px;margin:20px 0 6px}p{margin:7px 0 14px}small,summary{color:var(--theme-ink-096a60,#096a60);font-weight:600}.flow,.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.flow{margin:20px 0;color:var(--theme-ink-09635b,#09635b)}.flow span{padding:6px 12px;background:var(--theme-surface-e6f4ef,#e6f4ef);border-radius:8px;font-weight:600}.story{border-left:4px solid var(--theme-line-dfaa47,#dfaa47);background:var(--theme-surface-fff6df,#fff6df);padding:16px 20px;border-radius:0 10px 10px 0}.story b{color:var(--theme-ink-895212,#895212)}.check{background:var(--theme-surface-eef4f6,#eef4f6);border-radius:12px;padding:15px 20px;margin:22px 0}.primary{color:var(--theme-ink-ffffff,#fff);background:var(--theme-surface-076d64,#076d64)}.primary:hover{color:var(--theme-ink-ffffff,#fff);background:var(--theme-surface-13434a,#13434a)}footer{font-size:14px;color:var(--theme-ink-586a73,#586a73);padding:16px 4px}details{margin:10px 0}.controls{margin:16px 0}#more{max-height:42vh;overflow:auto;overflow-wrap:anywhere;font-size:15px;padding:10px}#more a{display:inline-block;margin-right:14px}#jump{display:none}button:disabled{opacity:.5;cursor:default} @media(max-width:800px){main{display:block}aside{width:100%;height:auto;position:static;padding:0;margin-bottom:12px}#catalog{display:none}#jump{display:block;width:100%}nav{gap:12px;font-size:14px}nav b{width:100%}progress{height:8px;display:block;margin:6px 0}}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}.chip{display:inline-block;border-radius:6px;padding:1px 7px;font:600 12px/1.8 system-ui}.idle{background:var(--theme-surface-edf0f3,#edf0f3);color:var(--theme-ink-506071,#506071)}.started{background:var(--theme-surface-dceaff,#dceaff);color:var(--theme-ink-1e508b,#1e508b)}.passed{background:var(--theme-surface-d6f4df,#d6f4df);color:var(--theme-ink-12623e,#12623e)}.retry{background:var(--theme-surface-ffe4d7,#ffe4d7);color:var(--theme-ink-913616,#913616)}</style>
+<body><link rel="stylesheet" href="key-diagrams.css?v=1&theme=1"><script src="key-diagram-data.js?v=1"></script><script src="key-diagrams.js?v=1"></script><link rel="stylesheet" href="back-to-top.css?v=1&theme=1"><script defer src="back-to-top.js?v=1"></script><link rel="stylesheet" href="source-reading.css?v=1&theme=1"><script src="source-reading.js?v=1"></script><script src="review.js?v=6"></script><script src="lesson-training.js?v=8"></script><link rel="stylesheet" href="lesson-training.css?v=3&theme=1"><script src="common.js?v=6"></script><script defer src="catalog.js?v=6"></script><script defer src="records.js?v=6"></script><script defer src="sync.js?v=6"></script><!-- shared-study-header -->
 <style>/* Shared header. All rules are scoped to avoid changing lesson controls. */
-header.studyHead{display:block;position:relative;z-index:15;margin:0;padding:0;border:0;background:#133943;color:#fff;font:15px/1.4 system-ui,sans-serif;text-align:left}
+header.studyHead{display:block;position:relative;z-index:15;margin:0;padding:0;border:0;background:var(--theme-surface-133943,#133943);color:var(--theme-ink-ffffff,#fff);font:15px/1.4 system-ui,sans-serif;text-align:left}
 .studyHead *{box-sizing:border-box}
 .studyHead .headRow{width:100%;max-width:1260px;margin:auto;padding:0 3%;height:64px;display:flex;gap:16px;align-items:center;position:relative}
-.studyHead a,.studyHead button{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:0 10px;border:0;border-radius:8px;background:none;color:#e2f1ef;text-decoration:none;white-space:nowrap;font:500 15px/1.4 system-ui,sans-serif;min-height:38px;cursor:pointer}
-.studyHead .brand{font-weight:700;font-size:17px;letter-spacing:.02em;padding:0;margin-right:auto;color:#fff}
-.studyHead .brand svg{color:#9edbcf}
+.studyHead a,.studyHead button{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--theme-ink-e2f1ef,#e2f1ef);text-decoration:none;white-space:nowrap;font:500 15px/1.4 system-ui,sans-serif;min-height:38px;cursor:pointer}
+.studyHead .brand{font-weight:700;font-size:17px;letter-spacing:.02em;padding:0;margin-right:auto;color:var(--theme-ink-ffffff,#fff)}
+.studyHead .brand svg{color:var(--theme-ink-9edbcf,#9edbcf)}
 .studyHead .here,.studyHead .mobileLabel{display:none}
 .studyHead .navMenu,.studyHead .modules{display:flex;align-items:center;gap:4px}
-.studyHead a:hover,.studyHead button:hover,.studyHead button[aria-expanded=true]{background:#285059;color:#fff;text-decoration:none}
-.studyHead a[aria-current=page]:not(.brand){background:#d9f3eb;color:#0b5b51;font-weight:700}
-.studyHead a:focus-visible,.studyHead button:focus-visible{outline:3px solid #ffc978;outline-offset:1px}
-.studyHead button{border:1px solid #527078}
+.studyHead a:hover,.studyHead button:hover,.studyHead button[aria-expanded=true]{background:var(--theme-surface-285059,#285059);color:var(--theme-ink-ffffff,#fff);text-decoration:none}
+.studyHead a[aria-current=page]:not(.brand){background:var(--theme-surface-d9f3eb,#d9f3eb);color:var(--theme-ink-0b5b51,#0b5b51);font-weight:700}
+.studyHead a:focus-visible,.studyHead button:focus-visible{outline:3px solid var(--theme-accent-ffc978,#ffc978);outline-offset:1px}
+.studyHead button{border:1px solid var(--theme-line-527078,#527078)}
 .studyHead .quick,.studyHead .navMenu.open{border-radius:14px}
 .studyHead .quick{display:none}
-.studyHead .open .quick{display:grid;position:absolute;right:3%;top:calc(100% - 4px);width:220px;padding:7px;background:#fff;border:1px solid #d7e6e2;box-shadow:0 10px 30px #15394424}
-.studyHead .quick a{justify-content:flex-start;color:#125b55}
-.studyHead .quick a:hover{background:#e9f5f2}
-.studyHead .quick a:focus-visible{outline-color:#168474}
-.studyHead .quick a[aria-current=page]{background:#d9f3eb}
+.studyHead .open .quick{display:grid;position:absolute;right:3%;top:calc(100% - 4px);width:220px;padding:7px;background:var(--theme-surface-ffffff,#fff);border:1px solid var(--theme-line-d7e6e2,#d7e6e2);box-shadow:0 10px 30px var(--theme-shadow-15394424,#15394424)}
+.studyHead .quick a{justify-content:flex-start;color:var(--theme-ink-125b55,#125b55)}
+.studyHead .quick a:hover{background:var(--theme-surface-e9f5f2,#e9f5f2)}
+.studyHead .quick a:focus-visible{outline-color:var(--theme-accent-168474,#168474)}
+.studyHead .quick a[aria-current=page]{background:var(--theme-surface-d9f3eb,#d9f3eb)}
 @media(max-width:930px){
  .studyHead .headRow{height:54px;gap:10px;padding:0 14px}
  .studyHead .brand{font-size:15px;margin:0;letter-spacing:0}
- .studyHead .here{display:block;font-size:14px;font-weight:600;padding-left:10px;border-left:1px solid #67898a}
+ .studyHead .here{display:block;font-size:14px;font-weight:600;padding-left:10px;border-left:1px solid var(--theme-line-67898a,#67898a)}
  .studyHead button{margin-left:auto;font-size:14px;padding:0 9px}
  .studyHead .wideLabel,.studyHead .navMenu{display:none}
  .studyHead .mobileLabel{display:inline}
- .studyHead .navMenu.open{position:absolute;display:block;top:calc(100% - 2px);left:10px;right:10px;max-height:calc(100dvh - 68px);overflow:auto;padding:10px;background:white;box-shadow:0 12px 24px #102b3440;border:1px solid #d7e6e2}
+ .studyHead .navMenu.open{position:absolute;display:block;top:calc(100% - 2px);left:10px;right:10px;max-height:calc(100dvh - 68px);overflow:auto;padding:10px;background:var(--theme-surface-ffffff,white);box-shadow:0 12px 24px var(--theme-shadow-102b3440,#102b3440);border:1px solid var(--theme-line-d7e6e2,#d7e6e2)}
  .studyHead .modules,.studyHead .open .quick{display:grid;grid-template-columns:1fr 1fr;position:static;gap:4px;width:auto;box-shadow:none;border:none;padding:0}
- .studyHead .open .quick{border-top:1px solid #dbe5e2;padding-top:8px;margin-top:8px;border-radius:0}
- .studyHead .navMenu a{justify-content:flex-start;color:#145c56;font-size:14px;white-space:normal;padding:6px 9px}
- .studyHead .navMenu a:hover{background:#e9f5f2}
- .studyHead .navMenu a:focus-visible{outline-color:#168474}
+ .studyHead .open .quick{border-top:1px solid var(--theme-line-dbe5e2,#dbe5e2);padding-top:8px;margin-top:8px;border-radius:0}
+ .studyHead .navMenu a{justify-content:flex-start;color:var(--theme-ink-145c56,#145c56);font-size:14px;white-space:normal;padding:6px 9px}
+ .studyHead .navMenu a:hover{background:var(--theme-surface-e9f5f2,#e9f5f2)}
+ .studyHead .navMenu a:focus-visible{outline-color:var(--theme-accent-168474,#168474)}
 }
 @media(max-width:370px){
  .studyHead .headRow{gap:6px;padding:0 9px}
@@ -48,46 +48,46 @@ header.studyHead{display:block;position:relative;z-index:15;margin:0;padding:0;b
 
 /* Common form controls. Leave radio buttons, file inputs and checkboxes native. */
 :root{
- --field-line:#bdd2cd;--field-focus:#08776c;
+ --field-line:var(--theme-line-bdd2cd,#bdd2cd);--field-focus:var(--theme-accent-08776c,#08776c);
  --field-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%2314675f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
  --field-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23467370' stroke-width='1.7'%3E%3Ccircle cx='8.5' cy='8.5' r='5.9'/%3E%3Cpath d='m13 13 4.4 4.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E")
 }
 body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]){
  box-sizing:border-box;min-width:0;max-width:100%;height:44px;
  padding:0 12px;border:1px solid var(--field-line);border-radius:11px;
- background-color:#fff;color:#173d44;font:400 15px/1.4 system-ui,sans-serif;
- box-shadow:0 2px 3px #13394306;transition:border-color .15s,box-shadow .15s
+ background-color:var(--theme-surface-ffffff,#fff);color:var(--theme-ink-173d44,#173d44);font:400 15px/1.4 system-ui,sans-serif;
+ box-shadow:0 2px 3px var(--theme-shadow-13394306,#13394306);transition:border-color .15s,box-shadow .15s
 }
 body select,.filters select{
  appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;
- background:var(--field-arrow) right 10px center/17px no-repeat,#fff;
+ background:var(--field-arrow) right 10px center/17px no-repeat,var(--theme-surface-ffffff,#fff);
  padding:0 33px 0 12px
 }
 body .filters select{font-size:14px;padding:0 27px 0 10px;background-position:right 7px center}
 body input:not([type]),body input[type=search]{
- padding-left:38px;background:var(--field-search) 12px center/18px no-repeat,#fff
+ padding-left:38px;background:var(--field-search) 12px center/18px no-repeat,var(--theme-surface-ffffff,#fff)
 }
-body input::placeholder{color:#627978;opacity:1}
-body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]):hover{border-color:#609c93}
+body input::placeholder{color:var(--theme-ink-627978,#627978);opacity:1}
+body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]):hover{border-color:var(--theme-line-609c93,#609c93)}
 body :is(select,input:not([type]),input[type=text],input[type=search],input[type=password]):focus{
- outline:2px solid transparent;border-color:var(--field-focus);box-shadow:0 0 0 3px #0c796e24
+ outline:2px solid transparent;border-color:var(--field-focus);box-shadow:0 0 0 3px var(--theme-shadow-0c796e24,#0c796e24)
 }
-body select:disabled{background-color:#edf2f1;color:#6a7e7d;cursor:default}
+body select:disabled{background-color:var(--theme-surface-edf2f1,#edf2f1);color:var(--theme-ink-6a7e7d,#6a7e7d);cursor:default}
 body progress{
  display:block;box-sizing:border-box;appearance:none;-webkit-appearance:none;border:none;
  height:8px;width:100%;margin:9px 0 13px;border-radius:99px;overflow:hidden;
- background:#dce9e6;accent-color:#08776c;--fill:linear-gradient(90deg,#0c675f,#1c9c84)
+ background:var(--theme-surface-dce9e6,#dce9e6);accent-color:var(--theme-accent-08776c,#08776c);--fill:linear-gradient(90deg,var(--theme-paint-0c675f,#0c675f),var(--theme-paint-1c9c84,#1c9c84))
 }
-body progress::-webkit-progress-bar{background:#dce9e6;border-radius:99px}
+body progress::-webkit-progress-bar{background:var(--theme-surface-dce9e6,#dce9e6);border-radius:99px}
 body progress::-webkit-progress-value{background:var(--fill);border-radius:99px}
 body progress::-moz-progress-bar{background:var(--fill);border-radius:99px}
 #stats progress,.path progress{margin:6px 0 0;height:7px}
-#ring{box-shadow:0 0 0 5px #ffffff0d,inset 0 0 0 1px #ffffff20}
+#ring{box-shadow:0 0 0 5px var(--theme-shadow-ffffff0d,#ffffff0d),inset 0 0 0 1px var(--theme-shadow-ffffff20,#ffffff20)}
 .studyContent>nav{display:grid;align-items:center;gap:10px;grid-template-columns:minmax(110px,170px) minmax(0,1fr) auto auto}
 .studyContent>nav:has(#year){grid-template-columns:1.2fr 1.3fr 1fr 2fr auto}
 .studyContent>nav :is(select,input,button){width:100%;margin:0;max-width:100%;height:44px;box-sizing:border-box}
 .studyContent>nav button{padding:0 14px;font-size:15px}
-#num{font-size:14px;color:#28655e;white-space:nowrap}
+#num{font-size:14px;color:var(--theme-ink-28655e,#28655e);white-space:nowrap}
 @media(max-width:900px){
  .studyContent>nav:has(#year){grid-template-columns:repeat(3,minmax(0,1fr))}
  #query{grid-column:span 2}
@@ -122,7 +122,7 @@ body progress::-moz-progress-bar{background:var(--fill);border-radius:99px}
 </div></header>
 <script>;(()=>{
  const bar=document.getElementById('studyHead')
- const toggle=bar.querySelector('button'),menu=bar.querySelector('.navMenu')
+ const toggle=bar.querySelector('button[aria-controls=studyMenu]'),menu=bar.querySelector('.navMenu')
  const set=open=>{
   menu.classList.toggle('open',open)
   toggle.setAttribute('aria-expanded',String(open))
@@ -145,45 +145,45 @@ function pointNumberFilter(text){
 </script>
 <!-- /shared-study-header -->
 <main><aside><b>学习路线</b>　<small id="done"></small><progress aria-label="课程学习进度" max="25" id="meter"></progress><select id="jump" aria-label="选课"></select><div id="catalog"><input id="search" placeholder="搜索课名、章节或概念" aria-label="搜索课名、章节或概念"><div id="menu"></div></div></aside><section><article id="lesson"></article><footer>按学习顺序编排，课次与教材章号不同。概念依据第四版教材整理。图书馆案例、数字和随堂问题为教学示例，不计入历年题库。第25、26项属于教材外考纲要求，可在考点溯源自测页查阅。学习进度保存在当前浏览器。</footer></section></main>
-<link rel="stylesheet" href="practice.css?v=4"><script>const PracticeBank={"1-6.2.1":[["图书馆的哪项工作属于项目？",["每天清点归还图书","按日处理读者咨询","用三个月建成自助借书系统"],2,"建设有明确终点和独特成果，另两项是持续运营。",199],["一座大桥建了八年，仍属于临时性工作吗？",["不属于，超过一年即为运营","属于，有明确起点和终点","只有桥也短期使用才属于"],1,"临时性描述建设工作有终点，不限定工期长短。",199],["系统移交后仍使用十年，如何理解？",["项目已变成十年期项目","必须等系统报废才可结项","项目可以结束，成果继续使用"],2,"项目的持续时间与交付成果的使用寿命不同。",199]],"1-7.2.1":[["学校试接现有身份认证接口，主要验证什么？",["社会效益","技术可行性","经济可行性"],1,"试接检验现有技术能否支撑目标。",240],["比较系统五年维护费和节省的人工费，重点看什么？",["界面可用性","经济可行性","接口兼容性"],1,"费用与收益是经济评价的主要依据。",240],["系统能开发、经费也充足，但无人值守。还应重点核查什么？",["软件开发语言","运行保障条件","项目名称"],1,"建成后需要有人员和制度保障日常使用。",240]],"1-8.3":[["哪份文件正式授权项目经理开展项目工作？",["活动清单","测试报告","项目章程"],2,"章程确认项目成立并授予项目经理相应权限。",257],["谁通常负责签发项目章程？",["发起人或其他有权者","项目经理自行签发","随机选择的开发人员"],0,"授权应来自有权发起或批准项目的人。",257],["下列哪项更适合写入章程？",["项目成功标准","每个按钮的坐标","每位程序员明日的任务"],0,"章程确定高层级目标和边界，详细执行安排随后细化。",257]],"1-17.3.2":[["哪些人即使没有审批权也应纳入干系人识别？",["仅限财务审批人","使用预约功能的学生","仅限校级批准人"],1,"学生受到成果影响，审批权不是识别的必要条件。",522],["新增一个校区后，应该先做什么？",["等对方投诉再登记","识别新增的受影响群体","沿用原名单直到收尾"],1,"参与范围变化意味着干系人名单也需更新。",522],["馆长和保安关心的内容不同，怎样沟通更合适？",["按各自职责安排参与","只向馆长发送技术日志","对所有人隐藏规则"],0,"馆长决定规则，保安执行核验，所需信息不同。",522]],"1-9.1.1":[["“用户可以通过手机号取消预约”描述什么？",["产品范围","项目工期","项目成本"],0,"描述的是交付物能提供的功能。",287],["“团队对退订接口做压力测试”描述什么？",["项目范围中的工作","产品价格","用户的使用权限"],0,"测试是团队交付功能需要执行的任务。",287],["识别产品范围最直接的问题是什么？",["要花多少工时","谁来执行测试","交付物应具备哪些特性"],2,"产品范围看特性与功能，项目范围看为其交付开展的工作。",287]],"1-10.7.2":[["两条并行路线分别耗时8天和6天，全部结束后才上线。最短工期多少天？",["8","14","6"],0,"并行路线取较大值，不把工期相加。",332],["路线甲为4天加3天，乙为5天。只把乙缩到2天，工期变成几天？",["7","2","4"],0,"甲仍需7天，决定上线时点。",332],["甲原需7天，乙需5天，两路并行。甲缩短3天后，哪条决定完工？",["甲","两条相同","乙"],2,"甲变为4天，乙仍需5天，要重新比较路径。",332]],"1-11.6.2":[["计划完成12万元、实际完成价值9万元、支出10万元。EV是多少万元？",["10","9","12"],1,"EV（Earned Value，挣值）是实际已完成工作的批准预算价值，本题为9万元，与实际花费无关。",365],["EV为9万元，AC为10万元。成本偏差是多少？",["＋1万元","−1万元","−3万元"],1,"CV（Cost Variance，成本偏差）=EV−AC=9−10=−1万元；负数表明超支。",365],["PV为12万元，EV为9万元，SPI是多少？",["3","0.75","1.33"],1,"SPI（Schedule Performance Index，进度绩效指数）=EV/PV=9/12=0.75，无单位；表示已完工作量为计划的75%，不能单独判断关键路径。",365]],"1-12.2.1":[["开工前约定重复预约必须被拦截，属于什么过程？",["管理质量","控制质量","规划质量管理"],2,"先确定可验证的质量标准。",376],["审查开发组有没有按规定做代码评审，主要关注哪个过程？",["控制质量","管理质量","确认范围"],1,"检查的是过程执行情况，目的在改进流程。",376],["用两个账号同时争抢同一个座位并记录缺陷，属于什么过程？",["控制质量","制定章程","规划质量管理"],0,"直接测试成果是否合格。",376]],"1-13.3.2":[["在RACI中，负责实际编写测试报告的是哪个角色？",["R","A","I"],0,"R负责执行工作。",405],["验收方案需要征求学生代表意见。代表属于哪个角色？",["I","A","C"],2,"C为需要征询意见的人，I只需知会。",405],["按教材RACI原则，同一任务应设几位负最终责任的A？",["一位","无需设置","每位执行者都是A"],0,"每项任务只有一位A（Accountable，最终负责），R（Responsible，执行）可以有多人。",405]],"1-14.1.2":[["馆员把想法整理成流程图，这一步叫什么？",["解码","编码","反馈"],1,"编码把想法转换成可传递的符号或语言。",429],["学生误解了“闭馆前半小时”的含义，哪种做法最能发现误解？",["只核对发送成功","请他复述具体时间","把同一消息再发一次"],1,"反馈可以核对理解是否一致。",429],["视频会议中语音断续，在沟通模型中属于什么？",["解码","反馈","噪声"],2,"噪声会干扰信息的传递和理解。",429]],"1-15.1.1":[["供应商下周可能延误到货，当前属于什么？",["已发生的问题","威胁","已经实现的收益"],1,"负面事件尚未发生，仍是不确定性。",446],["设备昨天应到货却仍未送达，延期本身是什么？",["纯粹的未来风险","已经发生的问题","机会"],1,"原有风险已发生，需要处理并跟踪后续影响。",446],["校方可能提前开放测试场地，使项目提前完成，属于什么？",["缺陷","威胁","机会"],2,"可能带来正面影响的不确定事件是机会。",446]],"1-16.6.1":[["工作范围清晰，希望预先确定合同总额，优先考虑哪类？",["成本补偿合同","工料合同","固定总价合同"],2,"范围清楚时可以事先约定总价。",508],["维修按小时收费，具体工时未知，最接近哪种合同？",["工料合同","固定总价加经济价格调整合同","固定总价合同"],0,"单位费率固定，总额随实际投入变化。",508],["按约定报销合格实际成本并另付费用，属于什么类型？",["固定总价合同","成本补偿合同","固定单价采购现货"],1,"报销实际成本是区分这一类型的线索。",508]],"1-8.8":[["基准已定，用户希望临时增加签到功能，第一步应怎样做？",["立刻修改正式基准","直接上线","记录请求并澄清需求"],2,"先登记并明确变化内容，再评估影响。",277],["谁能决定是否批准变更？",["任何提出请求的人","变更程序指定的有权人员或机构","所有测试员都可以"],1,"要按照项目约定的审批权限处理。",277],["变更已批准并完成开发，下一步应注意什么？",["验证实施结果并更新记录","不复核就关闭","删除原来的申请"],0,"获批不代表已正确实施，还要验证。",277]],"1-19.1.4":[["已正式批准并作为比较依据的版本叫什么？",["会议议题","基线","草稿"],1,"批准和作为比较依据是判断基线的关键。",575],["安装包名叫最终版，怎样确认它是批准发布的版本？",["看谁最后发来","核对受控版本标识与发布记录","只看文件名"],1,"文件名无法证明审批状态。",575],["验收通过1.2版，现场却装了1.1版。应优先核查什么？",["营销渠道","需求访谈人数","配置项与批准基线的一致性"],2,"实际安装项与受控记录不符合。",575]],"1-18.6.1":[["哪一项最能说明预约系统创造了预期业务收益？",["代码行数增加","同条件下平均等待时间缩短","项目会议变多"],1,"业务目标是减少排队，指标应直接反映目标。",555],["系统上线与学生实际采用之间有什么关系？",["上线前已有全部收益","上线即证明所有人满意","上线是交付，采用情况还需观察"],2,"成果可用后还要追踪实际使用效果。",555],["如何更公平地比较排队时长？",["拿暑假对比考试周","比较前后相近考试周的同一时段","只问一个开发人员"],1,"控制高峰时段等差异可降低误判。",555]],"1-20.1.1":[["预约、身份和门禁项目需统一协调才能实现跨馆签到，适合什么管理？",["项目集管理","单纯值班管理","仅做设备盘点"],0,"关联组件共同产生单独管理难以取得的收益。",587],["学校决定优先投资图书馆还是体育馆，属于哪类决策？",["设备维修排班","项目组合的战略取舍","测试用例设计"],1,"按战略对投入排序是组合管理的重点。",587],["两项目共用一名工程师，足以判定它们构成项目集吗？",["还需看关联和共同收益","只要人员重合即可","只要工期相同即可"],0,"共享资源本身不能证明项目集的协同收益。",587]],"1-1.1.1":[["“38”增加哪项信息后最能帮助学生决定是否前往图书馆？",["数字显示的字体","显示屏的尺寸","今天十点一楼剩余座位数"],2,"要知道数字指什么、何时有效。",17],["昨天的座位数完全真实，今天却不适合直接使用，主要缺什么？",["真实性","数字精度","时效性"],2,"数据反映的时间已经过期。",17],["当前空位明明是18个，屏幕显示80个，主要问题是什么？",["记录频率","准确性","展示速度"],1,"显示内容与事实不符。",17]],"1-2.2.2":[["学校租用虚拟机，自行安装系统环境，属于哪类服务？",["PaaS","IaaS","SaaS"],1,"供应商主要提供基础计算资源。",66],["团队写代码，供应商托管应用运行环境，属于哪类服务？",["SaaS","PaaS","IaaS"],1,"开发者管理自己的应用，平台承担运行环境。",66],["学校直接订阅现成预约软件，最接近什么模式？",["SaaS","IaaS","PaaS"],0,"用户直接使用软件成品。",66]],"1-3.1.1":[["校方规定信息化投资的审批权归谁，这属于什么？",["日常运维","IT治理","软件测试"],1,"决策权与问责关系属于治理。",82],["排定今晚值班表属于什么？",["战略治理","投资组合选择","日常管理"],2,"具体安排资源落实既定要求属于管理。",82],["检查信息化投资是否持续支持学校战略，最接近哪项？",["设备配置","程序编码","治理监督"],2,"核对战略方向和投资成果是治理层关注的内容。",82]],"1-4.1.4":[["系统突然无法访问，先切换备用服务器恢复服务，属于什么？",["年度预算规划","事件管理","问题管理中的根因分析"],1,"眼前目标是迅速恢复可用状态。",115],["同一故障反复出现，需要定位共同根因，重点是什么？",["仅发布停机通知","问题管理","仅登记工单"],1,"问题管理着眼于找出原因和减少复发。",115],["重启后用户能登录，能否断定缺陷已消除？",["尚需核验根因是否解决","只要重启一次就可永久关闭","一定已经修复"],0,"服务恢复与根因消除是不同结果。",115]],"1-5.1.2":[["下列哪项是功能需求？",["月可用率达到99%","响应时间小于2秒","支持用户取消预约"],2,"功能描述系统能够执行的操作。",146],["哪个要求最便于直接验证？",["查询体验要好","速度尽量快","100人并发查询时95%的请求在2秒内返回"],2,"同时规定负载、比例和时间阈值，便于验收。",146],["把“系统要稳定”改成可测要求，应先补充什么？",["开发人员姓名","产品宣传文案","观察周期和可用率阈值"],2,"要能按明确口径测量。",146]],"1-21.1.1":[["今天投入200元，年利率5%，一年末本利和是多少？",["210元","205元","190元"],0,"200×1.05＝210。",622],["一年后能收到110元，年折现率10%，今天相当于多少？",["100元","121元","99元"],0,"现值＝110÷1.1。",622],["本金100元，年复利10%，两年末是多少？",["110元","121元","120元"],1,"每年利息滚入下一年的本金，100×1.1²＝121。",622]],"1-22.1.1":[["校方想让更多学生获得座位，哪个指标更贴近战略目标？",["成功获得座位的学生比例","代码提交次数","开发日报页数"],0,"指标应体现目标人群获得的实际效果。",656],["预算不足，学校按长期目标筛选项目，体现什么？",["代码复审","战略取舍","故障定位"],1,"资金分配要体现目标优先级。",656],["十项功能全部交付，怎样进一步判断战略是否落实？",["比较上线前后业务指标","只统计开发人数","只检查版本号"],0,"要用业务结果验证贡献。",656]],"1-23.2.1":[["从提交到确认共三步，依次耗时1、2、5分钟，总耗时是多少？",["8分钟","3分钟","5分钟"],0,"顺序执行的时间相加。",696],["核验节省1分钟，交接等待却增加3分钟，总时间如何变化？",["增加2分钟","保持不变","减少1分钟"],0,"端到端时间变化为−1＋3＝2分钟。",696],["确认请求经常在部门之间滞留，应优先核查什么？",["表格颜色","交接条件和责任人","单个岗位的工龄"],1,"定位等待环节，核查接口规则和责任。",696]],"1-24.1.5":[["项目收到一张插画文件，能直接断定取得全部著作权吗？",["收到文件就拥有全部权利","文件越清晰权利越完整","还需核实权利归属和授权"],2,"文件交付本身不能说明全部权利的归属。",733],["检查预约页的著作权情况，哪种做法更合适？",["只登记网站名称","只问开发人员数量","分别核对代码、插画和手册来源"],2,"不同作品的创作主体和授权范围可能不同。",733],["准备将原本用于手册的插画放到网页，先检查什么？",["网页加载时间","授权范围是否包括拟使用方式","图片文件大小"],1,"题目考查使用行为是否落在许可范围内。",733]]}</script><script src="exam-data.js?v=1"></script><script src="practice.js?v=7"></script><link rel="stylesheet" href="visuals.css"><script src="visuals.js"></script><!-- guide-map --><style>#lesson .gMap{margin:20px 0;line-height:1.75;color:#193d45;text-align:left;overflow-wrap:anywhere}
+<link rel="stylesheet" href="practice.css?v=4&theme=1"><script>const PracticeBank={"1-6.2.1":[["图书馆的哪项工作属于项目？",["每天清点归还图书","按日处理读者咨询","用三个月建成自助借书系统"],2,"建设有明确终点和独特成果，另两项是持续运营。",199],["一座大桥建了八年，仍属于临时性工作吗？",["不属于，超过一年即为运营","属于，有明确起点和终点","只有桥也短期使用才属于"],1,"临时性描述建设工作有终点，不限定工期长短。",199],["系统移交后仍使用十年，如何理解？",["项目已变成十年期项目","必须等系统报废才可结项","项目可以结束，成果继续使用"],2,"项目的持续时间与交付成果的使用寿命不同。",199]],"1-7.2.1":[["学校试接现有身份认证接口，主要验证什么？",["社会效益","技术可行性","经济可行性"],1,"试接检验现有技术能否支撑目标。",240],["比较系统五年维护费和节省的人工费，重点看什么？",["界面可用性","经济可行性","接口兼容性"],1,"费用与收益是经济评价的主要依据。",240],["系统能开发、经费也充足，但无人值守。还应重点核查什么？",["软件开发语言","运行保障条件","项目名称"],1,"建成后需要有人员和制度保障日常使用。",240]],"1-8.3":[["哪份文件正式授权项目经理开展项目工作？",["活动清单","测试报告","项目章程"],2,"章程确认项目成立并授予项目经理相应权限。",257],["谁通常负责签发项目章程？",["发起人或其他有权者","项目经理自行签发","随机选择的开发人员"],0,"授权应来自有权发起或批准项目的人。",257],["下列哪项更适合写入章程？",["项目成功标准","每个按钮的坐标","每位程序员明日的任务"],0,"章程确定高层级目标和边界，详细执行安排随后细化。",257]],"1-17.3.2":[["哪些人即使没有审批权也应纳入干系人识别？",["仅限财务审批人","使用预约功能的学生","仅限校级批准人"],1,"学生受到成果影响，审批权不是识别的必要条件。",522],["新增一个校区后，应该先做什么？",["等对方投诉再登记","识别新增的受影响群体","沿用原名单直到收尾"],1,"参与范围变化意味着干系人名单也需更新。",522],["馆长和保安关心的内容不同，怎样沟通更合适？",["按各自职责安排参与","只向馆长发送技术日志","对所有人隐藏规则"],0,"馆长决定规则，保安执行核验，所需信息不同。",522]],"1-9.1.1":[["“用户可以通过手机号取消预约”描述什么？",["产品范围","项目工期","项目成本"],0,"描述的是交付物能提供的功能。",287],["“团队对退订接口做压力测试”描述什么？",["项目范围中的工作","产品价格","用户的使用权限"],0,"测试是团队交付功能需要执行的任务。",287],["识别产品范围最直接的问题是什么？",["要花多少工时","谁来执行测试","交付物应具备哪些特性"],2,"产品范围看特性与功能，项目范围看为其交付开展的工作。",287]],"1-10.7.2":[["两条并行路线分别耗时8天和6天，全部结束后才上线。最短工期多少天？",["8","14","6"],0,"并行路线取较大值，不把工期相加。",332],["路线甲为4天加3天，乙为5天。只把乙缩到2天，工期变成几天？",["7","2","4"],0,"甲仍需7天，决定上线时点。",332],["甲原需7天，乙需5天，两路并行。甲缩短3天后，哪条决定完工？",["甲","两条相同","乙"],2,"甲变为4天，乙仍需5天，要重新比较路径。",332]],"1-11.6.2":[["计划完成12万元、实际完成价值9万元、支出10万元。EV是多少万元？",["10","9","12"],1,"EV（Earned Value，挣值）是实际已完成工作的批准预算价值，本题为9万元，与实际花费无关。",365],["EV为9万元，AC为10万元。成本偏差是多少？",["＋1万元","−1万元","−3万元"],1,"CV（Cost Variance，成本偏差）=EV−AC=9−10=−1万元；负数表明超支。",365],["PV为12万元，EV为9万元，SPI是多少？",["3","0.75","1.33"],1,"SPI（Schedule Performance Index，进度绩效指数）=EV/PV=9/12=0.75，无单位；表示已完工作量为计划的75%，不能单独判断关键路径。",365]],"1-12.2.1":[["开工前约定重复预约必须被拦截，属于什么过程？",["管理质量","控制质量","规划质量管理"],2,"先确定可验证的质量标准。",376],["审查开发组有没有按规定做代码评审，主要关注哪个过程？",["控制质量","管理质量","确认范围"],1,"检查的是过程执行情况，目的在改进流程。",376],["用两个账号同时争抢同一个座位并记录缺陷，属于什么过程？",["控制质量","制定章程","规划质量管理"],0,"直接测试成果是否合格。",376]],"1-13.3.2":[["在RACI中，负责实际编写测试报告的是哪个角色？",["R","A","I"],0,"R负责执行工作。",405],["验收方案需要征求学生代表意见。代表属于哪个角色？",["I","A","C"],2,"C为需要征询意见的人，I只需知会。",405],["按教材RACI原则，同一任务应设几位负最终责任的A？",["一位","无需设置","每位执行者都是A"],0,"每项任务只有一位A（Accountable，最终负责），R（Responsible，执行）可以有多人。",405]],"1-14.1.2":[["馆员把想法整理成流程图，这一步叫什么？",["解码","编码","反馈"],1,"编码把想法转换成可传递的符号或语言。",429],["学生误解了“闭馆前半小时”的含义，哪种做法最能发现误解？",["只核对发送成功","请他复述具体时间","把同一消息再发一次"],1,"反馈可以核对理解是否一致。",429],["视频会议中语音断续，在沟通模型中属于什么？",["解码","反馈","噪声"],2,"噪声会干扰信息的传递和理解。",429]],"1-15.1.1":[["供应商下周可能延误到货，当前属于什么？",["已发生的问题","威胁","已经实现的收益"],1,"负面事件尚未发生，仍是不确定性。",446],["设备昨天应到货却仍未送达，延期本身是什么？",["纯粹的未来风险","已经发生的问题","机会"],1,"原有风险已发生，需要处理并跟踪后续影响。",446],["校方可能提前开放测试场地，使项目提前完成，属于什么？",["缺陷","威胁","机会"],2,"可能带来正面影响的不确定事件是机会。",446]],"1-16.6.1":[["工作范围清晰，希望预先确定合同总额，优先考虑哪类？",["成本补偿合同","工料合同","固定总价合同"],2,"范围清楚时可以事先约定总价。",508],["维修按小时收费，具体工时未知，最接近哪种合同？",["工料合同","固定总价加经济价格调整合同","固定总价合同"],0,"单位费率固定，总额随实际投入变化。",508],["按约定报销合格实际成本并另付费用，属于什么类型？",["固定总价合同","成本补偿合同","固定单价采购现货"],1,"报销实际成本是区分这一类型的线索。",508]],"1-8.8":[["基准已定，用户希望临时增加签到功能，第一步应怎样做？",["立刻修改正式基准","直接上线","记录请求并澄清需求"],2,"先登记并明确变化内容，再评估影响。",277],["谁能决定是否批准变更？",["任何提出请求的人","变更程序指定的有权人员或机构","所有测试员都可以"],1,"要按照项目约定的审批权限处理。",277],["变更已批准并完成开发，下一步应注意什么？",["验证实施结果并更新记录","不复核就关闭","删除原来的申请"],0,"获批不代表已正确实施，还要验证。",277]],"1-19.1.4":[["已正式批准并作为比较依据的版本叫什么？",["会议议题","基线","草稿"],1,"批准和作为比较依据是判断基线的关键。",575],["安装包名叫最终版，怎样确认它是批准发布的版本？",["看谁最后发来","核对受控版本标识与发布记录","只看文件名"],1,"文件名无法证明审批状态。",575],["验收通过1.2版，现场却装了1.1版。应优先核查什么？",["营销渠道","需求访谈人数","配置项与批准基线的一致性"],2,"实际安装项与受控记录不符合。",575]],"1-18.6.1":[["哪一项最能说明预约系统创造了预期业务收益？",["代码行数增加","同条件下平均等待时间缩短","项目会议变多"],1,"业务目标是减少排队，指标应直接反映目标。",555],["系统上线与学生实际采用之间有什么关系？",["上线前已有全部收益","上线即证明所有人满意","上线是交付，采用情况还需观察"],2,"成果可用后还要追踪实际使用效果。",555],["如何更公平地比较排队时长？",["拿暑假对比考试周","比较前后相近考试周的同一时段","只问一个开发人员"],1,"控制高峰时段等差异可降低误判。",555]],"1-20.1.1":[["预约、身份和门禁项目需统一协调才能实现跨馆签到，适合什么管理？",["项目集管理","单纯值班管理","仅做设备盘点"],0,"关联组件共同产生单独管理难以取得的收益。",587],["学校决定优先投资图书馆还是体育馆，属于哪类决策？",["设备维修排班","项目组合的战略取舍","测试用例设计"],1,"按战略对投入排序是组合管理的重点。",587],["两项目共用一名工程师，足以判定它们构成项目集吗？",["还需看关联和共同收益","只要人员重合即可","只要工期相同即可"],0,"共享资源本身不能证明项目集的协同收益。",587]],"1-1.1.1":[["“38”增加哪项信息后最能帮助学生决定是否前往图书馆？",["数字显示的字体","显示屏的尺寸","今天十点一楼剩余座位数"],2,"要知道数字指什么、何时有效。",17],["昨天的座位数完全真实，今天却不适合直接使用，主要缺什么？",["真实性","数字精度","时效性"],2,"数据反映的时间已经过期。",17],["当前空位明明是18个，屏幕显示80个，主要问题是什么？",["记录频率","准确性","展示速度"],1,"显示内容与事实不符。",17]],"1-2.2.2":[["学校租用虚拟机，自行安装系统环境，属于哪类服务？",["PaaS","IaaS","SaaS"],1,"供应商主要提供基础计算资源。",66],["团队写代码，供应商托管应用运行环境，属于哪类服务？",["SaaS","PaaS","IaaS"],1,"开发者管理自己的应用，平台承担运行环境。",66],["学校直接订阅现成预约软件，最接近什么模式？",["SaaS","IaaS","PaaS"],0,"用户直接使用软件成品。",66]],"1-3.1.1":[["校方规定信息化投资的审批权归谁，这属于什么？",["日常运维","IT治理","软件测试"],1,"决策权与问责关系属于治理。",82],["排定今晚值班表属于什么？",["战略治理","投资组合选择","日常管理"],2,"具体安排资源落实既定要求属于管理。",82],["检查信息化投资是否持续支持学校战略，最接近哪项？",["设备配置","程序编码","治理监督"],2,"核对战略方向和投资成果是治理层关注的内容。",82]],"1-4.1.4":[["系统突然无法访问，先切换备用服务器恢复服务，属于什么？",["年度预算规划","事件管理","问题管理中的根因分析"],1,"眼前目标是迅速恢复可用状态。",115],["同一故障反复出现，需要定位共同根因，重点是什么？",["仅发布停机通知","问题管理","仅登记工单"],1,"问题管理着眼于找出原因和减少复发。",115],["重启后用户能登录，能否断定缺陷已消除？",["尚需核验根因是否解决","只要重启一次就可永久关闭","一定已经修复"],0,"服务恢复与根因消除是不同结果。",115]],"1-5.1.2":[["下列哪项是功能需求？",["月可用率达到99%","响应时间小于2秒","支持用户取消预约"],2,"功能描述系统能够执行的操作。",146],["哪个要求最便于直接验证？",["查询体验要好","速度尽量快","100人并发查询时95%的请求在2秒内返回"],2,"同时规定负载、比例和时间阈值，便于验收。",146],["把“系统要稳定”改成可测要求，应先补充什么？",["开发人员姓名","产品宣传文案","观察周期和可用率阈值"],2,"要能按明确口径测量。",146]],"1-21.1.1":[["今天投入200元，年利率5%，一年末本利和是多少？",["210元","205元","190元"],0,"200×1.05＝210。",622],["一年后能收到110元，年折现率10%，今天相当于多少？",["100元","121元","99元"],0,"现值＝110÷1.1。",622],["本金100元，年复利10%，两年末是多少？",["110元","121元","120元"],1,"每年利息滚入下一年的本金，100×1.1²＝121。",622]],"1-22.1.1":[["校方想让更多学生获得座位，哪个指标更贴近战略目标？",["成功获得座位的学生比例","代码提交次数","开发日报页数"],0,"指标应体现目标人群获得的实际效果。",656],["预算不足，学校按长期目标筛选项目，体现什么？",["代码复审","战略取舍","故障定位"],1,"资金分配要体现目标优先级。",656],["十项功能全部交付，怎样进一步判断战略是否落实？",["比较上线前后业务指标","只统计开发人数","只检查版本号"],0,"要用业务结果验证贡献。",656]],"1-23.2.1":[["从提交到确认共三步，依次耗时1、2、5分钟，总耗时是多少？",["8分钟","3分钟","5分钟"],0,"顺序执行的时间相加。",696],["核验节省1分钟，交接等待却增加3分钟，总时间如何变化？",["增加2分钟","保持不变","减少1分钟"],0,"端到端时间变化为−1＋3＝2分钟。",696],["确认请求经常在部门之间滞留，应优先核查什么？",["表格颜色","交接条件和责任人","单个岗位的工龄"],1,"定位等待环节，核查接口规则和责任。",696]],"1-24.1.5":[["项目收到一张插画文件，能直接断定取得全部著作权吗？",["收到文件就拥有全部权利","文件越清晰权利越完整","还需核实权利归属和授权"],2,"文件交付本身不能说明全部权利的归属。",733],["检查预约页的著作权情况，哪种做法更合适？",["只登记网站名称","只问开发人员数量","分别核对代码、插画和手册来源"],2,"不同作品的创作主体和授权范围可能不同。",733],["准备将原本用于手册的插画放到网页，先检查什么？",["网页加载时间","授权范围是否包括拟使用方式","图片文件大小"],1,"题目考查使用行为是否落在许可范围内。",733]]}</script><script src="exam-data.js?v=1"></script><script src="practice.js?v=7"></script><link rel="stylesheet" href="visuals.css?theme=1"><script src="visuals.js"></script><!-- guide-map --><style>#lesson .gMap{margin:20px 0;line-height:1.75;color:var(--theme-ink-193d45,#193d45);text-align:left;overflow-wrap:anywhere}
 #lesson .gMap h2{font-size:21px;margin:0 0 6px}
 #lesson .gMap p{margin:6px 0 12px}
-.gPanel{border-radius:15px;background:#edf6f3;padding:clamp(12px,2vw,22px)}
+.gPanel{border-radius:15px;background:var(--theme-surface-edf6f3,#edf6f3);padding:clamp(12px,2vw,22px)}
 .gPanel>strong{font-size:18px}
-#lesson .gMap small{display:block;font-size:13px;color:#4b696b;margin:5px 0 11px}
+#lesson .gMap small{display:block;font-size:13px;color:var(--theme-ink-4b696b,#4b696b);margin:5px 0 11px}
 .gBranches{display:grid;gap:7px}
-#lesson .gBranches button{margin:0;display:grid;width:100%;grid-template-columns:minmax(0,1fr) 16px minmax(78px,30%);gap:7px;align-items:center;white-space:normal;text-align:left;border:1px solid #c5dcd6;padding:10px 12px;color:#22464c;background:white;font-size:15px;line-height:1.55;border-radius:10px}
-#lesson .gBranches button b{color:#076657;font-size:inherit}
-#lesson .gBranches button[aria-pressed=true]{background:#105f58;color:white;border-color:#105f58}
-#lesson .gBranches button[aria-pressed=true] b{color:white}
-#lesson .gBranches button:focus-visible{outline:3px solid #dc942f;outline-offset:1px}
-.gReason{background:#fff;padding:13px 15px;border-radius:10px;margin-top:12px}
+#lesson .gBranches button{margin:0;display:grid;width:100%;grid-template-columns:minmax(0,1fr) 16px minmax(78px,30%);gap:7px;align-items:center;white-space:normal;text-align:left;border:1px solid var(--theme-line-c5dcd6,#c5dcd6);padding:10px 12px;color:var(--theme-ink-22464c,#22464c);background:var(--theme-surface-ffffff,white);font-size:15px;line-height:1.55;border-radius:10px}
+#lesson .gBranches button b{color:var(--theme-ink-076657,#076657);font-size:inherit}
+#lesson .gBranches button[aria-pressed=true]{background:var(--theme-surface-105f58,#105f58);color:var(--theme-ink-ffffff,white);border-color:var(--theme-line-105f58,#105f58)}
+#lesson .gBranches button[aria-pressed=true] b{color:var(--theme-ink-ffffff,white)}
+#lesson .gBranches button:focus-visible{outline:3px solid var(--theme-accent-dc942f,#dc942f);outline-offset:1px}
+.gReason{background:var(--theme-surface-ffffff,#fff);padding:13px 15px;border-radius:10px;margin-top:12px}
 #lesson .gReason p{margin:5px 0 0}
 .gBar{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.5em;align-items:center;gap:6px;font-size:14px;margin-bottom:6px}
-.gBar>div{background:#e5eeed;border-radius:4px}
-.gBar>div>div{height:13px;background:#11776a;border-radius:4px}
-.gBar:last-of-type>div>div{background:#ce7824}
-.gFrame{border:2px solid #187868;border-radius:10px;text-align:center;padding:9px;background:#dff1ea;font-size:14px}
-.gInside{margin:7px;padding:8px;border:1px solid #52958f;background:white;border-radius:7px}
-.gFrame.inside{background:white}
-.gFrame.inside .gInside{background:#11665f;color:white}
+.gBar>div{background:var(--theme-surface-e5eeed,#e5eeed);border-radius:4px}
+.gBar>div>div{height:13px;background:var(--theme-surface-11776a,#11776a);border-radius:4px}
+.gBar:last-of-type>div>div{background:var(--theme-surface-ce7824,#ce7824)}
+.gFrame{border:2px solid var(--theme-line-187868,#187868);border-radius:10px;text-align:center;padding:9px;background:var(--theme-surface-dff1ea,#dff1ea);font-size:14px}
+.gInside{margin:7px;padding:8px;border:1px solid var(--theme-line-52958f,#52958f);background:var(--theme-surface-ffffff,white);border-radius:7px}
+.gFrame.inside{background:var(--theme-surface-ffffff,white)}
+.gFrame.inside .gInside{background:var(--theme-surface-11665f,#11665f);color:var(--theme-ink-ffffff,white)}
 .gStrip{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:14px;font-weight:600;margin:0 0 10px}
-.gStrip span{flex:1;border-radius:8px;padding:6px;background:#def1ec}
+.gStrip span{flex:1;border-radius:8px;padding:6px;background:var(--theme-surface-def1ec,#def1ec)}
 .gStrip span+span{position:relative;margin-left:15px}
 .gStrip span+span:before{content:"→";position:absolute;left:-17px;top:50%;transform:translateY(-50%)}
-.gLimit{margin:12px 0;padding:12px 15px;background:#fff5e0;border-left:4px solid #d69224;border-radius:0 9px 9px 0}
-.gLimit b{color:#8f500f}
-.gRef blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid #47968c;background:#f5f8f6}
+.gLimit{margin:12px 0;padding:12px 15px;background:var(--theme-surface-fff5e0,#fff5e0);border-left:4px solid var(--theme-line-d69224,#d69224);border-radius:0 9px 9px 0}
+.gLimit b{color:var(--theme-ink-8f500f,#8f500f)}
+.gRef blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid var(--theme-line-47968c,#47968c);background:var(--theme-surface-f5f8f6,#f5f8f6)}
 @media(max-width:430px){#lesson .gBranches button{padding:9px 8px;gap:4px;font-size:14px}.gReason{padding:10px}.gStrip{font-size:13px}.gBar{font-size:13px}}
 #lesson .gTerms{margin:0 0 18px;padding:0;border:0;background:none}
 #lesson .gTerms h2{font-size:20px;line-height:1.45}
-#lesson .gTerms dl{padding:0 16px;margin:10px 0;border:1px solid #cddfd9;border-radius:14px;background:#fbfdfc}
+#lesson .gTerms dl{padding:0 16px;margin:10px 0;border:1px solid var(--theme-line-cddfd9,#cddfd9);border-radius:14px;background:var(--theme-surface-fbfdfc,#fbfdfc)}
 .gTerms dl>div{padding:13px 0}
-.gTerms dl>div+div{border-top:1px solid #dbe9e5}
-.gTerms dt{display:flex;gap:9px;align-items:baseline;font-size:18px;color:#124a45;line-height:1.5}
-.gTerms dt span{background:#12665f;color:white;text-align:center;border-radius:7px;flex:none;width:24px;line-height:24px;font-size:14px;font-weight:700}
+.gTerms dl>div+div{border-top:1px solid var(--theme-line-dbe9e5,#dbe9e5)}
+.gTerms dt{display:flex;gap:9px;align-items:baseline;font-size:18px;color:var(--theme-ink-124a45,#124a45);line-height:1.5}
+.gTerms dt span{background:var(--theme-surface-12665f,#12665f);color:var(--theme-ink-ffffff,white);text-align:center;border-radius:7px;flex:none;width:24px;line-height:24px;font-size:14px;font-weight:700}
 .gTerms dd{margin:5px 0 0 33px;font-size:16px;line-height:1.7}
-#lesson .gTerms .gKey,.gTerms .gCue{color:#086457;font-weight:600}
+#lesson .gTerms .gKey,.gTerms .gCue{color:var(--theme-ink-086457,#086457);font-weight:600}
 .gTerms .gCue{font-size:15px}
 @media(max-width:520px){#lesson .gTerms dl{padding:0 12px}.gTerms dd{margin-left:0}.gTerms dt{font-size:17px}}
 </style><script>const GuideMap=(()=>{
@@ -285,7 +285,7 @@ function pointNumberFilter(text){
  }
  return {mount}
 })()
-</script><!-- /guide-map --><!-- 教材补充模块开始 --><link rel="stylesheet" href="supplements.css?v=1"><script src="supplement-intro.js?v=2"></script><!-- 教材补充模块结束 -->
+</script><!-- /guide-map --><!-- 教材补充模块开始 --><link rel="stylesheet" href="supplements.css?v=1&theme=1"><script src="supplement-intro.js?v=2"></script><!-- 教材补充模块结束 -->
 <script>const readState=(key,def={})=>{try{return JSON.parse(studyStorage.getItem(key))||def}catch{return def}}
 function visit(key,id){let m=readState(key);if(!m[id]){m[id]=true;try{studyStorage.setItem(key,JSON.stringify(m))}catch{}}return m}
 function studyState(done,opened){return done?'已学完':opened?'学习中':'未开始'}

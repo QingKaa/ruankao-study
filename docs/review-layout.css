@@ -4,14 +4,14 @@
 .reviewPage #hero p{margin:6px 0 0}
 .reviewPage #hero .reviewSummary{font-weight:600;margin-top:12px;overflow-wrap:anywhere}
 .reviewPage .reviewAnchors{width:100%;margin:16px 0;padding:6px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.reviewAnchors a{padding:6px 12px;border:1px solid #c4d9d2;border-radius:9px;background:#fff;font-weight:600;font-size:14px}
-.reviewAnchors a:hover{background:#e3f2ed;border-color:#80b2a8;text-decoration:none}
+.reviewAnchors a{padding:6px 12px;border:1px solid var(--theme-line-c4d9d2,#c4d9d2);border-radius:9px;background:var(--theme-surface-ffffff,#fff);font-weight:600;font-size:14px}
+.reviewAnchors a:hover{background:var(--theme-surface-e3f2ed,#e3f2ed);border-color:var(--theme-line-80b2a8,#80b2a8);text-decoration:none}
 .reviewGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
 .reviewPrimary,.reviewAside{display:grid;gap:16px;min-width:0}
 .reviewCard{min-width:0;overflow-wrap:anywhere;scroll-margin-top:16px}
 .reviewCard h2{margin:0 0 10px;line-height:1.45}
 .reviewCard p{margin:6px 0 12px}
-.reviewCard small{color:#50686a}
+.reviewCard small{color:var(--theme-ink-50686a,#50686a)}
 .reviewCard .recall-task h3{margin:10px 0}
 .reviewWide{margin-top:16px}
 .reviewCardHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
@@ -19,7 +19,7 @@
 .reviewCardHead label{display:flex;align-items:center;gap:8px}
 .reviewList{margin:12px 0 0;padding:0;list-style:none}
 #reviewTasks{list-style:decimal;padding-left:22px}
-.reviewList>li{padding:11px 0;border-top:1px solid #e3ebe6;line-height:1.55}
+.reviewList>li{padding:11px 0;border-top:1px solid var(--theme-line-e3ebe6,#e3ebe6);line-height:1.55}
 .reviewList>li>a{font-weight:600}
 .reviewList li small{display:block;margin-top:4px}
 .reviewList li details{margin:6px 0 0}
@@ -28,9 +28,9 @@
 .review-settings label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .review-settings :is(input,select,button){width:100%;min-width:0}
 #settingsStatus:empty,#recallStatus:empty{display:none}
-#settingsStatus{color:#08645d;font-size:14px}
+#settingsStatus{color:var(--theme-ink-08645d,#08645d);font-size:14px}
 .reviewPage .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.reviewPage .card{border:1px solid #d9e4e0;border-radius:11px;background:#f5faf8;padding:12px;min-width:0}
+.reviewPage .card{border:1px solid var(--theme-line-d9e4e0,#d9e4e0);border-radius:11px;background:var(--theme-surface-f5faf8,#f5faf8);padding:12px;min-width:0}
 .reviewPage .card a{font-weight:700}
 .reviewPage .card p{font-size:14px;margin:6px 0}
 .reviewPage .card small{display:block;font-size:12px;line-height:1.5}
@@ -40,7 +40,7 @@
 .reviewPage #reviewBackup .buttons label{display:grid;gap:4px;min-width:0;font-size:14px}
 .reviewPage #importTraining{max-width:100%;min-width:0;overflow:hidden}
 .reviewPage button:disabled{opacity:.48;cursor:not-allowed}
-.reviewPage :is(a,button,summary):focus-visible{outline:3px solid #78bbb0;outline-offset:2px}
+.reviewPage :is(a,button,summary):focus-visible{outline:3px solid var(--theme-accent-78bbb0,#78bbb0);outline-offset:2px}
 @media(max-width:840px){
  .reviewGrid{grid-template-columns:minmax(0,1fr);gap:14px}
  .reviewPrimary,.reviewAside{gap:14px}

@@ -1,72 +1,72 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>计算专项 · 信息系统项目管理师</title>
-<link rel="stylesheet" href="site.css?v=2">
+<title>计算专项 · 信息系统项目管理师</title><script src="study-theme.js?v=1"></script><link rel="stylesheet" href="study-theme.css?v=1">
+<link rel="stylesheet" href="site.css?v=2&theme=1">
 <style>
-.calcMain{max-width:1100px;width:min(1080px,94%);margin:24px auto 60px;color:#173942}
-.calcHero{background:linear-gradient(115deg,#123945,#105955);color:white;border-radius:18px;padding:24px 4%;margin-bottom:22px}
+.calcMain{max-width:1100px;width:min(1080px,94%);margin:24px auto 60px;color:var(--theme-ink-173942,#173942)}
+.calcHero{background:linear-gradient(115deg,var(--theme-surface-123945,#123945),var(--theme-surface-105955,#105955));color:var(--theme-ink-ffffff,white);border-radius:18px;padding:24px 4%;margin-bottom:22px}
 .calcHero h1{font-size:clamp(24px,3vw,33px);margin:4px 0}
-.calcHero p{color:#d6e8e4;margin:8px 0 0}
-.calcHero small{font-size:13px;color:#b9e6da}
+.calcHero p{color:var(--theme-ink-d6e8e4,#d6e8e4);margin:8px 0 0}
+.calcHero small{font-size:13px;color:var(--theme-ink-b9e6da,#b9e6da)}
 .calcRow{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:16px}
 .calcMain .box{min-width:0;padding:18px}
 .calcTopics{display:grid;gap:8px;}
 .calcTopics button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;line-height:1.5;min-height:54px;overflow-wrap:anywhere}
 .calcTopics button small{font-size:12px;color:inherit;opacity:.92}
-.calcTopics button[aria-current=true]{background:#0d695e;color:white}
+.calcTopics button[aria-current=true]{background:var(--theme-surface-0d695e,#0d695e);color:var(--theme-ink-ffffff,white)}
 .calcSelects{display:grid;grid-template-columns:minmax(0,1fr) 126px;gap:10px;margin-top:12px}
-.calcSelects label,.calcMeta label{display:flex;flex-direction:column;font-size:13px;color:#47615f;gap:4px}
+.calcSelects label,.calcMeta label{display:flex;flex-direction:column;font-size:13px;color:var(--theme-ink-47615f,#47615f);gap:4px}
 .calcSelects select,.calcMeta select{width:100%;min-width:0;font:inherit;height:auto;min-height:44px;padding:8px}
 .calcMain h2{font-size:20px;margin:0 0 10px}
 .calcMain h3{font-size:17px;margin:10px 0}
-.calcSection{border-top:1px solid #e0ebe5;padding-top:16px;margin-top:18px}
+.calcSection{border-top:1px solid var(--theme-line-e0ebe5,#e0ebe5);padding-top:16px;margin-top:18px}
 .calcConcepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;margin:12px 0}
-.calcConcepts>div{border:1px solid #cfe1db;border-radius:10px;padding:10px 12px;background:#f1f7f3}
-.calcConcepts dt{color:#0b6257;font-weight:bold;font-size:14px}
-.calcConcepts dd{margin:4px 0 0;font-size:14px;color:#234d49;line-height:1.6}
-.calcRefs{display:flex;gap:5px 14px;flex-wrap:wrap;font-size:13px;color:#52716c}
+.calcConcepts>div{border:1px solid var(--theme-line-cfe1db,#cfe1db);border-radius:10px;padding:10px 12px;background:var(--theme-surface-f1f7f3,#f1f7f3)}
+.calcConcepts dt{color:var(--theme-ink-0b6257,#0b6257);font-weight:bold;font-size:14px}
+.calcConcepts dd{margin:4px 0 0;font-size:14px;color:var(--theme-ink-234d49,#234d49);line-height:1.6}
+.calcRefs{display:flex;gap:5px 14px;flex-wrap:wrap;font-size:13px;color:var(--theme-ink-52716c,#52716c)}
 .calcPrompt{white-space:pre-wrap;line-height:1.8}
-.calcTable{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:14px 0;border:1px solid #dfe7e0;border-radius:10px}
+.calcTable{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:14px 0;border:1px solid var(--theme-line-dfe7e0,#dfe7e0);border-radius:10px}
 .calcTable table{margin:0;width:100%;min-width:min-content;font-size:14px;}
-.calcTable caption{font-weight:700;color:#245952;text-align:left;padding:10px}
-.calcTable th{background:#dfefea;font-weight:650}
+.calcTable caption{font-weight:700;color:var(--theme-ink-245952,#245952);text-align:left;padding:10px}
+.calcTable th{background:var(--theme-surface-dfefea,#dfefea);font-weight:650}
 .calcTable th,.calcTable td{min-width:52px;padding:10px;white-space:normal;vertical-align:top}
-.calcTable td:last-child{font-weight:400;color:#173942}
+.calcTable td:last-child{font-weight:400;color:var(--theme-ink-173942,#173942)}
 .calcTable td:first-child{font-weight:650}
-.calcHint{background:#fff9e8;border:1px solid #e8d9a8;border-radius:10px;padding:12px;margin:14px 0}
-.calcHint summary{font-weight:700;color:#80631e}
+.calcHint{background:var(--theme-surface-fff9e8,#fff9e8);border:1px solid var(--theme-line-e8d9a8,#e8d9a8);border-radius:10px;padding:12px;margin:14px 0}
+.calcHint summary{font-weight:700;color:var(--theme-ink-80631e,#80631e)}
 .calcHint p{margin:8px 0 0}
 .calcFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 14px;margin:16px 0}
 .calcField{display:grid;grid-template-rows:auto auto auto;gap:4px;align-content:start;min-width:0}
 .calcField label{font-size:14px;font-weight:650}
-.calcField input,.calcField select{width:100%;min-width:0;max-width:100%;min-height:44px;border:1px solid #bfd2cb;border-radius:8px;padding:8px 10px;font:inherit;background:#fff;color:#173942}
+.calcField input,.calcField select{width:100%;min-width:0;max-width:100%;min-height:44px;border:1px solid var(--theme-line-bfd2cb,#bfd2cb);border-radius:8px;padding:8px 10px;font:inherit;background:var(--theme-surface-ffffff,#fff);color:var(--theme-ink-173942,#173942)}
 .calcField select{font-size:14px}
-.calcField small{font-size:12px;color:#607977}
+.calcField small{font-size:12px;color:var(--theme-ink-607977,#607977)}
 .calcField .fieldResult{font-size:13px;white-space:normal;overflow-wrap:anywhere}
-.calcField.good :is(input,select){border-color:#0b886b;background:#f0fbf4}
-.calcField.bad :is(input,select){border-color:#ad5542;background:#fff4f0}
-.calcField.good .fieldResult{color:#176448}.calcField.bad .fieldResult{color:#9e372e}
-.calcGroup{grid-column:1/-1;border:1px solid #dce8e2;border-radius:12px;padding:10px 12px 13px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:12px 8px}
-.calcGroup legend{padding:0 6px;font-size:15px;font-weight:700;color:#0a695e}
-.calcGraphic{position:relative;max-width:100%;margin:8px 0 16px;border-radius:12px;background:#f1f7f3;padding:10px;overflow:hidden}
+.calcField.good :is(input,select){border-color:var(--theme-line-0b886b,#0b886b);background:var(--theme-surface-f0fbf4,#f0fbf4)}
+.calcField.bad :is(input,select){border-color:var(--theme-line-ad5542,#ad5542);background:var(--theme-surface-fff4f0,#fff4f0)}
+.calcField.good .fieldResult{color:var(--theme-ink-176448,#176448)}.calcField.bad .fieldResult{color:var(--theme-ink-9e372e,#9e372e)}
+.calcGroup{grid-column:1/-1;border:1px solid var(--theme-line-dce8e2,#dce8e2);border-radius:12px;padding:10px 12px 13px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:12px 8px}
+.calcGroup legend{padding:0 6px;font-size:15px;font-weight:700;color:var(--theme-ink-0a695e,#0a695e)}
+.calcGraphic{position:relative;max-width:100%;margin:8px 0 16px;border-radius:12px;background:var(--theme-surface-f1f7f3,#f1f7f3);padding:10px;overflow:hidden}
 .calcGraphic svg{width:100%;height:auto;display:block}
 .calcActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .calcActions button{min-height:44px}.calcMeta{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .calcMeta label{flex:1 1 160px}
-.calcError{color:#9e372e;min-height:1.5em;font-size:14px;margin:6px 0}
-.calcResult{margin:14px 0;padding:14px;background:#eaf5ed;border:1px solid #b9dcc6;border-radius:13px}
-.calcResult[data-correct=false]{background:#fff8e9;border-color:#ebce9a;}
+.calcError{color:var(--theme-ink-9e372e,#9e372e);min-height:1.5em;font-size:14px;margin:6px 0}
+.calcResult{margin:14px 0;padding:14px;background:var(--theme-surface-eaf5ed,#eaf5ed);border:1px solid var(--theme-line-b9dcc6,#b9dcc6);border-radius:13px}
+.calcResult[data-correct=false]{background:var(--theme-surface-fff8e9,#fff8e9);border-color:var(--theme-line-ebce9a,#ebce9a);}
 .calcResult ol{padding-left:22px;margin:10px 0}
 .calcResult li{margin:9px 0}
-.calcNote{color:#56716b;font-size:13px}
+.calcNote{color:var(--theme-ink-56716b,#56716b);font-size:13px}
 .calcHeader nav{margin:auto;width:min(1080px,94%);gap:8px 18px}
-.calcHeader a[aria-current=page]{background:#dbf0e9;color:#0d695e;font-weight:700;padding:3px 7px;border-radius:6px}
-.calcMain :is(button,a,input,select,summary):focus-visible{outline:3px solid #218f86;outline-offset:2px}
+.calcHeader a[aria-current=page]{background:var(--theme-surface-dbf0e9,#dbf0e9);color:var(--theme-ink-0d695e,#0d695e);font-weight:700;padding:3px 7px;border-radius:6px}
+.calcMain :is(button,a,input,select,summary):focus-visible{outline:3px solid var(--theme-accent-218f86,#218f86);outline-offset:2px}
 .calcMain [hidden]{display:none!important}
 @media(max-width:780px){.calcRow{display:block}.calcRow aside{margin-bottom:16px}.calcTopics{grid-template-columns:repeat(2,minmax(0,1fr))}.calcTopics button{font-size:14px;padding:8px}.calcSelects{grid-template-columns:minmax(0,1fr) 108px}.calcMain{margin-top:10px}.calcMain .box{padding:13px}.calcHero{padding:19px}.calcHero h1{margin-top:4px}.calcHeader nav b{font-size:16px;width:100%}}
 @media(max-width:370px){.calcSelects{grid-template-columns:1fr}.calcTopics{gap:5px}.calcTopics button small{font-size:11px}}
 </style></head>
-<body><link rel="stylesheet" href="back-to-top.css?v=1"><script defer src="back-to-top.js?v=1"></script>
+<body><link rel="stylesheet" href="back-to-top.css?v=1&theme=1"><script defer src="back-to-top.js?v=1"></script>
 <header class="calcHeader"><nav aria-label="学习导航"><b><a href="index.html">高项 · 第四版</a></b><a href="index.html">学习首页</a><a href="入门讲解.html">入门讲解</a><a href="逐点精讲.html">逐点精讲</a><a href="计算专项.html" aria-current="page">计算专项</a><a href="案例分析.html">案例分析</a><a href="历年真题练习.html">历年真题</a><a href="今日复习.html">今日复习</a><a href="论文写作.html">论文写作</a></nav></header>
 <main class="calcMain">
  <section class="calcHero"><small>原创专项训练　/　从会背走向会算</small><h1>计算专项</h1><p id="calcSummary">挣值、进度、估算、风险、经济、运筹六大训练模块。先答再校验，同类题换数据再练。</p></section>

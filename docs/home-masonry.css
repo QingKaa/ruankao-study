@@ -12,18 +12,18 @@
 .homePage .homeTile .path .counts{gap:2px 6px;align-items:baseline}
 .homePage .homeTile .path .counts b{font-size:15px}
 .homePage .homeTile .path .counts em{font-size:12px}
-.homePage .homeTile .path small{font-size:12px;line-height:1.45;display:inline-block;color:#50686a}
-.homePage .homeTile .homeTileNote{display:block;color:#50686a;margin-top:8px}
+.homePage .homeTile .path small{font-size:12px;line-height:1.45;display:inline-block;color:var(--theme-ink-50686a,#50686a)}
+.homePage .homeTile .homeTileNote{display:block;color:var(--theme-ink-50686a,#50686a);margin-top:8px}
 .homePage .homeTile #trainingOverview p{margin:0 0 10px}
 .homePage .homeTile #trainingOverview>a{display:block;margin:8px 0 0}
 .homePage #review #items{margin-top:10px}
 .homePage #review #reviews{gap:6px}
 .homePage #review #reviews button{padding:6px 9px;font-size:13px;white-space:nowrap}
 .homePage #cloud h3{font-size:16px;margin:0 0 8px}
-.homePage #cloud details{border:1px solid #dfe7e0;border-radius:10px;padding:10px 12px;margin:12px 0 0}
+.homePage #cloud details{border:1px solid var(--theme-line-dfe7e0,#dfe7e0);border-radius:10px;padding:10px 12px;margin:12px 0 0}
 .homePage #cloud details .box{margin-top:10px}
-.homePage #cloud input[type=email]{box-sizing:border-box;height:44px;padding:0 12px;border:1px solid #bdd2cd;border-radius:11px;font:inherit;color:#173d44}
-.homePage #cloud input[type=email]:focus{outline:2px solid #08776c}
+.homePage #cloud input[type=email]{box-sizing:border-box;height:44px;padding:0 12px;border:1px solid var(--theme-line-bdd2cd,#bdd2cd);border-radius:11px;font:inherit;color:var(--theme-ink-173d44,#173d44)}
+.homePage #cloud input[type=email]:focus{outline:2px solid var(--theme-accent-08776c,#08776c)}
 .homePage #cloud #sbActions,.homePage #cloud #actions{gap:8px}
 .homePage #cloud #sbActions button,.homePage #cloud #actions button{margin:4px 0}
 .homePage #backup #preview{max-width:100%;overflow-x:auto}
